@@ -73,12 +73,13 @@ def run_10_user_e2e() -> dict:
         p3.goto(FRONTEND_URL, wait_until="domcontentloaded")
 
         # Verify command center loaded across all 3 coordinator browsers
-        p1.get_by_text("DISASTER COMMAND CENTER").wait_for(timeout=15000)
-        p2.get_by_text("DISASTER COMMAND CENTER").wait_for(timeout=15000)
-        p3.get_by_text("DISASTER COMMAND CENTER").wait_for(timeout=15000)
+        p1.get_by_text("DISASTER RESPONSE COMMAND CENTER").wait_for(timeout=15000)
+        p2.get_by_text("DISASTER RESPONSE COMMAND CENTER").wait_for(timeout=15000)
+        p3.get_by_text("DISASTER RESPONSE COMMAND CENTER").wait_for(timeout=15000)
 
-        # User 1: Open Sandbox / Replay -> Start Sim -> wait for tick -> Stop
-        p1.get_by_role("button", name="Sandbox / Replay").click()
+        # User 1: Open Tools -> Sandbox / Replay -> Start Sim -> wait for tick -> Stop
+        p1.get_by_role("button", name="Tools ▾").click()
+        p1.get_by_role("menuitem", name="Sandbox / Replay").click()
         p1.get_by_role("button", name="Start Sim").click()
         p1.wait_for_timeout(3500)
         tick_text = p1.locator("body").inner_text()
@@ -88,23 +89,27 @@ def run_10_user_e2e() -> dict:
         p1.wait_for_timeout(400)
         top_bar_actions["Stop"] = {"status": "PASS"}
 
-        # User 3: Sync Live Feeds + Switch Mode + KPI Benchmark
+        # User 3: Tools -> Sync Live Feeds + Switch Mode + KPI Benchmark
+        p3.get_by_role("button", name="Tools ▾").click()
         with p3.expect_response(lambda r: "/api/ml/live-feeds/sync" in r.url and r.status == 200, timeout=30000):
-            p3.get_by_role("button", name="Sync Live Feeds").click()
+            p3.get_by_role("menuitem", name="Sync Live Feeds").click()
         p3.get_by_text("Live Telemetry Synced").wait_for(timeout=10000)
         top_bar_actions["Sync Live Feeds"] = {"status": "PASS"}
 
+        p3.get_by_role("button", name="Tools ▾").click()
         with p3.expect_response(lambda r: "/api/ml/live-feeds/mode" in r.url and r.status == 200, timeout=15000):
-            p3.get_by_role("button", name="Mode:").click()
+            p3.get_by_role("menuitem", name="Switch Mode").click()
         p3.get_by_text("Telemetry Mode Updated").wait_for(timeout=10000)
         top_bar_actions["Switch Mode"] = {"status": "PASS"}
 
-        p3.get_by_role("button", name="KPI Benchmark").click()
+        p3.get_by_role("button", name="Tools ▾").click()
+        p3.get_by_role("menuitem", name="KPI Benchmark").click()
         p3.get_by_text("60-Min KPI Benchmark (Simulation Only)").wait_for(timeout=10000)
         top_bar_actions["KPI Benchmark"] = {"status": "PASS", "drawer_rendered": True}
 
-        # User 2: Override Control via UI + Idempotency check
-        p2.get_by_role("button", name="Override Control").click()
+        # User 2: Tools -> Coordinator Override via UI + Idempotency check
+        p2.get_by_role("button", name="Tools ▾").click()
+        p2.get_by_role("menuitem", name="Coordinator Override").click()
         p2.get_by_text("Coordinator Override Control").wait_for(timeout=5000)
         p2.locator("select").first.select_option("reprioritize_zone")
         p2.locator("input[type='checkbox']").last.check()

@@ -160,7 +160,7 @@ Verify all services at once:
 | Python Unit & Integration | `cd ml-engine; .\.venv\Scripts\python.exe -m pytest -v` | **47 passed, 0 failed** |
 | Node Backend Integration | `cd backend; npm test` | **2 passed, 0 failed, 0 skipped** |
 | Frontend Production Build | `cd frontend; npm run build` | **Passed (254 modules)** |
-| 10-User Concurrent E2E | `.\ml-engine\.venv\Scripts\python.exe tests\e2e\test_10_users_e2e.py` | *Legacy pre-UX-redesign (`DISASTER COMMAND CENTER` header removed); superseded by Clean UX E2E* |
+| 10-User Concurrent E2E | `.\ml-engine\.venv\Scripts\python.exe tests\e2e\test_10_users_e2e.py` | **PASS (10/10 users, 0 errors)** |
 | Clean UX E2E (3 Roles) | `.\ml-engine\.venv\Scripts\python.exe tests\e2e\test_clean_ux.py` | **PASS (12/12 checks, 0 errors)** |
 | Deployment Smoke Test | `.\ml-engine\.venv\Scripts\python.exe scripts\smoke_test_deploy.py` | **PASS (7/7 checks)** |
 | Live Monitoring E2E | `.\ml-engine\.venv\Scripts\python.exe tests\e2e\test_live_monitoring_e2e.py` | **PASS (0 errors)** |
