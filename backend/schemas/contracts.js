@@ -307,3 +307,36 @@ export const BenchmarkReportSchema = z.object({
   reproducibility: z.record(z.string(), z.unknown()),
   simulation_only: z.boolean().optional().default(true),
 });
+
+export const OperatingModeSchema = z.enum(["LIVE_REAL_TIME", "SCENARIO_REPLAY", "SANDBOX"]);
+
+export const LiveSOSRequestSchema = z.object({
+  id: z.string().optional(),
+  description: z.string().min(4).max(1000),
+  category: z.enum(["FLOOD", "MEDICAL", "RESCUE", "FIRE", "SHELTER", "OTHER"]).default("FLOOD"),
+  location: z.object({
+    latitude: z.number().min(-90).max(90),
+    longitude: z.number().min(-180).max(180),
+    accuracy_meters: z.number().min(0).max(50000).nullable().optional(),
+  }),
+  people_affected: z.number().int().min(1).max(10000).nullable().optional(),
+  severity: z.enum(["low", "medium", "high", "critical"]).optional(),
+  source: z.literal("CITIZEN_WEB").default("CITIZEN_WEB"),
+  submitted_at: z.string().optional(),
+  idempotency_key: z.string().optional(),
+});
+
+export const RoadblockReportRequestSchema = z.object({
+  event_id: z.string().optional(),
+  edge_id: z.string().min(1),
+  status: z.enum(["blocked", "degraded", "BLOCKED", "DEGRADED"]),
+  reason: z.string().min(2).max(300),
+  source: z.literal("FIELD_RESPONDER").default("FIELD_RESPONDER"),
+  reported_at: z.string().optional(),
+  location: z
+    .object({
+      latitude: z.number().min(-90).max(90),
+      longitude: z.number().min(-180).max(180),
+    })
+    .optional(),
+});

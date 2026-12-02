@@ -7,7 +7,7 @@
   "top_bar_actions": {
     "Start Sim": {
       "status": "PASS",
-      "observed": "DISASTER COMMAND CENTER\nML ENGINE :8000\nSOCKET :5000\nGRAPH v11\nSync Live Feeds\nMode: LIVE_REAL_TIME\nTick 2/60\nRunning\nSt"
+      "observed": "Replay Tick observed"
     },
     "Stop": {
       "status": "PASS"
@@ -43,11 +43,11 @@
   },
   "socket_delivery": {
     "road:event": 4,
-    "vehicle:updated": 3,
+    "vehicle:updated": 4,
     "dispatch:override_applied": 0
   },
   "browser_errors": [],
   "http_errors": [],
   "failed_assertions": [],
-  "execution_duration_seconds": 9.73
+  "execution_duration_seconds": 10.18
 }

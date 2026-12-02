@@ -9,3 +9,7 @@ body,
   color: #f1f5f9;
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
+
+.tactical-osm-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}

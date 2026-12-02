@@ -49,6 +49,9 @@ export interface MapLayerVisibility {
 }
 
 interface DisasterState {
+  operatingMode: "LIVE_REAL_TIME" | "SCENARIO_REPLAY" | "SANDBOX";
+  lastSuccessfulSync: string | null;
+  nextSyncAt: string | null;
   connected: boolean;
   mlEngineHealthy: boolean | null;
   lastHealthCheckAt: string | null;
@@ -76,6 +79,9 @@ interface DisasterState {
   toasts: ToastItem[];
   lastError: string | null;
   setConnected: (connected: boolean) => void;
+  setOperatingMode: (mode: "LIVE_REAL_TIME" | "SCENARIO_REPLAY" | "SANDBOX") => void;
+  setSyncTimings: (lastSuccessfulSync: string | null, nextSyncAt: string | null) => void;
+  setIncidents: (incidents: SOSIncident[]) => void;
   setMlHealth: (healthy: boolean, checkedAt: string) => void;
   setSimRunning: (running: boolean) => void;
   setSimTick: (tick: number, spikeActive?: boolean) => void;
@@ -106,6 +112,9 @@ interface DisasterState {
 }
 
 export const useDisasterStore = create<DisasterState>((set) => ({
+  operatingMode: "LIVE_REAL_TIME",
+  lastSuccessfulSync: null,
+  nextSyncAt: null,
   connected: false,
   mlEngineHealthy: null,
   lastHealthCheckAt: null,
@@ -139,6 +148,9 @@ export const useDisasterStore = create<DisasterState>((set) => ({
   toasts: [],
   lastError: null,
   setConnected: (connected) => set({ connected }),
+  setOperatingMode: (operatingMode) => set({ operatingMode }),
+  setSyncTimings: (lastSuccessfulSync, nextSyncAt) => set({ lastSuccessfulSync, nextSyncAt }),
+  setIncidents: (incidents) => set({ incidents }),
   setMlHealth: (mlEngineHealthy, lastHealthCheckAt) => set({ mlEngineHealthy, lastHealthCheckAt }),
   setSimRunning: (simRunning) => set({ simRunning }),
   setSimTick: (simTick, spikeActive = false) => set({ simTick, spikeActive }),

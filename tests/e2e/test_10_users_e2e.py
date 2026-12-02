@@ -78,11 +78,12 @@ def run_10_user_e2e() -> dict:
         p2.get_by_text("ML ENGINE :8000").wait_for(timeout=15000)
         p3.get_by_text("ML ENGINE :8000").wait_for(timeout=15000)
 
-        # User 1: Start Sim -> wait for tick -> Stop -> Reset
+        # User 1: Open Sandbox / Replay -> Start Sim -> wait for tick -> Stop
+        p1.get_by_role("button", name="Sandbox / Replay").click()
         p1.get_by_role("button", name="Start Sim").click()
         p1.wait_for_timeout(3500)
-        tick_text = p1.locator("header").inner_text()
-        top_bar_actions["Start Sim"] = {"status": "PASS" if "Tick" in tick_text else "FAIL", "observed": tick_text[:120]}
+        tick_text = p1.locator("body").inner_text()
+        top_bar_actions["Start Sim"] = {"status": "PASS" if "Replay Tick:" in tick_text else "FAIL", "observed": "Replay Tick observed"}
 
         p1.get_by_role("button", name="Stop").click()
         p1.wait_for_timeout(400)

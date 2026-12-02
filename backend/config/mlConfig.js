@@ -12,4 +12,7 @@ export const serverConfig = {
   corsOrigin: process.env.CORS_ORIGIN || "http://localhost:5173",
   simScenarioPath: process.env.SIM_SCENARIO_PATH || "../ml-engine/data/sim_scenario_01.json",
   simTickMs: Number(process.env.SIM_TICK_MS || 1000),
+  operatingMode: process.env.OPERATING_MODE || "LIVE_REAL_TIME",
+  liveMonitoringEnabled: process.env.LIVE_MONITORING_ENABLED !== "false",
+  livePollIntervalMs: Math.max(5000, Number(process.env.LIVE_POLL_INTERVAL_MS || 30000)),
 };

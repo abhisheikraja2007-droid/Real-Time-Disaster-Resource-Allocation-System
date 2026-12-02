@@ -3,7 +3,10 @@ import cors from "cors";
 import express from "express";
 import { Server } from "socket.io";
 import { mlConfig, serverConfig } from "./config/mlConfig.js";
+import liveRoutes from "./routes/liveRoutes.js";
 import mlRoutes from "./routes/mlRoutes.js";
+import { LiveOrchestrator } from "./services/liveOrchestrator.js";
+import { LivePoller } from "./services/livePoller.js";
 import { registerSocketHandlers } from "./socket/socketHandler.js";
 
 const app = express();
@@ -33,14 +36,21 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api/ml", mlRoutes);
+app.use("/api", liveRoutes);
 
+const liveOrchestrator = new LiveOrchestrator(io);
+const livePoller = new LivePoller(io, liveOrchestrator);
 registerSocketHandlers(io);
 app.set("io", io);
+app.set("liveOrchestrator", liveOrchestrator);
+app.set("livePoller", livePoller);
 
 if (process.env.NODE_ENV !== "test") {
   server.listen(serverConfig.port, () => {
     console.log(`[backend] Listening on http://127.0.0.1:${serverConfig.port}`);
     console.log(`[backend] ML Engine URL: ${mlConfig.baseUrl}`);
+    console.log(`[backend] Operating Mode: ${serverConfig.operatingMode}`);
+    void livePoller.start();
   });
 }
 

@@ -1,8 +1,8 @@
 # Final 60-Minute KPI Benchmark Comparison (Simulation Only)
 
-- **Benchmark ID:** `bench_5d27d47ec7`
+- **Benchmark ID:** `bench_86033d235d`
 - **Scenario:** `sim_scenario_01` (`60` ticks, `3600s`, seed `42`)
-- **Generated At:** `2026-12-02T07:59:19.519285+00:00`
+- **Generated At:** `2026-12-02T08:37:49.886155+00:00`
 
 | KPI | Strategy A (Naive Greedy) | Strategy B (ML + Hazard + Greedy) | Strategy C (Full Pipeline) |
 |---|---:|---:|---:|
@@ -11,8 +11,8 @@
 | Critical demand fulfillment (%) | 34.65 | 66.36 | 47.2 |
 | Jain's equity index | 0.3147 | 0.432 | 0.6439 |
 | Starvation score | 299.83 | 9.83 | 9.83 |
-| Reallocation latency P50 (ms) | 0.01 | 5.38 | 2006.68 |
-| Reallocation latency P95 (ms) | 4.25 | 6.88 | 2013.23 |
+| Reallocation latency P50 (ms) | 0.01 | 5.92 | 2006.5 |
+| Reallocation latency P95 (ms) | 3.25 | 7.2 | 2016.25 |
 | Vehicle utilization (%) | 94.58 | 78.75 | 37.36 |
 | Payload utilization (%) | 30.57 | 36.76 | 19.6 |
 | Stranded stock ratio (%) | 52.65 | 27.82 | 37.99 |

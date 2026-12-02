@@ -7,6 +7,7 @@ import { CoordinatorOverrideDialog } from "./components/phase5/CoordinatorOverri
 import { FieldSimulatorDrawer } from "./components/phase5/FieldSimulatorDrawer";
 import { FleetDispatchDrawer } from "./components/phase5/FleetDispatchDrawer";
 import { IncidentTriageDrawer } from "./components/phase5/IncidentTriageDrawer";
+import { LiveFeedStatusDrawer } from "./components/phase5/LiveFeedStatusDrawer";
 import { formatActionError, ToastBanner } from "./components/ui/ToastBanner";
 import { getSocket } from "./services/socket";
 import { useDisasterStore, type MapLayerVisibility } from "./store/useDisasterStore";
@@ -21,6 +22,9 @@ const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://127.0.0.1:5000";
 
 export function App() {
   const {
+    operatingMode,
+    lastSuccessfulSync,
+    nextSyncAt,
     connected,
     mlEngineHealthy,
     lastHealthCheckAt,
@@ -29,6 +33,7 @@ export function App() {
     spikeActive,
     graphVersion,
     planVersion,
+    incidents,
     zones,
     depots,
     vehicles,
@@ -46,6 +51,10 @@ export function App() {
     loadingActions,
     toasts,
     updatePrepositionStatus,
+    setOperatingMode,
+    setSyncTimings,
+    setIncidents,
+    setZones,
     setLiveFeeds,
     setOverrideSummary,
     setBenchmarkReport,
@@ -62,6 +71,8 @@ export function App() {
   const [overrideDefaults, setOverrideDefaults] = useState<{ vehicleId?: string; zoneId?: string }>({});
   const [benchmarkOpen, setBenchmarkOpen] = useState(false);
   const [simulatorOpen, setSimulatorOpen] = useState(false);
+  const [feedsDrawerOpen, setFeedsDrawerOpen] = useState(false);
+  const [sandboxOpen, setSandboxOpen] = useState(false);
 
   const selectedZone = zones.find((z) => z.zone_id === selectedZoneId) || null;
 
@@ -91,6 +102,20 @@ export function App() {
     getSocket();
     void checkHealth();
     void refreshOverrideSummary();
+    axios
+      .get(`${BACKEND_URL}/api/live/status`)
+      .then((res) => {
+        const poller = res.data?.poller;
+        const snap = res.data?.snapshot;
+        if (poller?.operating_mode) setOperatingMode(poller.operating_mode);
+        if (poller?.last_successful_sync || poller?.next_sync_at) {
+          setSyncTimings(poller.last_successful_sync || null, poller.next_sync_at || null);
+        }
+        if (poller?.feeds) setLiveFeeds(poller.feeds);
+        if (Array.isArray(snap?.incidents) && snap.incidents.length > 0) setIncidents(snap.incidents);
+        if (Array.isArray(snap?.zones) && snap.zones.length > 0) setZones(snap.zones);
+      })
+      .catch(() => {});
     axios
       .get(`${BACKEND_URL}/api/ml/live-feeds/status`)
       .then((res) => setLiveFeeds(res.data))
@@ -246,6 +271,9 @@ export function App() {
     }
   };
 
+  const healthyFeedsCount = Object.values(liveFeeds?.sources || {}).filter((s) => s.status === "healthy").length;
+  const totalFeedsCount = Object.keys(liveFeeds?.sources || {}).length;
+
   const socket = getSocket();
 
   return (
@@ -342,46 +370,48 @@ export function App() {
           </button>
         </div>
 
-        {/* Group B: Simulation Playback */}
-        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <span style={{ fontSize: 11, color: spikeActive ? "#EAB308" : "#94A3B8", marginRight: 4 }}>
-            Tick {simTick}/60 {spikeActive ? "⚠ SPIKE" : ""}
-          </span>
+        {/* Group B: Live Monitoring Counters & Mode */}
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <button
-            onClick={() => socket.emit("simulation:start")}
-            disabled={simRunning}
+            onClick={() => setFeedsDrawerOpen((v) => !v)}
             style={{
-              background: simRunning ? "#334155" : "#06B6D4",
-              color: simRunning ? "#94A3B8" : "#0B0F17",
-              border: "none",
-              padding: "4px 10px",
-              borderRadius: 5,
-              fontSize: 11,
+              background: "#0B0F17",
+              color: healthyFeedsCount === 3 ? "#14B8A6" : "#EAB308",
+              border: `1px solid ${healthyFeedsCount === 3 ? "#14B8A6" : "#EAB308"}`,
+              padding: "3px 8px",
+              borderRadius: 99,
+              fontSize: 10,
               fontWeight: 600,
-              cursor: simRunning ? "default" : "pointer",
+              cursor: "pointer",
             }}
           >
-            {simRunning ? "Running" : "Start Sim"}
+            LIVE FEEDS: {totalFeedsCount > 0 ? `${healthyFeedsCount}/${totalFeedsCount}` : "CONNECTING"}
           </button>
-          <button
-            onClick={() => socket.emit("simulation:stop")}
-            style={{ background: "#1E293B", color: "#F8FAFC", border: "1px solid #334155", padding: "4px 9px", borderRadius: 5, fontSize: 11, cursor: "pointer" }}
-          >
-            Stop
-          </button>
-          <button
-            onClick={() => {
-              socket.emit("simulation:reset");
-              addToast({ level: "info", title: "Simulation Reset", message: "Reset scenario state to tick 0." });
-            }}
-            style={{ background: "#1E293B", color: "#EAB308", border: "1px solid #334155", padding: "4px 9px", borderRadius: 5, fontSize: 11, cursor: "pointer" }}
-          >
-            Reset
-          </button>
+          <span style={{ fontSize: 10, color: "#94A3B8" }}>
+            INCIDENTS: <strong style={{ color: "#F8FAFC" }}>{incidents.length}</strong> | DISPATCHES:{" "}
+            <strong style={{ color: "#06B6D4" }}>{decisions.length}</strong>
+          </span>
+          {lastSuccessfulSync && (
+            <span style={{ fontSize: 10, color: "#64748B" }}>
+              SYNC: {new Date(lastSuccessfulSync).toLocaleTimeString()}
+            </span>
+          )}
         </div>
 
-        {/* Group C: Command Actions */}
+        {/* Group C: Command Actions & Portals */}
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <a
+            href="/sos"
+            style={{ background: "#450A0A", color: "#FCA5A5", border: "1px solid #EF4444", padding: "4px 8px", borderRadius: 5, fontSize: 11, textDecoration: "none", fontWeight: 600 }}
+          >
+            Citizen SOS
+          </a>
+          <a
+            href="/responder"
+            style={{ background: "#1E293B", color: "#F97316", border: "1px solid #F97316", padding: "4px 8px", borderRadius: 5, fontSize: 11, textDecoration: "none" }}
+          >
+            Responder
+          </a>
           <button
             onClick={() => {
               setOverrideDefaults({});
@@ -398,10 +428,10 @@ export function App() {
             KPI Benchmark
           </button>
           <button
-            onClick={() => setSimulatorOpen((v) => !v)}
-            style={{ background: "#1E293B", color: "#CBD5E1", border: "1px solid #334155", padding: "4px 9px", borderRadius: 5, fontSize: 11, cursor: "pointer" }}
+            onClick={() => setSandboxOpen((v) => !v)}
+            style={{ background: sandboxOpen ? "#334155" : "#1E293B", color: "#CBD5E1", border: "1px solid #334155", padding: "4px 9px", borderRadius: 5, fontSize: 11, cursor: "pointer" }}
           >
-            Simulator
+            Sandbox / Replay
           </button>
         </div>
       </header>
@@ -413,8 +443,18 @@ export function App() {
         style={{ height: "100%", width: "100%" }}
       >
         <TileLayer
-          attribution="&copy; OpenStreetMap &copy; CARTO"
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          attribution="&copy; OpenStreetMap contributors"
+          url={import.meta.env.VITE_MAP_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png"}
+          className="tactical-osm-tiles"
+          eventHandlers={{
+            tileerror: () => {
+              addToast({
+                level: "warning",
+                title: "Map Tile Provider Warning",
+                message: "OpenStreetMap tile request failed or was rate-limited. Check network connectivity.",
+              });
+            },
+          }}
         />
         <MapViewController targetZone={selectedZone} />
         <TacticalMapLayers
@@ -518,6 +558,77 @@ export function App() {
         onClose={() => setSimulatorOpen(false)}
         onForecastUpdate={handleForecastUpdate}
       />
+
+      <LiveFeedStatusDrawer
+        open={feedsDrawerOpen}
+        liveFeeds={liveFeeds}
+        lastSuccessfulSync={lastSuccessfulSync}
+        nextSyncAt={nextSyncAt}
+        onClose={() => setFeedsDrawerOpen(false)}
+        onSyncNow={() => void handleSyncFeeds()}
+        syncing={Boolean(loadingActions.syncFeeds)}
+      />
+
+      {sandboxOpen && (
+        <div
+          style={{
+            position: "fixed",
+            top: 64,
+            right: 364,
+            zIndex: 1800,
+            background: "rgba(17, 24, 39, 0.96)",
+            border: "1px solid #EAB308",
+            borderRadius: 8,
+            padding: 12,
+            fontSize: 11,
+            color: "#F8FAFC",
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+            width: 280,
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <strong style={{ color: "#EAB308" }}>SANDBOX / SCENARIO REPLAY</strong>
+            <button onClick={() => setSandboxOpen(false)} style={{ background: "transparent", color: "#94A3B8", border: "none", cursor: "pointer" }}>
+              ✕
+            </button>
+          </div>
+          <div style={{ color: "#94A3B8" }}>
+            Mode: {operatingMode} | Replay Tick: {simTick}/60 {spikeActive ? "⚠ SPIKE" : ""}
+          </div>
+          <div style={{ display: "flex", gap: 6 }}>
+            <button
+              onClick={() => socket.emit("simulation:start")}
+              disabled={simRunning}
+              style={{ flex: 1, background: simRunning ? "#334155" : "#06B6D4", color: simRunning ? "#94A3B8" : "#0B0F17", border: "none", padding: "5px 8px", borderRadius: 4, fontWeight: 600, cursor: "pointer" }}
+            >
+              {simRunning ? "Running" : "Start Sim"}
+            </button>
+            <button
+              onClick={() => socket.emit("simulation:stop")}
+              style={{ background: "#1E293B", color: "#F8FAFC", border: "1px solid #334155", padding: "5px 8px", borderRadius: 4, cursor: "pointer" }}
+            >
+              Stop
+            </button>
+            <button
+              onClick={() => {
+                socket.emit("simulation:reset");
+                addToast({ level: "info", title: "Simulation Reset", message: "Reset scenario state to tick 0." });
+              }}
+              style={{ background: "#1E293B", color: "#EAB308", border: "1px solid #334155", padding: "5px 8px", borderRadius: 4, cursor: "pointer" }}
+            >
+              Reset
+            </button>
+          </div>
+          <button
+            onClick={() => setSimulatorOpen((v) => !v)}
+            style={{ background: "#1E293B", color: "#CBD5E1", border: "1px solid #334155", padding: "5px 8px", borderRadius: 4, cursor: "pointer" }}
+          >
+            Toggle Field Event Injector
+          </button>
+        </div>
+      )}
     </div>
   );
 }

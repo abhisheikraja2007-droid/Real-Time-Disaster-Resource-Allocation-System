@@ -144,6 +144,41 @@ export function getSocket(): Socket {
     }
   });
 
+  socket.on(
+    "live:status",
+    (payload: {
+      operating_mode?: "LIVE_REAL_TIME" | "SCENARIO_REPLAY" | "SANDBOX";
+      last_successful_sync?: string | null;
+      next_sync_at?: string | null;
+      feeds?: unknown;
+    }) => {
+      const st = useDisasterStore.getState();
+      if (payload?.operating_mode) st.setOperatingMode(payload.operating_mode);
+      st.setSyncTimings(payload?.last_successful_sync ?? st.lastSuccessfulSync, payload?.next_sync_at ?? st.nextSyncAt);
+      if (payload?.feeds && typeof payload.feeds === "object" && "active_mode" in (payload.feeds as object)) {
+        st.setLiveFeeds(payload.feeds as any);
+      }
+    }
+  );
+
+  socket.on("live:feed_updated", (payload: { synced_at?: string; next_sync_at?: string; active_mode?: string }) => {
+    const st = useDisasterStore.getState();
+    st.setSyncTimings(payload?.synced_at ?? st.lastSuccessfulSync, payload?.next_sync_at ?? st.nextSyncAt);
+    if (payload && "active_mode" in payload) {
+      st.setLiveFeeds(payload as any);
+    }
+  });
+
+  socket.on("live:feed_error", (payload: { error?: string }) => {
+    if (payload?.error) {
+      useDisasterStore.getState().addToast({
+        level: "warning",
+        title: "Live Telemetry Sync Warning",
+        message: payload.error,
+      });
+    }
+  });
+
   socket.on("dispatch:override_applied", (payload: { override_id?: string; plan_version?: string; action_type?: string }) => {
     const st = useDisasterStore.getState();
     st.setError(null);

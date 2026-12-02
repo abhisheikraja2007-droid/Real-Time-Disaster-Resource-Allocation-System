@@ -5,7 +5,7 @@
   "boundary_crossing_edges": 24,
   "invalid_geometry_edges": 0,
   "water_proximity_coverage": 0.0,
-  "enrichment_duration_ms": 1693.06,
+  "enrichment_duration_ms": 2137.97,
   "dem_tiles": {
     "N12E080.hgt": {
       "width": 3601,
