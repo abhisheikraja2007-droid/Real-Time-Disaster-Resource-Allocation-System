@@ -56,7 +56,7 @@ packaging==26.4
 pandas==3.1.2
 pluggy==1.7.0
 propcache==0.5.4
-protobuf==7.36.2
+protobuf>=6.33.1,<6.34
 psutil==7.2.2
 pyarrow==26.0.1
 pydantic==2.14.4
