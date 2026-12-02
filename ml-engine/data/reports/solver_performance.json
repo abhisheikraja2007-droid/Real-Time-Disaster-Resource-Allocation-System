@@ -1,0 +1,21 @@
+{
+  "warm_start_total_api_ms": 2005.35,
+  "solver_metrics": {
+    "solve_time_ms": 2002.259,
+    "problem_build_time_ms": 2.012,
+    "warm_start_used": true,
+    "solver_status": "ROUTING_SUCCESS",
+    "objective_value": 1464.0,
+    "total_travel_time_sec": 1464.0,
+    "constraint_violation_count": 0,
+    "unfulfilled_demand_count": 0,
+    "critical_fulfillment_rate": 1.0,
+    "overall_fulfillment_rate": 1.0,
+    "urgency_weighted_fulfillment_rate": 1.0,
+    "equity_score": 1.0,
+    "vehicle_utilization": 1.0,
+    "depot_stock_utilization": 0.2614
+  },
+  "plan_version": "plan_002",
+  "graph_version": 2
+}

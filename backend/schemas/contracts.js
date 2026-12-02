@@ -62,8 +62,10 @@ export const VehicleSchema = z.object({
   lat: z.number().min(-90).max(90),
   lng: z.number().min(-180).max(180),
   capacity: z.number().int().positive(),
-  status: z.enum(["idle", "en_route", "returning"]),
+  status: z.enum(["idle", "en_route", "returning", "loading", "unloading", "unavailable"]),
   assigned_route: z.array(CoordinateSchema).default([]),
+  resource_capabilities: z.array(z.string()).nullable().optional(),
+  max_route_time_sec: z.number().int().positive().nullable().optional(),
 });
 
 export const RoadSegmentSchema = z.object({
@@ -71,8 +73,12 @@ export const RoadSegmentSchema = z.object({
   u: z.string().min(1),
   v: z.string().min(1),
   base_travel_time_sec: z.number().positive(),
-  status: z.enum(["open", "degraded", "blocked"]),
+  status: z.enum(["open", "degraded", "blocked", "unknown"]),
   risk_multiplier: z.number().positive(),
+  blockage_probability: z.number().min(0).max(1).nullable().optional(),
+  elevation_m: z.number().nullable().optional(),
+  risk_level: z.enum(["low", "moderate", "high", "critical", "unknown"]).nullable().optional(),
+  warning_tags: z.array(z.string()).optional().default([]),
 });
 
 export const DispatchDecisionSchema = z.object({
@@ -84,6 +90,10 @@ export const DispatchDecisionSchema = z.object({
   route_coords: z.array(CoordinateSchema),
   eta_sec: z.number().min(0),
   explanation_tags: z.array(z.string()).default([]),
+  plan_version: z.string().nullable().optional(),
+  diff_status: z.string().nullable().optional(),
+  is_handoff: z.boolean().optional().default(false),
+  graph_version: z.number().int().nullable().optional(),
 });
 
 export const TriageRequestSchema = z.object({
@@ -109,6 +119,10 @@ export const OptimizeRequestSchema = z.object({
   vehicles: z.array(VehicleSchema),
   road_segments: z.array(RoadSegmentSchema).default([]),
   simulation_mode: z.boolean().default(true),
+  problem_version: z.string().nullable().optional(),
+  previous_plan_version: z.string().nullable().optional(),
+  graph_version: z.number().int().nullable().optional(),
+  trigger: z.record(z.string(), z.unknown()).nullable().optional(),
 });
 
 export const OptimizeResponseSchema = z.object({
@@ -119,6 +133,14 @@ export const OptimizeResponseSchema = z.object({
     algorithm: z.string(),
     processing_time_ms: z.number().min(0),
   }),
+  plan_version: z.string().nullable().optional(),
+  previous_plan_version: z.string().nullable().optional(),
+  graph_version: z.number().int().nullable().optional(),
+  solver_status: z.string().nullable().optional(),
+  solver_metrics: z.record(z.string(), z.unknown()).nullable().optional(),
+  assignments: z.array(z.record(z.string(), z.unknown())).optional().default([]),
+  diffs: z.record(z.string(), z.array(z.record(z.string(), z.unknown()))).nullable().optional(),
+  unfulfilled_demand: z.array(z.record(z.string(), z.unknown())).optional().default([]),
 });
 
 export const RoadEventRequestSchema = z.object({
@@ -149,4 +171,36 @@ export const RoadEventResponseSchema = z.object({
   rerouting_required: z.boolean(),
   updated_graph_version: z.number().int().min(1),
   message: z.string().nullable().optional(),
+  blockage_probability: z.number().min(0).max(1).nullable().optional(),
+  risk_multiplier: z.number().min(1).max(5).nullable().optional(),
+  risk_level: z.string().nullable().optional(),
+  detour_reason: z.string().nullable().optional(),
+  warning_tags: z.array(z.string()).optional().default([]),
+  graph_version: z.number().int().nullable().optional(),
+});
+
+export const TravelMatrixRequestSchema = z.object({
+  origins: z.array(
+    z.object({
+      id: z.string().min(1),
+      latitude: z.number().min(-90).max(90),
+      longitude: z.number().min(-180).max(180),
+    })
+  ).min(1),
+  destinations: z.array(
+    z.object({
+      id: z.string().min(1),
+      latitude: z.number().min(-90).max(90),
+      longitude: z.number().min(-180).max(180),
+    })
+  ).min(1),
+  vehicle_profile: z.string().optional().default("emergency_vehicle"),
+  include_base_times: z.boolean().optional().default(true),
+});
+
+export const RouteQueryRequestSchema = z.object({
+  origin_lat: z.number().min(-90).max(90),
+  origin_lng: z.number().min(-180).max(180),
+  dest_lat: z.number().min(-90).max(90),
+  dest_lng: z.number().min(-180).max(180),
 });

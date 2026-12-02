@@ -1,0 +1,26 @@
+{
+  "equity_ortools": {
+    "critical_fulfillment_rate": 0.5,
+    "overall_fulfillment_rate": 0.3889,
+    "urgency_weighted_fulfillment_rate": 0.4554,
+    "equity_score": 0.3333,
+    "vehicle_utilization": 1.0,
+    "depot_stock_utilization": 0.6364
+  },
+  "travel_only_ortools": {
+    "critical_fulfillment_rate": 0.5,
+    "overall_fulfillment_rate": 0.3889,
+    "urgency_weighted_fulfillment_rate": 0.4554,
+    "equity_score": 0.3333,
+    "vehicle_utilization": 1.0,
+    "depot_stock_utilization": 0.6364
+  },
+  "greedy_baseline": {
+    "critical_fulfillment_rate": 0.5,
+    "overall_fulfillment_rate": 0.3889,
+    "urgency_weighted_fulfillment_rate": 0.4554,
+    "equity_score": 0.3333,
+    "vehicle_utilization": 1.0,
+    "depot_stock_utilization": 0.6364
+  }
+}

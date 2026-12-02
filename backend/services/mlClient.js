@@ -5,6 +5,8 @@ import {
   OptimizeResponseSchema,
   RoadEventRequestSchema,
   RoadEventResponseSchema,
+  RouteQueryRequestSchema,
+  TravelMatrixRequestSchema,
   TriageRequestSchema,
   TriageResponseSchema,
 } from "../schemas/contracts.js";
@@ -110,5 +112,40 @@ export async function reportRoadEvent(payload) {
     return validateResponse(RoadEventResponseSchema, res.data, "/api/ml/road-event");
   } catch (err) {
     handleAxiosError(err, "/api/ml/road-event");
+  }
+}
+
+export async function computeTravelMatrix(payload) {
+  const reqParsed = TravelMatrixRequestSchema.safeParse(payload);
+  if (!reqParsed.success) {
+    throw new MlServiceError("Invalid travel-matrix request payload", 400, reqParsed.error.flatten());
+  }
+  try {
+    const res = await httpClient.post("/api/ml/travel-matrix", reqParsed.data);
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/travel-matrix");
+  }
+}
+
+export async function computeRoute(payload) {
+  const reqParsed = RouteQueryRequestSchema.safeParse(payload);
+  if (!reqParsed.success) {
+    throw new MlServiceError("Invalid route query payload", 400, reqParsed.error.flatten());
+  }
+  try {
+    const res = await httpClient.post("/api/ml/route", reqParsed.data);
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/route");
+  }
+}
+
+export async function getGraphStatus() {
+  try {
+    const res = await httpClient.get("/api/ml/graph-status");
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/graph-status");
   }
 }

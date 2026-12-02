@@ -1,0 +1,24 @@
+{
+  "ortools": {
+    "solve_time_ms": 2000.825,
+    "travel_time_sec": 3432.0,
+    "critical_fulfillment_rate": 0.5,
+    "overall_fulfillment_rate": 0.3889,
+    "urgency_weighted_fulfillment_rate": 0.4554,
+    "equity_score": 0.3333,
+    "vehicle_utilization": 1.0,
+    "depot_stock_utilization": 0.6364,
+    "violations": 0
+  },
+  "greedy": {
+    "solve_time_ms": 0.037,
+    "travel_time_sec": 1716.0,
+    "critical_fulfillment_rate": 0.5,
+    "overall_fulfillment_rate": 0.3889,
+    "urgency_weighted_fulfillment_rate": 0.4554,
+    "equity_score": 0.3333,
+    "vehicle_utilization": 1.0,
+    "depot_stock_utilization": 0.6364,
+    "violations": 0
+  }
+}

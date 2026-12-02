@@ -53,6 +53,21 @@ export const VehicleSchema = z.object({
   assigned_route: z.array(CoordinateSchema),
 });
 
+export const RoadEventNoticeSchema = z.object({
+  event_id: z.string(),
+  edge_id: z.string().optional(),
+  status: z.enum(["open", "degraded", "blocked", "unknown"]).optional(),
+  blockage_probability: z.number().min(0).max(1).optional(),
+  risk_multiplier: z.number().min(1).max(5).optional(),
+  risk_level: z.string().optional(),
+  detour_reason: z.string().optional(),
+  warning_tags: z.array(z.string()).optional(),
+  graph_version: z.number().int().optional(),
+  timestamp: z.string().optional(),
+});
+
+export type RoadEventNotice = z.infer<typeof RoadEventNoticeSchema>;
+
 export const DispatchDecisionSchema = z.object({
   allocation_id: z.string().min(1),
   vehicle_id: z.string().min(1),
@@ -62,6 +77,10 @@ export const DispatchDecisionSchema = z.object({
   route_coords: z.array(CoordinateSchema),
   eta_sec: z.number().min(0),
   explanation_tags: z.array(z.string()),
+  plan_version: z.string().nullable().optional(),
+  diff_status: z.string().nullable().optional(),
+  is_handoff: z.boolean().optional(),
+  graph_version: z.number().int().nullable().optional(),
 });
 
 export type Coordinate = z.infer<typeof CoordinateSchema>;

@@ -1,0 +1,8 @@
+{
+  "node_count": 64,
+  "edge_count": 274,
+  "matrix_dims": "3x3",
+  "cold_ms": 1.047,
+  "warm_avg_ms": 0.0026,
+  "warm_p95_ms": 0.0035
+}

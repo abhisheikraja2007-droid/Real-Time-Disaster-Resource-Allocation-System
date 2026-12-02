@@ -11,8 +11,8 @@ def test_health_endpoint() -> None:
     assert resp.json() == {
         "status": "healthy",
         "service": "ml-engine",
-        "version": "0.1.0",
-        "phase": 1,
+        "version": "0.3.0",
+        "phase": 3,
     }
 
 

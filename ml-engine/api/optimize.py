@@ -12,7 +12,11 @@ def optimize_dispatch(
     payload: OptimizeRequest,
     state: EngineState = Depends(get_engine_state),
 ) -> OptimizeResponse:
-    response, decision_edges = run_optimization(payload, state.road_graph)
+    response, decision_edges = run_optimization(
+        payload,
+        state.routing_engine,
+        state.plan_store,
+    )
     state.active_decisions = response.decisions
     state.decision_edges = decision_edges
     return response

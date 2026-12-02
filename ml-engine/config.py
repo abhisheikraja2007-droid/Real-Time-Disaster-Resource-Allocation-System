@@ -10,8 +10,8 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "ml-engine"
-    app_version: str = "0.1.0"
-    app_phase: int = 0
+    app_version: str = "0.3.0"
+    app_phase: int = 3
     host: str = "127.0.0.1"
     port: int = 8000
     log_level: str = "INFO"
@@ -34,6 +34,37 @@ class Settings(BaseSettings):
     road_graph_path: str = "data/road_graph.pkl"
     scenario_path: str = "data/sim_scenario_01.json"
 
+    graph_preference: str = "real_chennai"
+    fallback_enabled: bool = True
+    max_snap_distance_m: float = 1500.0
+    matrix_cache_enabled: bool = True
+    matrix_cache_max_entries: int = 100
+    osm_pbf_path: str = "data/raw/geospatial/chennai_osm/southern-zone-latest.osm.pbf"
+
+    dem_sampling_interval_m: float = 30.0
+    missing_elevation_policy: str = "unknown"
+
+    incident_radius_m: float = 500.0
+    severe_blockage_threshold: float = 0.85
+    minimum_risk_multiplier: float = 1.0
+    maximum_risk_multiplier: float = 5.0
+    weather_stale_after_sec: int = 1800
+    weather_fallback_mode: str = "conservative_unknown"
+    target_matrix_latency_ms: float = 50.0
+
+    solver_time_limit_sec: int = 2
+    equity_alpha: float = 1.5
+    equity_lambda: float = 100.0
+    vulnerability_weight: float = 1.0
+    waiting_time_interval_mins: float = 30.0
+    split_delivery_enabled: bool = True
+    max_chunks_per_zone: int = 20
+    unreachable_cost: int = 999_999
+    default_max_route_time_sec: int = 7200
+    chunk_size_medical: int = 10
+    chunk_size_food_water: int = 50
+    chunk_size_rescue: int = 10
+
     @property
     def resolved_road_graph_path(self) -> Path:
         p = Path(self.road_graph_path)
@@ -42,6 +73,11 @@ class Settings(BaseSettings):
     @property
     def resolved_scenario_path(self) -> Path:
         p = Path(self.scenario_path)
+        return p if p.is_absolute() else self.base_dir / p
+
+    @property
+    def resolved_osm_pbf_path(self) -> Path:
+        p = Path(self.osm_pbf_path)
         return p if p.is_absolute() else self.base_dir / p
 
 

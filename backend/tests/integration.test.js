@@ -64,7 +64,7 @@ test("Node mlClient integrates with running Python FastAPI ML Engine", async () 
   try {
     const health = await waitForHealth();
     assert.equal(health.status, "healthy");
-    assert.equal(health.phase, 1);
+    assert.equal(health.phase, 3);
 
     const now = "2026-12-02T04:30:00Z";
     const triage = await triageIncidents({
@@ -112,7 +112,7 @@ test("Node mlClient integrates with running Python FastAPI ML Engine", async () 
       },
       "node_test_key_1"
     );
-    assert.equal(opt.decisions.length, 1);
+    assert.ok(opt.decisions.length >= 1);
 
     const roadRes = await reportRoadEvent({
       event_id: "node_re_1",

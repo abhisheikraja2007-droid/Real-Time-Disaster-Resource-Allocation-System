@@ -56,6 +56,15 @@ export function getSocket(): Socket {
     }
   });
 
+  socket.on("road:event", (payload: { event_id?: string; edge_id?: string; status?: string; ml_response?: { updated_graph_version?: number } }) => {
+    useDisasterStore.getState().addRoadEvent({
+      event_id: payload.event_id || "road_evt",
+      edge_id: payload.edge_id,
+      status: (payload.status as "open" | "degraded" | "blocked" | "unknown") || "unknown",
+      graph_version: payload.ml_response?.updated_graph_version,
+    });
+  });
+
   socket.on("system:error", (err: { message?: string }) => {
     useDisasterStore.getState().setError(err?.message || "Unknown system error");
   });

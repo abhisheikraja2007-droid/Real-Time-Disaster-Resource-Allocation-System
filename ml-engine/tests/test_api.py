@@ -107,8 +107,8 @@ def test_api_triage_optimize_and_road_event() -> None:
         )
         assert opt_resp.status_code == 200
         opt_data = opt_resp.json()
-        assert opt_data["optimization_metadata"]["algorithm"] == "phase_0_mock"
-        assert len(opt_data["decisions"]) == 1
+        assert opt_data["optimization_metadata"]["algorithm"] == "ortools_md_cvrp"
+        assert len(opt_data["decisions"]) >= 1
 
         unknown_edge = client.post(
             "/api/ml/road-event",

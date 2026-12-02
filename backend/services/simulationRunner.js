@@ -142,8 +142,24 @@ export class SimulationRunner {
           },
           `sim_tick_${tickData.tick}`
         );
+        if (optRes.plan_version) {
+          this.io.emit("dispatch:plan_updated", {
+            plan_version: optRes.plan_version,
+            previous_plan_version: optRes.previous_plan_version,
+            graph_version: optRes.graph_version,
+            diffs: optRes.diffs,
+            unfulfilled_demand: optRes.unfulfilled_demand,
+            timestamp: tickData.timestamp,
+          });
+        }
         for (const decision of optRes.decisions) {
           this.io.emit("dispatch:created", decision);
+          this.io.emit("dispatch:vehicle_assignment_updated", {
+            vehicle_id: decision.vehicle_id,
+            plan_version: optRes.plan_version,
+            assignment: decision,
+            timestamp: tickData.timestamp,
+          });
           const veh = this.vehicles.find((v) => v.vehicle_id === decision.vehicle_id);
           if (veh) {
             veh.status = "en_route";

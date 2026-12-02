@@ -1,6 +1,9 @@
 import express from "express";
 import {
   checkMlHealth,
+  computeRoute,
+  computeTravelMatrix,
+  getGraphStatus,
   MlServiceError,
   optimizeDispatch,
   reportRoadEvent,
@@ -54,6 +57,33 @@ router.post("/optimize", async (req, res) => {
 router.post("/road-event", async (req, res) => {
   try {
     const data = await reportRoadEvent(req.body);
+    res.json(data);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+router.post("/travel-matrix", async (req, res) => {
+  try {
+    const data = await computeTravelMatrix(req.body);
+    res.json(data);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+router.post("/route", async (req, res) => {
+  try {
+    const data = await computeRoute(req.body);
+    res.json(data);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+router.get("/graph-status", async (_req, res) => {
+  try {
+    const data = await getGraphStatus();
     res.json(data);
   } catch (err) {
     sendError(res, err);

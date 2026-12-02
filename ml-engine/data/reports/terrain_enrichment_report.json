@@ -1,0 +1,33 @@
+{
+  "total_edges": 274,
+  "sampled_edges": 274,
+  "missing_elevation_edges": 0,
+  "boundary_crossing_edges": 24,
+  "invalid_geometry_edges": 0,
+  "water_proximity_coverage": 0.0,
+  "enrichment_duration_ms": 1725.63,
+  "dem_tiles": {
+    "N12E080.hgt": {
+      "width": 3601,
+      "height": 3601,
+      "crs": "EPSG:4326",
+      "bounds": [
+        79.99986111111112,
+        11.999861111111112,
+        81.0001388888889,
+        13.00013888888889
+      ]
+    },
+    "N13E080.hgt": {
+      "width": 3601,
+      "height": 3601,
+      "crs": "EPSG:4326",
+      "bounds": [
+        79.99986111111112,
+        12.999861111111112,
+        81.0001388888889,
+        14.00013888888889
+      ]
+    }
+  }
+}

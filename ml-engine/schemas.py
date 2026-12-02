@@ -83,8 +83,10 @@ class Vehicle(BaseModel):
     lat: float = Field(ge=-90.0, le=90.0)
     lng: float = Field(ge=-180.0, le=180.0)
     capacity: int = Field(gt=0)
-    status: Literal["idle", "en_route", "returning"]
+    status: Literal["idle", "en_route", "returning", "loading", "unloading", "unavailable"]
     assigned_route: list[Coordinate] = Field(default_factory=list)
+    resource_capabilities: Optional[list[str]] = None
+    max_route_time_sec: Optional[int] = Field(default=None, gt=0)
 
 
 class RoadSegment(BaseModel):
@@ -92,8 +94,12 @@ class RoadSegment(BaseModel):
     u: str = Field(min_length=1)
     v: str = Field(min_length=1)
     base_travel_time_sec: float = Field(gt=0.0)
-    status: Literal["open", "degraded", "blocked"]
+    status: Literal["open", "degraded", "blocked", "unknown"]
     risk_multiplier: float = Field(gt=0.0)
+    blockage_probability: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    elevation_m: Optional[float] = None
+    risk_level: Optional[Literal["low", "moderate", "high", "critical", "unknown"]] = None
+    warning_tags: list[str] = Field(default_factory=list)
 
 
 class DispatchDecision(BaseModel):
@@ -105,6 +111,10 @@ class DispatchDecision(BaseModel):
     route_coords: list[Coordinate]
     eta_sec: float = Field(ge=0.0)
     explanation_tags: list[str] = Field(default_factory=list)
+    plan_version: Optional[str] = None
+    diff_status: Optional[str] = None
+    is_handoff: bool = False
+    graph_version: Optional[int] = None
 
     @field_validator("to_zone")
     @classmethod
@@ -167,6 +177,10 @@ class OptimizeRequest(BaseModel):
     vehicles: list[Vehicle]
     road_segments: list[RoadSegment] = Field(default_factory=list)
     simulation_mode: bool = True
+    problem_version: Optional[str] = None
+    previous_plan_version: Optional[str] = None
+    graph_version: Optional[int] = None
+    trigger: Optional[dict[str, object]] = None
 
 
 class OptimizeResponse(BaseModel):
@@ -174,6 +188,14 @@ class OptimizeResponse(BaseModel):
     decisions: list[DispatchDecision]
     unassigned_zones: list[str]
     optimization_metadata: OptimizationMetadata
+    plan_version: Optional[str] = None
+    previous_plan_version: Optional[str] = None
+    graph_version: Optional[int] = None
+    solver_status: Optional[str] = None
+    solver_metrics: Optional[dict[str, object]] = None
+    assignments: list[dict[str, object]] = Field(default_factory=list)
+    diffs: Optional[dict[str, list[dict[str, object]]]] = None
+    unfulfilled_demand: list[dict[str, object]] = Field(default_factory=list)
 
 
 class RoadEventRequest(BaseModel):
@@ -204,3 +226,50 @@ class RoadEventResponse(BaseModel):
     rerouting_required: bool
     updated_graph_version: int = Field(ge=1)
     message: Optional[str] = None
+    blockage_probability: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    risk_multiplier: Optional[float] = Field(default=None, ge=1.0, le=5.0)
+    risk_level: Optional[str] = None
+    detour_reason: Optional[str] = None
+    warning_tags: list[str] = Field(default_factory=list)
+    graph_version: Optional[int] = None
+
+
+class LocationPoint(BaseModel):
+    id: str = Field(min_length=1)
+    latitude: float = Field(ge=-90.0, le=90.0)
+    longitude: float = Field(ge=-180.0, le=180.0)
+
+
+class TravelMatrixRequest(BaseModel):
+    origins: list[LocationPoint] = Field(min_length=1)
+    destinations: list[LocationPoint] = Field(min_length=1)
+    vehicle_profile: str = "emergency_vehicle"
+    include_base_times: bool = True
+
+
+class RouteQueryRequest(BaseModel):
+    origin_lat: float = Field(ge=-90.0, le=90.0)
+    origin_lng: float = Field(ge=-180.0, le=180.0)
+    dest_lat: float = Field(ge=-90.0, le=90.0)
+    dest_lng: float = Field(ge=-180.0, le=180.0)
+
+
+class SpatialRoadEventRequest(BaseModel):
+    event_id: str = Field(min_length=1)
+    event_type: Literal["rising_water", "infrastructure_collapse", "road_closure", "weather_disruption", "road_cleared"]
+    latitude: float = Field(ge=-90.0, le=90.0)
+    longitude: float = Field(ge=-180.0, le=180.0)
+    confidence: float = Field(ge=0.0, le=1.0, default=0.9)
+    source: Literal["citizen", "sensor", "responder"] = "responder"
+    status: Literal["active", "open", "degraded", "blocked", "cleared"] = "active"
+    timestamp: Optional[datetime] = None
+    edge_id: Optional[str] = None
+
+
+class WeatherUpdateRequest(BaseModel):
+    rainfall_rate_mm_hr: float = Field(ge=0.0)
+    rainfall_3h_mm: float = Field(ge=0.0, default=0.0)
+    rainfall_6h_mm: float = Field(ge=0.0, default=0.0)
+    source: str = "telemetry"
+    confidence: float = Field(ge=0.0, le=1.0, default=0.85)
+    timestamp: Optional[datetime] = None

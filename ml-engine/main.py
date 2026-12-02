@@ -82,7 +82,7 @@ def health_check() -> HealthResponse:
         status="healthy",
         service=settings.app_name,
         version=settings.app_version,
-        phase=1,
+        phase=3,
     )
 
 
