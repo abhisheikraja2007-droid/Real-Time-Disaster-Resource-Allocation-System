@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: disaster-ml-engine
+    runtime: python
+    plan: standard
+    rootDir: ml-engine
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+  - type: web
+    name: disaster-node-backend
+    runtime: node
+    plan: starter
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OPERATING_MODE
+        value: LIVE_REAL_TIME
+      - key: LIVE_MONITORING_ENABLED
+        value: "true"
+      - key: LIVE_POLL_INTERVAL_MS
+        value: "30000"
+      - key: ML_ENGINE_URL
+        fromService:
+          type: web
+          name: disaster-ml-engine
+          property: hostport
+      - key: CORS_ORIGIN
+        sync: false

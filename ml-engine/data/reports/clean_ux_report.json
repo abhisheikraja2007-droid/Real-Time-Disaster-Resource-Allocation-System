@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": {
+    "header_has_4_elements": true,
+    "dev_tools_hidden_by_default": true,
+    "tools_dropdown_contains_benchmark_and_sync": true,
+    "citizen_no_overflow_360x800": true,
+    "citizen_no_overflow_412x915": true,
+    "citizen_no_developer_telemetry": true,
+    "citizen_sos_confirmation_rendered": true,
+    "coordinator_shows_human_locality": true,
+    "coordinator_accordion_collapsed_by_default": true,
+    "coordinator_accordion_expands": true,
+    "responder_no_overflow_390x844": true,
+    "responder_buttons_visible": true
+  },
+  "browser_errors": [],
+  "http_errors": [],
+  "screenshots": [
+    "D:\\projects\\Real-Time Disaster Resource Allocation System\\ml-engine\\data\\reports\\clean_ux_screenshots\\coordinator_desktop.png",
+    "D:\\projects\\Real-Time Disaster Resource Allocation System\\ml-engine\\data\\reports\\clean_ux_screenshots\\citizen_sos_mobile.png",
+    "D:\\projects\\Real-Time Disaster Resource Allocation System\\ml-engine\\data\\reports\\clean_ux_screenshots\\responder_mobile.png"
+  ]
+}

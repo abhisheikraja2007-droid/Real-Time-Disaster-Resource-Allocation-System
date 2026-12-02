@@ -12,8 +12,15 @@ import { registerSocketHandlers } from "./socket/socketHandler.js";
 const app = express();
 const server = http.createServer(app);
 
+const envOrigins = String(serverConfig.corsOrigin || "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
 const allowedOrigins = Array.from(
-  new Set([serverConfig.corsOrigin, "http://localhost:5173", "http://127.0.0.1:5173"])
+  new Set([
+    ...envOrigins,
+    ...(process.env.NODE_ENV === "production" ? [] : ["http://localhost:5173", "http://127.0.0.1:5173"]),
+  ])
 );
 
 const io = new Server(server, {

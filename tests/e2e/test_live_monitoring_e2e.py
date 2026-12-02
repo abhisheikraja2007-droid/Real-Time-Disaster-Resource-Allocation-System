@@ -36,7 +36,7 @@ def run_live_monitoring_e2e() -> dict:
 
         t_map0 = time.perf_counter()
         cmd.goto(FRONTEND_URL, wait_until="domcontentloaded")
-        cmd.get_by_text("ML ENGINE :8000").wait_for(timeout=15000)
+        cmd.get_by_text("DISASTER COMMAND CENTER").wait_for(timeout=15000)
         cmd.locator("img.leaflet-tile").first.wait_for(timeout=15000)
         map_load_ms = round((time.perf_counter() - t_map0) * 1000.0, 2)
 

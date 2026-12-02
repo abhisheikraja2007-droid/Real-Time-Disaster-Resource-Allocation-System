@@ -1,40 +1,40 @@
 {
-  "execution_timestamp": "2026-12-02T08:34:37.822670+00:00",
+  "execution_timestamp": "2026-12-02T08:39:49.368622+00:00",
   "status": "PASS",
   "operating_mode": "LIVE_REAL_TIME",
   "map_tile_provider": "osm",
-  "map_initial_render_ms": 675.73,
-  "sos_to_receipt_ms": 2114.16,
-  "last_successful_sync": "2026-12-02T08:34:15.090Z",
+  "map_initial_render_ms": 1186.12,
+  "sos_to_receipt_ms": 2133.94,
+  "last_successful_sync": "2026-12-02T08:39:18.923Z",
   "live_feed_statuses": {
     "weather": {
       "status": "healthy",
-      "last_successful_fetch": "2026-12-02T08:34:02.550815+00:00",
-      "last_attempted_fetch": "2026-12-02T08:34:02.550815+00:00",
-      "cache_age_seconds": 12.5,
+      "last_successful_fetch": "2026-12-02T08:39:15.364239+00:00",
+      "last_attempted_fetch": "2026-12-02T08:39:15.364239+00:00",
+      "cache_age_seconds": 0,
       "is_stale": false,
       "last_error": null
     },
     "earthquake": {
       "status": "healthy",
-      "last_successful_fetch": "2026-12-02T08:34:02.552815+00:00",
-      "last_attempted_fetch": "2026-12-02T08:34:02.552815+00:00",
-      "cache_age_seconds": 12.5,
+      "last_successful_fetch": "2026-12-02T08:39:15.369159+00:00",
+      "last_attempted_fetch": "2026-12-02T08:39:15.369159+00:00",
+      "cache_age_seconds": 0,
       "is_stale": false,
       "last_error": null
     },
     "gdacs": {
       "status": "healthy",
-      "last_successful_fetch": "2026-12-02T08:34:02.552815+00:00",
-      "last_attempted_fetch": "2026-12-02T08:34:02.552815+00:00",
-      "cache_age_seconds": 12.5,
+      "last_successful_fetch": "2026-12-02T08:39:15.371655+00:00",
+      "last_attempted_fetch": "2026-12-02T08:39:15.371655+00:00",
+      "cache_age_seconds": 0,
       "is_stale": false,
       "last_error": null
     }
   },
-  "incident_count": 1,
+  "incident_count": 2,
   "zone_count": 1,
-  "roadblock_count": 1,
+  "roadblock_count": 2,
   "browser_errors": [],
   "http_errors": [],
   "failed_assertions": []

@@ -30,3 +30,4 @@ data/coordinator_overrides.jsonl
 data/coordinator_locks.json
 data/reports/e2e_trace.zip
 data/reports/e2e_screenshots/
+data/reports/clean_ux_screenshots/

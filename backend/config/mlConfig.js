@@ -2,8 +2,14 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+const rawMlUrl = process.env.ML_ENGINE_URL || "http://127.0.0.1:8000";
+const normalizedMlUrl =
+  rawMlUrl.startsWith("http://") || rawMlUrl.startsWith("https://")
+    ? rawMlUrl
+    : `http://${rawMlUrl}`;
+
 export const mlConfig = {
-  baseUrl: process.env.ML_ENGINE_URL || "http://127.0.0.1:8000",
+  baseUrl: normalizedMlUrl,
   timeoutMs: Number(process.env.ML_ENGINE_TIMEOUT_MS || 5000),
 };
 

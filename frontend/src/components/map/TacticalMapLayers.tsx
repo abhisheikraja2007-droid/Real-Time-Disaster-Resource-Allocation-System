@@ -2,6 +2,8 @@ import { useEffect, type FC } from "react";
 import { cellToBoundary } from "h3-js";
 import { CircleMarker, Polygon, Polyline, Popup, Tooltip, useMap } from "react-leaflet";
 import type { DepotState, MapLayerVisibility } from "../../store/useDisasterStore";
+import { formatSurgeOutlook } from "../../utils/explanationFormatters";
+import { formatZoneLabel } from "../../utils/formatters";
 import type {
   DispatchDecision,
   PrepositionRecommendation,
@@ -81,13 +83,15 @@ export const TacticalMapLayers: FC<TacticalMapLayersProps> = ({
               >
                 <Tooltip sticky>
                   <div style={{ fontSize: 11 }}>
-                    <strong>Zone {z.zone_id}</strong>
-                    <div>Urgency: {z.urgency_score.toFixed(1)} | Corrob: ×{z.corroboration_count ?? 1}</div>
+                    <strong>{formatZoneLabel(z.zone_id, z.center_lat, z.center_lng)}</strong>
+                    <div>Reports: {z.corroboration_count ?? Math.max(1, z.incident_count)}</div>
                     <div>
-                      Demand: Med {z.demand_vector.medical} / Food {z.demand_vector.food_water} / Res{" "}
-                      {z.demand_vector.rescue}
+                      Needed: {z.demand_vector.medical} Med / {z.demand_vector.food_water} Food /{" "}
+                      {z.demand_vector.rescue} Rescue
                     </div>
-                    {fc && <div>Surge Risk: {fc.surge_risk_score} ({fc.forecast_quality})</div>}
+                    {formatSurgeOutlook(fc?.surge_risk_score) && (
+                      <div>{formatSurgeOutlook(fc?.surge_risk_score)}</div>
+                    )}
                   </div>
                 </Tooltip>
               </Polygon>

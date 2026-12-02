@@ -72,11 +72,10 @@ def run_10_user_e2e() -> dict:
         p2.goto(FRONTEND_URL, wait_until="domcontentloaded")
         p3.goto(FRONTEND_URL, wait_until="domcontentloaded")
 
-        # Verify health pills across all 3 coordinator browsers
-        p1.get_by_text("ML ENGINE :8000").wait_for(timeout=15000)
-        p1.get_by_text("SOCKET :5000").wait_for(timeout=15000)
-        p2.get_by_text("ML ENGINE :8000").wait_for(timeout=15000)
-        p3.get_by_text("ML ENGINE :8000").wait_for(timeout=15000)
+        # Verify command center loaded across all 3 coordinator browsers
+        p1.get_by_text("DISASTER COMMAND CENTER").wait_for(timeout=15000)
+        p2.get_by_text("DISASTER COMMAND CENTER").wait_for(timeout=15000)
+        p3.get_by_text("DISASTER COMMAND CENTER").wait_for(timeout=15000)
 
         # User 1: Open Sandbox / Replay -> Start Sim -> wait for tick -> Stop
         p1.get_by_role("button", name="Sandbox / Replay").click()
