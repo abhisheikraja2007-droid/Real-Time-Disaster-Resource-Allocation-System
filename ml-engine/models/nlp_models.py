@@ -185,7 +185,8 @@ class EmergencyClassifier:
 class NLPModelManager:
     def __init__(self) -> None:
         self.embedder = SemanticEmbedder()
-        self.classifier = EmergencyClassifier()
+        self.classifier: Any = EmergencyClassifier()
+        self.fallback_active = False
         self.init_duration_ms: float = 0.0
         self._lock = threading.Lock()
         self._initialized = False
@@ -195,7 +196,25 @@ class NLPModelManager:
             if self._initialized:
                 return
             start = time.perf_counter()
-            self.classifier.load()
+            from pathlib import Path
+            deberta_dir = Path(__file__).resolve().parent.parent / "data" / "triage_deberta"
+            if deberta_dir.exists() and (deberta_dir / "config.json").exists():
+                try:
+                    from models.deberta_classifier import DebertaDisasterClassifier
+                    deberta = DebertaDisasterClassifier(deberta_dir)
+                    deberta.load()
+                    self.classifier = deberta
+                    self.fallback_active = False
+                except Exception as exc:
+                    logger.warning("Failed to load DeBERTa checkpoint (%s); using fallback classifier", exc)
+                    self.classifier = EmergencyClassifier()
+                    self.classifier.load()
+                    self.fallback_active = True
+            else:
+                self.classifier = EmergencyClassifier()
+                self.classifier.load()
+                self.fallback_active = True
+
             try:
                 self.embedder.load()
             except Exception as exc:
@@ -203,10 +222,11 @@ class NLPModelManager:
             self.init_duration_ms = round((time.perf_counter() - start) * 1000.0, 2)
             self._initialized = True
             logger.info(
-                "NLP models initialized | device=%s embed_loaded=%s clf_loaded=%s duration_ms=%.2f",
+                "NLP models initialized | device=%s embed_loaded=%s clf=%s fallback=%s duration_ms=%.2f",
                 self.embedder.device,
                 self.embedder.loaded,
-                self.classifier.loaded,
+                self.classifier.classifier_type,
+                self.fallback_active,
                 self.init_duration_ms,
             )
 
@@ -219,6 +239,7 @@ class NLPModelManager:
             "embedding_cache_hit_rate": self.embedder.cache_hit_rate(),
             "classifier_type": self.classifier.classifier_type,
             "classifier_loaded": self.classifier.loaded,
+            "classifier_fallback_active": self.fallback_active,
             "model_init_duration_ms": self.init_duration_ms,
         }
 

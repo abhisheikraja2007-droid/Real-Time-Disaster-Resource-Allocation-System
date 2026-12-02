@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-12-02T05:15:08.962293+00:00",
+  "humaid": {
+    "repository": "QCRI/HumAID-all",
+    "url": "https://huggingface.co/datasets/QCRI/HumAID-all",
+    "license": "CC-BY-NC-SA-4.0 (see Hugging Face dataset card; Twitter ToS applies to tweet content)",
+    "citation": "Alam et al., HumAID: Human-Annotated Disaster Incidents Data from Twitter, ICWSM 2021",
+    "downloaded_at": "2026-12-02T05:15:19.872015+00:00",
+    "splits": {
+      "train": {
+        "rows": 53531,
+        "columns": [
+          "tweet_text",
+          "class_label"
+        ],
+        "file": "data\\raw\\humaid\\train.parquet",
+        "sha256": "6c9060a16ec1ebd909b7d64d6ab2a7474a14a8e777216881385548eb16fbd97b"
+      },
+      "validation": {
+        "rows": 7793,
+        "columns": [
+          "tweet_text",
+          "class_label"
+        ],
+        "file": "data\\raw\\humaid\\validation.parquet",
+        "sha256": "cf25434741170e0a5457a2ad74640b94c287c009d294618635fd1f04ed364682"
+      },
+      "test": {
+        "rows": 15160,
+        "columns": [
+          "tweet_text",
+          "class_label"
+        ],
+        "file": "data\\raw\\humaid\\test.parquet",
+        "sha256": "bc19c12bf9ffc3bf00ba0c2e4f10ae0770bf6a14ccd2a5d06266cc435f186653"
+      }
+    }
+  },
+  "crisismmd": {
+    "repository": "QCRI/CrisisMMD",
+    "config": "humanitarian (text-only)",
+    "url": "https://huggingface.co/datasets/QCRI/CrisisMMD",
+    "license": "CC-BY-NC-SA-4.0 (see Hugging Face dataset card)",
+    "citation": "Alam et al., CrisisMMD: Multimodal Twitter Datasets from Natural Disasters, ICWSM 2018",
+    "downloaded_at": "2026-12-02T05:16:16.253084+00:00",
+    "status": "downloaded",
+    "splits": {
+      "train": {
+        "rows": 13608,
+        "columns": [
+          "event_name",
+          "tweet_id",
+          "image_id",
+          "tweet_text",
+          "image_path",
+          "label"
+        ],
+        "file": "data\\raw\\crisismmd\\train.parquet",
+        "sha256": "d9be3d0440b57a4ded51bea6f78c60f39f19ed9d6a9e66be567623f1d3b1a94c"
+      },
+      "dev": {
+        "rows": 2237,
+        "columns": [
+          "event_name",
+          "tweet_id",
+          "image_id",
+          "tweet_text",
+          "image_path",
+          "label"
+        ],
+        "file": "data\\raw\\crisismmd\\dev.parquet",
+        "sha256": "bb656a6ee3ea48da172b906be35a1f98022ba91bbddd3d78d28f664bb011c998"
+      },
+      "test": {
+        "rows": 2237,
+        "columns": [
+          "event_name",
+          "tweet_id",
+          "image_id",
+          "tweet_text",
+          "image_path",
+          "label"
+        ],
+        "file": "data\\raw\\crisismmd\\test.parquet",
+        "sha256": "c5b933e32fb19535a9391ef71211251c9ee69d75f03922b537f4913832fe85b1"
+      }
+    }
+  },
+  "crisislext26": {
+    "repository": "sajao/CrisisLex (CrisisLexT26)",
+    "url": "https://github.com/sajao/CrisisLex/tree/master/data/CrisisLexT26",
+    "checked_at": "2026-12-02T05:16:17.715821+00:00",
+    "accessible": true,
+    "http_status": 200,
+    "note": "Optional external evaluation dataset"
+  }
+}

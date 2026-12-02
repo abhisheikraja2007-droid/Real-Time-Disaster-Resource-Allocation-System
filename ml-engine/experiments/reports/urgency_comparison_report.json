@@ -1,0 +1,111 @@
+{
+  "hyperparameters": {
+    "n_estimators": 250,
+    "learning_rate": 0.04,
+    "max_depth": 5,
+    "num_leaves": 15,
+    "min_child_samples": 40,
+    "colsample_bytree": 0.8,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "reg_alpha": 1.0,
+    "reg_lambda": 2.0,
+    "monotone_constraints": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "random_state": 42,
+    "n_jobs": 1,
+    "verbose": -1
+  },
+  "feature_provenance": {
+    "total_corroboration_count": "WEAKLY_SUPERVISED_FEATURE (capped to limit brigading)",
+    "responder_verified_flag": "SIMULATED_OPERATIONAL_FEATURE",
+    "trapped_victims_count": "WEAKLY_SUPERVISED_FEATURE (regex/NLP extraction)",
+    "medical_trauma_count": "WEAKLY_SUPERVISED_FEATURE (regex/NLP extraction)",
+    "children_elderly_count": "WEAKLY_SUPERVISED_FEATURE (regex/NLP extraction)",
+    "rising_water_flag": "WEAKLY_SUPERVISED_FEATURE (regex/NLP extraction)",
+    "infrastructure_collapse_flag": "REAL_NLP_SIGNAL / WEAKLY_SUPERVISED_FEATURE",
+    "medical_demand": "WEAKLY_SUPERVISED_FEATURE",
+    "rescue_demand": "WEAKLY_SUPERVISED_FEATURE",
+    "food_water_demand": "WEAKLY_SUPERVISED_FEATURE",
+    "shelter_demand": "WEAKLY_SUPERVISED_FEATURE",
+    "unfulfilled_time_mins": "SIMULATED_OPERATIONAL_FEATURE",
+    "waiting_time_penalty": "SIMULATED_OPERATIONAL_FEATURE (unfulfilled_time_mins ** 1.35)",
+    "incident_count": "REAL_OBSERVATIONS (clustered count)",
+    "unique_source_count": "REAL_OBSERVATIONS (deduplicated source count)",
+    "severity_score": "REAL_NLP_SIGNAL + WEAKLY_SUPERVISED_FEATURE",
+    "urgency_target": "SYNTHETIC_TARGET (simulation-based ranking target, not human ground truth)"
+  },
+  "group_kfold_5_oof": {
+    "mae": 1.7774,
+    "rmse": 2.5773,
+    "spearman": 0.9847,
+    "ndcg_at_10": 0.9808
+  },
+  "fold_metrics": [
+    {
+      "mae": 1.8511,
+      "rmse": 2.6149,
+      "spearman": 0.9849,
+      "ndcg_at_10": 0.9752,
+      "fold": 1
+    },
+    {
+      "mae": 1.7623,
+      "rmse": 2.4467,
+      "spearman": 0.9838,
+      "ndcg_at_10": 0.9961,
+      "fold": 2
+    },
+    {
+      "mae": 1.6309,
+      "rmse": 2.3215,
+      "spearman": 0.9846,
+      "ndcg_at_10": 0.9811,
+      "fold": 3
+    },
+    {
+      "mae": 1.8402,
+      "rmse": 2.6827,
+      "spearman": 0.9837,
+      "ndcg_at_10": 0.9851,
+      "fold": 4
+    },
+    {
+      "mae": 1.8026,
+      "rmse": 2.7931,
+      "spearman": 0.9865,
+      "ndcg_at_10": 0.9945,
+      "fold": 5
+    }
+  ],
+  "rule_based_baseline": {
+    "mae": 20.0182,
+    "rmse": 22.2902,
+    "spearman": 0.919,
+    "ndcg_at_10": 0.9557
+  },
+  "phase1_synthetic_baseline": {
+    "mae": 0.801,
+    "rmse": 1.3424,
+    "spearman": 0.9932,
+    "ndcg_at_10": 0.9981,
+    "note": "Evaluated in-sample on regenerated distribution for comparison"
+  },
+  "model_path": "D:\\projects\\Real-Time Disaster Resource Allocation System\\ml-engine\\data\\urgency_lgbm_regularized.txt"
+}

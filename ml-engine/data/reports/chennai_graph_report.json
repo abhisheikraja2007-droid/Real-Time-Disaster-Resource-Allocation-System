@@ -1,0 +1,11 @@
+{
+  "graph_source": "synthetic_chennai_8x8_with_real_srtm_dem",
+  "overpass_status": "blocked_timeout_from_network",
+  "node_count": 64,
+  "edge_count": 274,
+  "elevation_source": "AWS SRTMGL1 30m (N13E080 + N12E080)",
+  "elevation_coverage": 1.0,
+  "min_elevation_m": -15.0,
+  "max_elevation_m": 23.0,
+  "mean_elevation_m": 6.94
+}
