@@ -1,0 +1,26 @@
+{
+  "train_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "validation_years": [
+    2022
+  ],
+  "ood_test_years": [
+    2023
+  ],
+  "train_rows": 54049,
+  "val_rows": 8760,
+  "ood_test_rows": 8758,
+  "event_overlap_count": 0,
+  "temporal_overlap_count": 0,
+  "synthetic_rows_in_real_splits": 0,
+  "direct_resource_demand_labels_available": false,
+  "target_type": "hazard_intensity_observed_reanalysis",
+  "output_csv": "D:\\projects\\Real-Time Disaster Resource Allocation System\\ml-engine\\data\\processed\\forecast_train_real.csv"
+}

@@ -77,6 +77,12 @@ export function getSocket(): Socket {
     useDisasterStore.getState().setForecastPayload(fcs, preps);
   });
 
+  socket.on("live-feeds:updated", (payload: unknown) => {
+    if (payload && typeof payload === "object" && "active_mode" in payload) {
+      useDisasterStore.getState().setLiveFeeds(payload as any);
+    }
+  });
+
   socket.on("system:error", (err: { message?: string }) => {
     useDisasterStore.getState().setError(err?.message || "Unknown system error");
   });

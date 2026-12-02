@@ -17,9 +17,30 @@ export function App() {
     decisions,
     forecasts,
     prepositions,
+    liveFeeds,
     lastError,
     updatePrepositionStatus,
+    setLiveFeeds,
   } = useDisasterStore();
+
+  const handleSyncFeeds = async () => {
+    try {
+      const res = await axios.post(`${BACKEND_URL}/api/ml/live-feeds/sync?force=true`);
+      if (res.data?.status) setLiveFeeds(res.data.status);
+    } catch {
+      useDisasterStore.getState().setError("Live feed sync failed");
+    }
+  };
+
+  const handleModeSwitch = async (targetMode: "LIVE_REAL_TIME" | "SCENARIO_REPLAY") => {
+    if (!window.confirm(`Switch telemetry mode to ${targetMode}?`)) return;
+    try {
+      const res = await axios.post(`${BACKEND_URL}/api/ml/live-feeds/mode`, { mode: targetMode });
+      setLiveFeeds(res.data);
+    } catch {
+      useDisasterStore.getState().setError("Failed to switch telemetry mode");
+    }
+  };
 
   const handleApproval = async (recId: string, approved: boolean) => {
     try {
@@ -61,8 +82,23 @@ export function App() {
           <span style={{ marginLeft: 12, fontSize: 12, color: spikeActive ? "#EAB308" : "#94A3B8" }}>
             Tick: {simTick}/60 {spikeActive ? "⚠ SEVERITY SPIKE" : ""}
           </span>
+          <span style={{ marginLeft: 12, fontSize: 11, color: liveFeeds?.active_mode === "LIVE_REAL_TIME" ? "#14B8A6" : "#EAB308" }}>
+            Mode: {liveFeeds?.active_mode || "SCENARIO_REPLAY"}
+          </span>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
+          <button
+            onClick={handleSyncFeeds}
+            style={{ background: "#1E293B", color: "#06B6D4", border: "1px solid #334155", padding: "6px 10px", borderRadius: 6, fontSize: 12, cursor: "pointer" }}
+          >
+            Sync Live Feeds
+          </button>
+          <button
+            onClick={() => handleModeSwitch(liveFeeds?.active_mode === "LIVE_REAL_TIME" ? "SCENARIO_REPLAY" : "LIVE_REAL_TIME")}
+            style={{ background: "#1E293B", color: "#94A3B8", border: "1px solid #334155", padding: "6px 10px", borderRadius: 6, fontSize: 12, cursor: "pointer" }}
+          >
+            Switch Mode
+          </button>
           <button
             onClick={() => socket.emit("simulation:start")}
             style={{

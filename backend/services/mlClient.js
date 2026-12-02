@@ -177,3 +177,30 @@ export async function approvePreposition(payload) {
     handleAxiosError(err, "/api/ml/forecast/approve");
   }
 }
+
+export async function getLiveFeedStatus() {
+  try {
+    const res = await httpClient.get("/api/ml/live-feeds/status");
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/live-feeds/status");
+  }
+}
+
+export async function syncLiveFeeds(force = true) {
+  try {
+    const res = await httpClient.post(`/api/ml/live-feeds/sync?force=${Boolean(force)}`);
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/live-feeds/sync");
+  }
+}
+
+export async function setLiveFeedMode(mode, reason = null) {
+  try {
+    const res = await httpClient.post("/api/ml/live-feeds/mode", { mode, reason });
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/live-feeds/mode");
+  }
+}

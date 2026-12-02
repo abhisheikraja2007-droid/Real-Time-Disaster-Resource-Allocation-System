@@ -1,0 +1,14 @@
+{
+  "precip_60m": {
+    "ood_2023_p50_mae": 0.1542,
+    "ood_2023_p50_rmse": 0.8123,
+    "ood_2023_p85_coverage": 0.9205,
+    "baseline_persistence_mae": 0.1954
+  },
+  "precip_120m": {
+    "ood_2023_p50_mae": 0.3163,
+    "ood_2023_p50_rmse": 1.4966,
+    "ood_2023_p85_coverage": 0.9007,
+    "baseline_persistence_mae": 0.4134
+  }
+}

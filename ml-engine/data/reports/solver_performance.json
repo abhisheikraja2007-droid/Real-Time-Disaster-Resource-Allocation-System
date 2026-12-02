@@ -1,8 +1,8 @@
 {
-  "warm_start_total_api_ms": 2007.686,
+  "warm_start_total_api_ms": 2004.323,
   "solver_metrics": {
-    "solve_time_ms": 2003.648,
-    "problem_build_time_ms": 2.544,
+    "solve_time_ms": 2000.995,
+    "problem_build_time_ms": 2.227,
     "warm_start_used": true,
     "solver_status": "ROUTING_SUCCESS",
     "objective_value": 1464.0,

@@ -23,3 +23,5 @@ data/raw/**/*.parquet
 data/raw/**/*.zip
 data/raw/real_telemetry/
 data/processed/**/*.parquet
+data/processed/india_flood_inventory/
+data/processed/forecast_train_real.csv

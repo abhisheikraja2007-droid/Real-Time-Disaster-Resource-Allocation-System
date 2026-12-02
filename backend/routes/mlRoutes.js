@@ -6,9 +6,12 @@ import {
   computeTravelMatrix,
   getForecast,
   getGraphStatus,
+  getLiveFeedStatus,
   MlServiceError,
   optimizeDispatch,
   reportRoadEvent,
+  setLiveFeedMode,
+  syncLiveFeeds,
   triageIncidents,
 } from "../services/mlClient.js";
 
@@ -104,6 +107,33 @@ router.post("/forecast", async (req, res) => {
 router.post("/forecast/approve", async (req, res) => {
   try {
     const data = await approvePreposition(req.body);
+    res.json(data);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+router.get("/live-feeds/status", async (_req, res) => {
+  try {
+    const data = await getLiveFeedStatus();
+    res.json(data);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+router.post("/live-feeds/sync", async (req, res) => {
+  try {
+    const data = await syncLiveFeeds(req.query.force !== "false");
+    res.json(data);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+router.post("/live-feeds/mode", async (req, res) => {
+  try {
+    const data = await setLiveFeedMode(req.body?.mode, req.body?.reason || null);
     res.json(data);
   } catch (err) {
     sendError(res, err);

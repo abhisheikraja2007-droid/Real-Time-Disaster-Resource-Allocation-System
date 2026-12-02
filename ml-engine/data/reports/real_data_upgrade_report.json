@@ -1,0 +1,200 @@
+{
+  "generated_at": "2026-12-02T06:23:14Z",
+  "datasets": {
+    "dfsi": {
+      "dataset_name": "DFSI",
+      "source_url": "https://zenodo.org/records/16994648/files/DFSI.csv?download=1",
+      "retrieved_at_utc": "2026-12-02T06:19:17.557568+00:00",
+      "sha256": "25cb6ad0ad7b8b681ece2c99dcc6030de1debf2569f5e8e8a47a4144d90a8cac",
+      "file_size_bytes": 29118,
+      "format": "csv",
+      "schema": [
+        "Unnamed: 0",
+        "State_Name",
+        "DFSI"
+      ],
+      "record_count": 744,
+      "null_counts": {
+        "Unnamed: 0": 0,
+        "State_Name": 0,
+        "DFSI": 1
+      },
+      "duplicate_rows": 0,
+      "provenance": "verified_real_historical_zenodo_16994648",
+      "validation_status": "valid",
+      "limitations": []
+    },
+    "flood_inventory": {
+      "dataset_name": "India Flood Inventory v1",
+      "source_url": "https://zenodo.org/records/4742143/files/India-Flood-Inventory-v1.zip?download=1",
+      "retrieved_at_utc": "2026-12-02T06:21:09.904976+00:00",
+      "sha256": "2269e76921e48bd495745eaa16a25169eb99d136d4bd472cfad36fd6c9ec91d8",
+      "file_size_bytes": 10207109,
+      "format": "zip/csv",
+      "extracted_files": [
+        "India-Flood-Inventory-main/",
+        "India-Flood-Inventory-main/Dataset/",
+        "India-Flood-Inventory-main/Dataset/IndianFloodInventroy(IFI).csv",
+        "India-Flood-Inventory-main/Dataset/read.md",
+        "India-Flood-Inventory-main/README.md",
+        "India-Flood-Inventory-main/ShapeFiles(IFI)/",
+        "India-Flood-Inventory-main/ShapeFiles(IFI)/MasterShapeFile(IFI).zip",
+        "India-Flood-Inventory-main/ShapeFiles(IFI)/read.md"
+      ],
+      "schema": [
+        "UEI",
+        "Start Date",
+        "End Date",
+        "Duration(Days)",
+        "Main Cause",
+        "Location",
+        "Districts",
+        "State",
+        "Latitude",
+        "Longitude",
+        "Severity",
+        "Area Affected",
+        "Human fatality",
+        "Human injured",
+        "Human Displaced",
+        "Animal Fatality",
+        "Description of Casualties/injured",
+        "Extent of damage ",
+        "Event Source",
+        "Event Souce ID"
+      ],
+      "record_count": 4738,
+      "temporal_coverage": {
+        "start": "#VALUE!",
+        "end": "2019-11-30"
+      },
+      "provenance": "verified_real_historical_zenodo_4742143",
+      "validation_status": "valid",
+      "limitations": []
+    },
+    "weather": {
+      "dataset_name": "Open-Meteo Historical Weather (Chennai)",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at_utc": "2026-12-02T06:21:34.579081+00:00",
+      "sha256": "27d7920a9647012b69c4645b0dec3612681f46ad490eafcb51a3768c7b065e39",
+      "file_size_bytes": 2506182,
+      "format": "json",
+      "schema": [
+        "time",
+        "precipitation",
+        "rain",
+        "soil_moisture_0_to_7cm"
+      ],
+      "record_count": 71592,
+      "temporal_coverage": {
+        "start": "2015-11-01T00:00",
+        "end": "2023-12-31T23:00"
+      },
+      "geographic_coverage": "Chennai (13.0827, 80.2707)",
+      "units": {
+        "time": "iso8601",
+        "precipitation": "mm",
+        "rain": "mm",
+        "soil_moisture_0_to_7cm": "m\u00b3/m\u00b3"
+      },
+      "soil_moisture_missing_count": 0,
+      "provenance": "era5_reanalysis_open_meteo_archive",
+      "validation_status": "valid",
+      "limitations": [
+        "ERA5 reanalysis gridded data (not point rain-gauge measurement)"
+      ]
+    },
+    "glofas": {
+      "dataset_name": "Open-Meteo GloFAS River Discharge (Chennai)",
+      "source_url": "https://flood-api.open-meteo.com/v1/flood",
+      "retrieved_at_utc": "2026-12-02T06:21:36.726841+00:00",
+      "sha256": "86a4cede1de221cd326050bb6909a9eedcd3d1abb2cdb114ff43c83e78da553d",
+      "file_size_bytes": 68931,
+      "format": "json",
+      "schema": [
+        "time",
+        "river_discharge",
+        "river_discharge_max"
+      ],
+      "record_count": 2983,
+      "non_null_discharge_count": 0,
+      "temporal_coverage": {
+        "start": "2015-11-01",
+        "end": "2023-12-31"
+      },
+      "units": {
+        "time": "iso8601",
+        "river_discharge": "m\u00b3/s",
+        "river_discharge_max": "m\u00b3/s"
+      },
+      "provenance": "glofas_modelled_reanalysis_not_observed_gauge",
+      "validation_status": "valid_with_empty_river_cell",
+      "limitations": [
+        "Modelled GloFAS reanalysis grid (not direct Chennai river-gauge observation)"
+      ]
+    },
+    "madras_osm": {
+      "dataset_name": "BBBike Madras OSM PBF",
+      "source_url": "https://download.bbbike.org/osm/bbbike/Madras/Madras.osm.pbf",
+      "retrieved_at_utc": "2026-12-02T06:21:50.162891+00:00",
+      "validation_status": "failed",
+      "error": "Failed downloading https://download.bbbike.org/osm/bbbike/Madras/Madras.osm.pbf: 404 Client Error: Not Found for url: https://download.bbbike.org/osm/bbbike/Madras/Madras.osm.pbf"
+    }
+  },
+  "split_audit": {
+    "train_years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "validation_years": [
+      2022
+    ],
+    "ood_test_years": [
+      2023
+    ],
+    "train_rows": 54049,
+    "val_rows": 8760,
+    "ood_test_rows": 8758,
+    "event_overlap_count": 0,
+    "temporal_overlap_count": 0,
+    "synthetic_rows_in_real_splits": 0,
+    "direct_resource_demand_labels_available": false,
+    "target_type": "hazard_intensity_observed_reanalysis",
+    "output_csv": "D:\\projects\\Real-Time Disaster Resource Allocation System\\ml-engine\\data\\processed\\forecast_train_real.csv"
+  },
+  "hazard_evaluation": {
+    "precip_60m": {
+      "ood_2023_p50_mae": 0.1542,
+      "ood_2023_p50_rmse": 0.8123,
+      "ood_2023_p85_coverage": 0.9205,
+      "baseline_persistence_mae": 0.1954
+    },
+    "precip_120m": {
+      "ood_2023_p50_mae": 0.3163,
+      "ood_2023_p50_rmse": 1.4966,
+      "ood_2023_p85_coverage": 0.9007,
+      "baseline_persistence_mae": 0.4134
+    }
+  },
+  "road_graph": {
+    "source": "srtm_enriched_grid",
+    "is_synthetic": true,
+    "nodes": 64,
+    "edges": 274,
+    "srtm_elevation_coverage": 1.0,
+    "osm_pbf_status": "failed_404"
+  },
+  "live_telemetry_smoke_test": {
+    "active_mode": "LIVE_REAL_TIME",
+    "weather": "healthy",
+    "earthquake": "healthy",
+    "gdacs": "healthy",
+    "gdacs_alerts_count": 30,
+    "usgs_local_count": 0
+  }
+}

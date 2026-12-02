@@ -9,6 +9,12 @@ import type {
   ZoneState,
 } from "../types/contracts";
 
+export interface LiveFeedStatus {
+  active_mode: "LIVE_REAL_TIME" | "SCENARIO_REPLAY" | "DEGRADED_LIVE";
+  fallback_reason?: string | null;
+  sources: Record<string, { status: string; last_successful_fetch: string | null; cache_age_seconds: number | null; is_stale: boolean; last_error: string | null }>;
+}
+
 interface DisasterState {
   connected: boolean;
   simTick: number;
@@ -21,6 +27,7 @@ interface DisasterState {
   roadEvents: RoadEventNotice[];
   forecasts: ZoneForecast[];
   prepositions: PrepositionRecommendation[];
+  liveFeeds: LiveFeedStatus | null;
   lastError: string | null;
   setConnected: (connected: boolean) => void;
   setSimTick: (tick: number, spikeActive?: boolean) => void;
@@ -31,6 +38,7 @@ interface DisasterState {
   addRoadEvent: (ev: RoadEventNotice) => void;
   setForecastPayload: (forecasts: ZoneForecast[], prepositions: PrepositionRecommendation[]) => void;
   updatePrepositionStatus: (id: string, status: PrepositionRecommendation["status"]) => void;
+  setLiveFeeds: (status: LiveFeedStatus) => void;
   setError: (msg: string | null) => void;
   resetAll: () => void;
 }
@@ -47,6 +55,7 @@ export const useDisasterStore = create<DisasterState>((set) => ({
   roadEvents: [],
   forecasts: [],
   prepositions: [],
+  liveFeeds: null,
   lastError: null,
   setConnected: (connected) => set({ connected }),
   setSimTick: (simTick, spikeActive = false) => set({ simTick, spikeActive }),
@@ -73,6 +82,7 @@ export const useDisasterStore = create<DisasterState>((set) => ({
     set((s) => ({
       prepositions: s.prepositions.map((p) => (p.recommendation_id === id ? { ...p, status } : p)),
     })),
+  setLiveFeeds: (liveFeeds) => set({ liveFeeds }),
   setError: (lastError) => set({ lastError }),
   resetAll: () =>
     set({

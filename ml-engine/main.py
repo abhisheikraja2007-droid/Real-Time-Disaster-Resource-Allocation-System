@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from api.forecast import router as forecast_router
+from api.live_feeds import router as live_feeds_router
 from api.optimize import router as optimize_router
 from api.road_events import router as road_events_router
 from api.triage import router as triage_router
@@ -101,3 +102,4 @@ app.include_router(triage_router)
 app.include_router(optimize_router)
 app.include_router(road_events_router)
 app.include_router(forecast_router)
+app.include_router(live_feeds_router)
