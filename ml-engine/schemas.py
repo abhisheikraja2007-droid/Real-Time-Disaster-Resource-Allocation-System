@@ -1,0 +1,206 @@
+from datetime import datetime
+from typing import Literal, Optional
+import h3
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+
+class Coordinate(BaseModel):
+    lat: float = Field(ge=-90.0, le=90.0)
+    lng: float = Field(ge=-180.0, le=180.0)
+
+
+class DemandVector(BaseModel):
+    medical: int = Field(ge=0, default=0)
+    food_water: int = Field(ge=0, default=0)
+    rescue: int = Field(ge=0, default=0)
+    shelter: int = Field(ge=0, default=0)
+
+    def total_units(self) -> int:
+        return self.medical + self.food_water + self.rescue + self.shelter
+
+
+class DepotInventory(BaseModel):
+    medical: int = Field(ge=0, default=0)
+    food_water: int = Field(ge=0, default=0)
+    rescue: int = Field(ge=0, default=0)
+
+
+class SOSIncident(BaseModel):
+    id: str = Field(min_length=1)
+    lat: float = Field(ge=-90.0, le=90.0)
+    lng: float = Field(ge=-180.0, le=180.0)
+    raw_text: str = Field(min_length=1)
+    timestamp: datetime
+    source: Literal["citizen", "sensor", "responder"]
+    status: Literal["received", "verified", "dispatched", "resolved"] = "received"
+    duplicate_of: Optional[str] = None
+    related_incident_id: Optional[str] = None
+
+    @field_validator("timestamp")
+    @classmethod
+    def ensure_timezone_aware(cls, value: datetime) -> datetime:
+        if value.tzinfo is None or value.tzinfo.utcoffset(value) is None:
+            raise ValueError("timestamp must be timezone-aware ISO 8601")
+        return value
+
+
+class VulnerabilityFlag(BaseModel):
+    detected: bool
+    confidence: float = Field(ge=0.0, le=1.0)
+    evidence_terms: list[str] = Field(default_factory=list)
+
+
+class ZoneState(BaseModel):
+    zone_id: str = Field(min_length=1)
+    center_lat: float = Field(ge=-90.0, le=90.0)
+    center_lng: float = Field(ge=-180.0, le=180.0)
+    urgency_score: float = Field(ge=0.0, le=100.0)
+    demand_vector: DemandVector
+    unfulfilled_time_mins: float = Field(ge=0.0)
+    incident_count: int = Field(ge=0, default=0)
+    corroboration_count: int = Field(ge=0, default=0)
+    vulnerability_flags: dict[str, VulnerabilityFlag] = Field(default_factory=dict)
+    urgency_drivers: list[str] = Field(default_factory=list)
+
+    @field_validator("zone_id")
+    @classmethod
+    def validate_h3_index(cls, value: str) -> str:
+        if not h3.is_valid_cell(value):
+            raise ValueError(f"Invalid H3 cell index: {value}")
+        return value
+
+
+class Depot(BaseModel):
+    depot_id: str = Field(min_length=1)
+    lat: float = Field(ge=-90.0, le=90.0)
+    lng: float = Field(ge=-180.0, le=180.0)
+    inventory: DepotInventory
+
+
+class Vehicle(BaseModel):
+    vehicle_id: str = Field(min_length=1)
+    depot_id: str = Field(min_length=1)
+    lat: float = Field(ge=-90.0, le=90.0)
+    lng: float = Field(ge=-180.0, le=180.0)
+    capacity: int = Field(gt=0)
+    status: Literal["idle", "en_route", "returning"]
+    assigned_route: list[Coordinate] = Field(default_factory=list)
+
+
+class RoadSegment(BaseModel):
+    edge_id: str = Field(min_length=1)
+    u: str = Field(min_length=1)
+    v: str = Field(min_length=1)
+    base_travel_time_sec: float = Field(gt=0.0)
+    status: Literal["open", "degraded", "blocked"]
+    risk_multiplier: float = Field(gt=0.0)
+
+
+class DispatchDecision(BaseModel):
+    allocation_id: str = Field(min_length=1)
+    vehicle_id: str = Field(min_length=1)
+    from_depot: str = Field(min_length=1)
+    to_zone: str = Field(min_length=1)
+    payload: DemandVector
+    route_coords: list[Coordinate]
+    eta_sec: float = Field(ge=0.0)
+    explanation_tags: list[str] = Field(default_factory=list)
+
+    @field_validator("to_zone")
+    @classmethod
+    def validate_target_zone(cls, value: str) -> str:
+        if not h3.is_valid_cell(value):
+            raise ValueError(f"Invalid target H3 zone_id: {value}")
+        return value
+
+
+class Shelter(BaseModel):
+    shelter_id: str = Field(min_length=1)
+    lat: float = Field(ge=-90.0, le=90.0)
+    lng: float = Field(ge=-180.0, le=180.0)
+    total_bed_capacity: int = Field(ge=0)
+    occupied_beds: int = Field(ge=0)
+    available_beds: int = Field(ge=0)
+    operational_status: Literal["open", "full", "closed"]
+
+    @model_validator(mode="after")
+    def validate_beds(self) -> "Shelter":
+        if self.occupied_beds > self.total_bed_capacity:
+            raise ValueError("occupied_beds cannot exceed total_bed_capacity")
+        if self.occupied_beds + self.available_beds != self.total_bed_capacity:
+            raise ValueError("occupied_beds + available_beds must equal total_bed_capacity")
+        return self
+
+
+class HealthResponse(BaseModel):
+    status: str
+    service: str
+    version: str
+    phase: int
+
+
+class TriageRequest(BaseModel):
+    incidents: list[SOSIncident]
+    timestamp: datetime
+    simulation_mode: bool = True
+
+
+class TriageResponse(BaseModel):
+    success: bool = True
+    zones: list[ZoneState]
+    processed_count: int = Field(ge=0)
+    duplicate_count: int = Field(ge=0)
+    cluster_count: int = Field(ge=0, default=0)
+    filtered_count: int = Field(ge=0, default=0)
+    processing_time_ms: float = Field(ge=0.0)
+    model_version: str = "phase_1_v1"
+
+
+class OptimizationMetadata(BaseModel):
+    algorithm: str = "phase_0_mock"
+    processing_time_ms: float = Field(ge=0.0)
+
+
+class OptimizeRequest(BaseModel):
+    zones: list[ZoneState]
+    depots: list[Depot]
+    vehicles: list[Vehicle]
+    road_segments: list[RoadSegment] = Field(default_factory=list)
+    simulation_mode: bool = True
+
+
+class OptimizeResponse(BaseModel):
+    success: bool = True
+    decisions: list[DispatchDecision]
+    unassigned_zones: list[str]
+    optimization_metadata: OptimizationMetadata
+
+
+class RoadEventRequest(BaseModel):
+    event_id: str = Field(min_length=1)
+    edge_id: str = Field(min_length=1)
+    event_type: Literal["road_closure", "road_degradation", "weather_disruption", "road_cleared"]
+    severity: Literal["low", "medium", "high", "critical"]
+    status: Literal["open", "degraded", "blocked"]
+    risk_multiplier: float = Field(gt=0.0, default=2.0)
+
+
+class AffectedRoute(BaseModel):
+    vehicle_id: str
+    from_depot: str
+    to_zone: str
+    rerouted: bool
+    new_route_coords: list[Coordinate] = Field(default_factory=list)
+    new_eta_sec: Optional[float] = None
+    reason: Optional[str] = None
+
+
+class RoadEventResponse(BaseModel):
+    success: bool
+    event_id: str
+    edge_id: str
+    edge_found: bool
+    affected_routes: list[AffectedRoute]
+    rerouting_required: bool
+    updated_graph_version: int = Field(ge=1)
+    message: Optional[str] = None

@@ -1,0 +1,81 @@
+import { z } from "zod";
+
+export const CoordinateSchema = z.object({
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+});
+
+export const DemandVectorSchema = z.object({
+  medical: z.number().int().min(0),
+  food_water: z.number().int().min(0),
+  rescue: z.number().int().min(0),
+  shelter: z.number().int().min(0),
+});
+
+export const SOSIncidentSchema = z.object({
+  id: z.string().min(1),
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+  raw_text: z.string().min(1),
+  timestamp: z.string(),
+  source: z.enum(["citizen", "sensor", "responder"]),
+  status: z.enum(["received", "verified", "dispatched", "resolved"]),
+  duplicate_of: z.string().nullable().optional(),
+  related_incident_id: z.string().nullable().optional(),
+});
+
+export const VulnerabilityFlagSchema = z.object({
+  detected: z.boolean(),
+  confidence: z.number().min(0).max(1),
+  evidence_terms: z.array(z.string()).default([]),
+});
+
+export const ZoneStateSchema = z.object({
+  zone_id: z.string().regex(/^[0-9a-fA-F]{15}$/),
+  center_lat: z.number().min(-90).max(90),
+  center_lng: z.number().min(-180).max(180),
+  urgency_score: z.number().min(0).max(100),
+  demand_vector: DemandVectorSchema,
+  unfulfilled_time_mins: z.number().min(0),
+  incident_count: z.number().int().min(0),
+  corroboration_count: z.number().int().min(0).optional(),
+  vulnerability_flags: z.record(z.string(), VulnerabilityFlagSchema).optional(),
+  urgency_drivers: z.array(z.string()).optional(),
+});
+
+export const VehicleSchema = z.object({
+  vehicle_id: z.string().min(1),
+  depot_id: z.string().min(1),
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+  capacity: z.number().int().positive(),
+  status: z.enum(["idle", "en_route", "returning"]),
+  assigned_route: z.array(CoordinateSchema),
+});
+
+export const DispatchDecisionSchema = z.object({
+  allocation_id: z.string().min(1),
+  vehicle_id: z.string().min(1),
+  from_depot: z.string().min(1),
+  to_zone: z.string().regex(/^[0-9a-fA-F]{15}$/),
+  payload: DemandVectorSchema,
+  route_coords: z.array(CoordinateSchema),
+  eta_sec: z.number().min(0),
+  explanation_tags: z.array(z.string()),
+});
+
+export type Coordinate = z.infer<typeof CoordinateSchema>;
+export type DemandVector = z.infer<typeof DemandVectorSchema>;
+export type SOSIncident = z.infer<typeof SOSIncidentSchema>;
+export type ZoneState = z.infer<typeof ZoneStateSchema>;
+export type Vehicle = z.infer<typeof VehicleSchema>;
+export type DispatchDecision = z.infer<typeof DispatchDecisionSchema>;
+
+export const GEO_CONFIG = {
+  centerLat: Number(import.meta.env.VITE_GEO_CENTER_LAT || 13.0827),
+  centerLng: Number(import.meta.env.VITE_GEO_CENTER_LNG || 80.2707),
+  minLat: Number(import.meta.env.VITE_GEO_MIN_LAT || 12.98),
+  maxLat: Number(import.meta.env.VITE_GEO_MAX_LAT || 13.18),
+  minLng: Number(import.meta.env.VITE_GEO_MIN_LNG || 80.16),
+  maxLng: Number(import.meta.env.VITE_GEO_MAX_LNG || 80.32),
+};

@@ -1,0 +1,3127 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "sim_scenario_01",
+  "seed": 42,
+  "duration_minutes": 60,
+  "tick_interval_seconds": 60,
+  "geographic_bounds": {
+    "region": "Chennai Urban & Peri-Urban",
+    "center_lat": 13.0827,
+    "center_lng": 80.2707,
+    "min_lat": 12.98,
+    "max_lat": 13.18,
+    "min_lng": 80.16,
+    "max_lng": 80.32
+  },
+  "baseline": {
+    "depots": [
+      {
+        "depot_id": "depot_01",
+        "lat": 13.085,
+        "lng": 80.26,
+        "inventory": {
+          "medical": 55,
+          "food_water": 87,
+          "rescue": 25
+        }
+      },
+      {
+        "depot_id": "depot_02",
+        "lat": 13.035,
+        "lng": 80.23,
+        "inventory": {
+          "medical": 58,
+          "food_water": 97,
+          "rescue": 32
+        }
+      },
+      {
+        "depot_id": "depot_03",
+        "lat": 13.13,
+        "lng": 80.28,
+        "inventory": {
+          "medical": 42,
+          "food_water": 88,
+          "rescue": 28
+        }
+      },
+      {
+        "depot_id": "depot_04",
+        "lat": 13.01,
+        "lng": 80.19,
+        "inventory": {
+          "medical": 56,
+          "food_water": 127,
+          "rescue": 42
+        }
+      }
+    ],
+    "vehicles": [
+      {
+        "vehicle_id": "veh_01",
+        "depot_id": "depot_01",
+        "lat": 13.083348,
+        "lng": 80.259688,
+        "capacity": 12,
+        "status": "idle",
+        "assigned_route": []
+      },
+      {
+        "vehicle_id": "veh_02",
+        "depot_id": "depot_01",
+        "lat": 13.083375,
+        "lng": 80.258931,
+        "capacity": 20,
+        "status": "idle",
+        "assigned_route": []
+      },
+      {
+        "vehicle_id": "veh_03",
+        "depot_id": "depot_01",
+        "lat": 13.083106,
+        "lng": 80.258795,
+        "capacity": 20,
+        "status": "idle",
+        "assigned_route": []
+      },
+      {
+        "vehicle_id": "veh_04",
+        "depot_id": "depot_02",
+        "lat": 13.035805,
+        "lng": 80.229678,
+        "capacity": 16,
+        "status": "idle",
+        "assigned_route": []
+      },
+      {
+        "vehicle_id": "veh_05",
+        "depot_id": "depot_02",
+        "lat": 13.035357,
+        "lng": 80.231238,
+        "capacity": 12,
+        "status": "idle",
+        "assigned_route": []
+      },
+      {
+        "vehicle_id": "veh_06",
+        "depot_id": "depot_02",
+        "lat": 13.036035,
+        "lng": 80.228639,
+        "capacity": 16,
+        "status": "idle",
+        "assigned_route": []
+      },
+      {
+        "vehicle_id": "veh_07",
+        "depot_id": "depot_03",
+        "lat": 13.129361,
+        "lng": 80.278622,
+        "capacity": 16,
+        "status": "idle",
+        "assigned_route": []
+      },
+      {
+        "vehicle_id": "veh_08",
+        "depot_id": "depot_03",
+        "lat": 13.128409,
+        "lng": 80.27952,
+        "capacity": 16,
+        "status": "idle",
+        "assigned_route": []
+      },
+      {
+        "vehicle_id": "veh_09",
+        "depot_id": "depot_03",
+        "lat": 13.13139,
+        "lng": 80.280415,
+        "capacity": 12,
+        "status": "idle",
+        "assigned_route": []
+      },
+      {
+        "vehicle_id": "veh_10",
+        "depot_id": "depot_04",
+        "lat": 13.010919,
+        "lng": 80.190145,
+        "capacity": 16,
+        "status": "idle",
+        "assigned_route": []
+      },
+      {
+        "vehicle_id": "veh_11",
+        "depot_id": "depot_04",
+        "lat": 13.008315,
+        "lng": 80.189173,
+        "capacity": 20,
+        "status": "idle",
+        "assigned_route": []
+      },
+      {
+        "vehicle_id": "veh_12",
+        "depot_id": "depot_04",
+        "lat": 13.010474,
+        "lng": 80.191447,
+        "capacity": 20,
+        "status": "idle",
+        "assigned_route": []
+      }
+    ],
+    "shelters": [
+      {
+        "shelter_id": "shelter_01",
+        "lat": 13.072,
+        "lng": 80.245,
+        "total_bed_capacity": 180,
+        "occupied_beds": 45,
+        "available_beds": 135,
+        "operational_status": "open"
+      },
+      {
+        "shelter_id": "shelter_02",
+        "lat": 13.022,
+        "lng": 80.248,
+        "total_bed_capacity": 150,
+        "occupied_beds": 60,
+        "available_beds": 90,
+        "operational_status": "open"
+      },
+      {
+        "shelter_id": "shelter_03",
+        "lat": 13.12,
+        "lng": 80.22,
+        "total_bed_capacity": 120,
+        "occupied_beds": 20,
+        "available_beds": 100,
+        "operational_status": "open"
+      }
+    ]
+  },
+  "events": [
+    {
+      "event_id": "road_event_001",
+      "tick": 12,
+      "timestamp": "2026-12-02T04:12:00+00:00",
+      "edge_id": "edge_106",
+      "u": "n_2_7",
+      "v": "n_2_6",
+      "event_type": "road_closure",
+      "severity": "high",
+      "status": "blocked",
+      "affected_area": "Corridor n_2_7 -> n_2_6",
+      "operational_impact": "Waterlogging submerged arterial road"
+    },
+    {
+      "event_id": "road_event_002",
+      "tick": 24,
+      "timestamp": "2026-12-02T04:24:00+00:00",
+      "edge_id": "edge_014",
+      "u": "n_1_2",
+      "v": "n_0_2",
+      "event_type": "road_closure",
+      "severity": "critical",
+      "status": "blocked",
+      "affected_area": "Corridor n_1_2 -> n_0_2",
+      "operational_impact": "Bridge structural damage halted traffic"
+    },
+    {
+      "event_id": "road_event_003",
+      "tick": 38,
+      "timestamp": "2026-12-02T04:38:00+00:00",
+      "edge_id": "edge_035",
+      "u": "n_0_6",
+      "v": "n_1_7",
+      "event_type": "weather_disruption",
+      "severity": "medium",
+      "status": "degraded",
+      "affected_area": "Corridor n_0_6 -> n_1_7",
+      "operational_impact": "Heavy squall reduced visibility and lane speed"
+    },
+    {
+      "event_id": "severity_spike_025",
+      "tick": 25,
+      "timestamp": "2026-12-02T04:25:00+00:00",
+      "event_type": "severity_spike",
+      "severity": "critical",
+      "affected_area": "Adyar Basin & Central Chennai",
+      "operational_impact": "Embankment breach causing surge in trapped-civilian and medical SOS reports"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "sos_0001",
+      "lat": 12.993277,
+      "lng": 80.180823,
+      "raw_text": "people trapped in water",
+      "timestamp": "2026-12-02T04:00:29Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0002",
+      "lat": 13.104854,
+      "lng": 80.285748,
+      "raw_text": "plz send ambulance fast injured person bleeding",
+      "timestamp": "2026-12-02T04:00:15Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0003",
+      "lat": 13.040743,
+      "lng": 80.227659,
+      "raw_text": "building collasped 4 people under rubble",
+      "timestamp": "2026-12-02T04:01:49Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0004",
+      "lat": 13.075113,
+      "lng": 80.257599,
+      "raw_text": "need food and water for 25 people",
+      "timestamp": "2026-12-02T04:02:36Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0005",
+      "lat": 13.106254,
+      "lng": 80.289778,
+      "raw_text": "20 displaced residents need emergency shelter beds",
+      "timestamp": "2026-12-02T04:03:15Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0006",
+      "lat": 13.121216,
+      "lng": 80.287796,
+      "raw_text": "no drinking water since morning plz send rations",
+      "timestamp": "2026-12-02T04:03:08Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0007",
+      "lat": 13.121216,
+      "lng": 80.287796,
+      "raw_text": "no drinking water since morning plz send rations",
+      "timestamp": "2026-12-02T04:04:38Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": "sos_0006",
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0008",
+      "lat": 13.079473,
+      "lng": 80.273385,
+      "raw_text": "need food and water for 25 people",
+      "timestamp": "2026-12-02T04:05:07Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0009",
+      "lat": 13.121821,
+      "lng": 80.285325,
+      "raw_text": "urgent helpppp water rising fast trapped on roof",
+      "timestamp": "2026-12-02T04:06:46Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0010",
+      "lat": 13.127513,
+      "lng": 80.297135,
+      "raw_text": "elderly patient heart trouble need doctor asap",
+      "timestamp": "2026-12-02T04:06:32Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0011",
+      "lat": 12.985834,
+      "lng": 80.17815,
+      "raw_text": "elderly patient heart trouble need doctor asap",
+      "timestamp": "2026-12-02T04:07:07Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0012",
+      "lat": 13.124904,
+      "lng": 80.299087,
+      "raw_text": "plz send ambulance fast injured person bleeding",
+      "timestamp": "2026-12-02T04:08:05Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0013",
+      "lat": 13.089193,
+      "lng": 80.279549,
+      "raw_text": "3 ppl stuck near bridge help",
+      "timestamp": "2026-12-02T04:09:35Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0014",
+      "lat": 13.035222,
+      "lng": 80.244528,
+      "raw_text": "3 ppl stuck near bridge help",
+      "timestamp": "2026-12-02T04:09:25Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0015",
+      "lat": 13.127513,
+      "lng": 80.297135,
+      "raw_text": "elderly patient heart trouble need doctor asap",
+      "timestamp": "2026-12-02T04:10:35Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": "sos_0010",
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0016",
+      "lat": 13.044276,
+      "lng": 80.220301,
+      "raw_text": "plz send ambulance fast injured person bleeding",
+      "timestamp": "2026-12-02T04:11:02Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0017",
+      "lat": 13.102284,
+      "lng": 80.282464,
+      "raw_text": "3 ppl stuck near bridge help",
+      "timestamp": "2026-12-02T04:12:36Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0018",
+      "lat": 12.999604,
+      "lng": 80.256643,
+      "raw_text": "Need medical help urgently.",
+      "timestamp": "2026-12-02T04:12:22Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0019",
+      "lat": 13.124904,
+      "lng": 80.299087,
+      "raw_text": "plz send ambulance fast injured person bleeding",
+      "timestamp": "2026-12-02T04:13:51Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": "sos_0012",
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0020",
+      "lat": 12.986984,
+      "lng": 80.171283,
+      "raw_text": "20 displaced residents need emergency shelter beds",
+      "timestamp": "2026-12-02T04:14:15Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0021",
+      "lat": 13.081108,
+      "lng": 80.280818,
+      "raw_text": "Need medical help urgently.",
+      "timestamp": "2026-12-02T04:15:48Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0022",
+      "lat": 13.032457,
+      "lng": 80.233698,
+      "raw_text": "house flooded need shelter evacuation",
+      "timestamp": "2026-12-02T04:15:00Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0023",
+      "lat": 13.000226,
+      "lng": 80.265354,
+      "raw_text": "evacuate our street water entered ground floor",
+      "timestamp": "2026-12-02T04:16:18Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0024",
+      "lat": 13.054924,
+      "lng": 80.236317,
+      "raw_text": "need food and water for 25 people",
+      "timestamp": "2026-12-02T04:17:30Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0025",
+      "lat": 13.029393,
+      "lng": 80.234319,
+      "raw_text": "Need medical help urgently.",
+      "timestamp": "2026-12-02T04:18:15Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0026",
+      "lat": 12.996157,
+      "lng": 80.268328,
+      "raw_text": "Need medical help urgently.",
+      "timestamp": "2026-12-02T04:18:37Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0027",
+      "lat": 13.126472,
+      "lng": 80.281519,
+      "raw_text": "building collasped 4 people under rubble",
+      "timestamp": "2026-12-02T04:19:42Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0028",
+      "lat": 13.113102,
+      "lng": 80.301813,
+      "raw_text": "multiple casualties near junction need medical kit",
+      "timestamp": "2026-12-02T04:20:36Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0029",
+      "lat": 12.984879,
+      "lng": 80.171558,
+      "raw_text": "need food and water for 25 people",
+      "timestamp": "2026-12-02T04:21:23Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0030",
+      "lat": 13.104717,
+      "lng": 80.299145,
+      "raw_text": "elderly patient heart trouble need doctor asap",
+      "timestamp": "2026-12-02T04:21:06Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0031",
+      "lat": 13.035205,
+      "lng": 80.245012,
+      "raw_text": "building collasped 4 people under rubble",
+      "timestamp": "2026-12-02T04:22:13Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0032",
+      "lat": 13.106001,
+      "lng": 80.293559,
+      "raw_text": "roof blown off seeking safe shelter camp",
+      "timestamp": "2026-12-02T04:23:54Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0033",
+      "lat": 13.071284,
+      "lng": 80.26856,
+      "raw_text": "elderly patient heart trouble need doctor asap",
+      "timestamp": "2026-12-02T04:24:40Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0034",
+      "lat": 13.104824,
+      "lng": 80.288171,
+      "raw_text": "Need medical help urgently.",
+      "timestamp": "2026-12-02T04:24:44Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0035",
+      "lat": 13.013263,
+      "lng": 80.258129,
+      "raw_text": "building collasped near Adyar bridge need rescue and ambulance NOW",
+      "timestamp": "2026-12-02T04:25:02Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0036",
+      "lat": 13.003732,
+      "lng": 80.263784,
+      "raw_text": "CRITICAL embankment breach! 15 ppl trapped in water urgent helpppp",
+      "timestamp": "2026-12-02T04:25:13Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0037",
+      "lat": 13.009713,
+      "lng": 80.260071,
+      "raw_text": "20 displaced residents need emergency shelter beds",
+      "timestamp": "2026-12-02T04:25:15Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0038",
+      "lat": 13.012634,
+      "lng": 80.265019,
+      "raw_text": "house flooded need shelter evacuation",
+      "timestamp": "2026-12-02T04:25:21Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0039",
+      "lat": 13.015263,
+      "lng": 80.267594,
+      "raw_text": "no drinking water since morning plz send rations",
+      "timestamp": "2026-12-02T04:25:06Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0040",
+      "lat": 13.017221,
+      "lng": 80.267441,
+      "raw_text": "roof blown off seeking safe shelter camp",
+      "timestamp": "2026-12-02T04:25:50Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0041",
+      "lat": 13.034042,
+      "lng": 80.238581,
+      "raw_text": "need food and water for 25 people",
+      "timestamp": "2026-12-02T04:25:17Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0042",
+      "lat": 13.004418,
+      "lng": 80.25755,
+      "raw_text": "flash flood surge! people trapped on terrace plz send boat and medical",
+      "timestamp": "2026-12-02T04:26:07Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0043",
+      "lat": 13.012833,
+      "lng": 80.253579,
+      "raw_text": "flash flood surge! people trapped on terrace plz send boat and medical",
+      "timestamp": "2026-12-02T04:26:38Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0044",
+      "lat": 13.005753,
+      "lng": 80.261057,
+      "raw_text": "multiple casualties near junction need medical kit",
+      "timestamp": "2026-12-02T04:26:12Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0045",
+      "lat": 13.017221,
+      "lng": 80.267441,
+      "raw_text": "roof blown off seeking safe shelter camp",
+      "timestamp": "2026-12-02T04:27:42Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": "sos_0040",
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0046",
+      "lat": 13.013532,
+      "lng": 80.25937,
+      "raw_text": "CRITICAL embankment breach! 15 ppl trapped in water urgent helpppp",
+      "timestamp": "2026-12-02T04:27:19Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0047",
+      "lat": 13.006914,
+      "lng": 80.26007,
+      "raw_text": "no drinking water since morning plz send rations",
+      "timestamp": "2026-12-02T04:27:42Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0048",
+      "lat": 13.013846,
+      "lng": 80.260237,
+      "raw_text": "flash flood surge! people trapped on terrace plz send boat and medical",
+      "timestamp": "2026-12-02T04:28:53Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0049",
+      "lat": 12.998806,
+      "lng": 80.253991,
+      "raw_text": "flash flood surge! people trapped on terrace plz send boat and medical",
+      "timestamp": "2026-12-02T04:28:28Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0050",
+      "lat": 13.00961,
+      "lng": 80.257579,
+      "raw_text": "people trapped in water",
+      "timestamp": "2026-12-02T04:28:42Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0051",
+      "lat": 13.008927,
+      "lng": 80.254763,
+      "raw_text": "building collasped near Adyar bridge need rescue and ambulance NOW",
+      "timestamp": "2026-12-02T04:29:14Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0052",
+      "lat": 13.008927,
+      "lng": 80.254763,
+      "raw_text": "multiple casualties near junction need medical kit",
+      "timestamp": "2026-12-02T04:29:40Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": "sos_0051"
+    },
+    {
+      "id": "sos_0053",
+      "lat": 13.008011,
+      "lng": 80.260894,
+      "raw_text": "20 displaced residents need emergency shelter beds",
+      "timestamp": "2026-12-02T04:29:44Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0054",
+      "lat": 12.998889,
+      "lng": 80.261415,
+      "raw_text": "CRITICAL embankment breach! 15 ppl trapped in water urgent helpppp",
+      "timestamp": "2026-12-02T04:30:14Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0055",
+      "lat": 13.001614,
+      "lng": 80.264727,
+      "raw_text": "CRITICAL embankment breach! 15 ppl trapped in water urgent helpppp",
+      "timestamp": "2026-12-02T04:30:54Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0056",
+      "lat": 13.000742,
+      "lng": 80.251533,
+      "raw_text": "stranded family starving need food packets",
+      "timestamp": "2026-12-02T04:30:46Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0057",
+      "lat": 13.013072,
+      "lng": 80.256228,
+      "raw_text": "SOS!! 30 people stranded without food water or shelter urgent!!",
+      "timestamp": "2026-12-02T04:31:47Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0058",
+      "lat": 13.012584,
+      "lng": 80.256601,
+      "raw_text": "flash flood surge! people trapped on terrace plz send boat and medical",
+      "timestamp": "2026-12-02T04:31:33Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0059",
+      "lat": 13.006554,
+      "lng": 80.253228,
+      "raw_text": "no drinking water since morning plz send rations",
+      "timestamp": "2026-12-02T04:31:20Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0060",
+      "lat": 13.012584,
+      "lng": 80.256601,
+      "raw_text": "people trapped in water",
+      "timestamp": "2026-12-02T04:32:21Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": "sos_0058"
+    },
+    {
+      "id": "sos_0061",
+      "lat": 13.007482,
+      "lng": 80.256052,
+      "raw_text": "SOS!! 30 people stranded without food water or shelter urgent!!",
+      "timestamp": "2026-12-02T04:32:49Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0062",
+      "lat": 13.008145,
+      "lng": 80.260528,
+      "raw_text": "evacuate our street water entered ground floor",
+      "timestamp": "2026-12-02T04:32:22Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0063",
+      "lat": 13.003578,
+      "lng": 80.25564,
+      "raw_text": "SOS!! 30 people stranded without food water or shelter urgent!!",
+      "timestamp": "2026-12-02T04:33:47Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0064",
+      "lat": 13.007538,
+      "lng": 80.259052,
+      "raw_text": "building collasped near Adyar bridge need rescue and ambulance NOW",
+      "timestamp": "2026-12-02T04:33:31Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0065",
+      "lat": 12.999264,
+      "lng": 80.254778,
+      "raw_text": "20 displaced residents need emergency shelter beds",
+      "timestamp": "2026-12-02T04:33:08Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0066",
+      "lat": 13.014492,
+      "lng": 80.257946,
+      "raw_text": "CRITICAL embankment breach! 15 ppl trapped in water urgent helpppp",
+      "timestamp": "2026-12-02T04:34:27Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0067",
+      "lat": 12.999264,
+      "lng": 80.254778,
+      "raw_text": "20 displaced residents need emergency shelter beds",
+      "timestamp": "2026-12-02T04:34:21Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": "sos_0065",
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0068",
+      "lat": 13.01098,
+      "lng": 80.255466,
+      "raw_text": "roof blown off seeking safe shelter camp",
+      "timestamp": "2026-12-02T04:34:30Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0069",
+      "lat": 12.992988,
+      "lng": 80.169625,
+      "raw_text": "people trapped in water",
+      "timestamp": "2026-12-02T04:35:41Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0070",
+      "lat": 13.089819,
+      "lng": 80.283289,
+      "raw_text": "plz send ambulance fast injured person bleeding",
+      "timestamp": "2026-12-02T04:36:30Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0071",
+      "lat": 13.084491,
+      "lng": 80.262803,
+      "raw_text": "no drinking water since morning plz send rations",
+      "timestamp": "2026-12-02T04:36:47Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0072",
+      "lat": 13.090478,
+      "lng": 80.261285,
+      "raw_text": "elderly patient heart trouble need doctor asap",
+      "timestamp": "2026-12-02T04:37:24Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0073",
+      "lat": 13.019161,
+      "lng": 80.248953,
+      "raw_text": "people trapped in water",
+      "timestamp": "2026-12-02T04:38:19Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0074",
+      "lat": 13.090478,
+      "lng": 80.261285,
+      "raw_text": "elderly patient heart trouble need doctor asap",
+      "timestamp": "2026-12-02T04:39:26Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": "sos_0072"
+    },
+    {
+      "id": "sos_0075",
+      "lat": 12.995755,
+      "lng": 80.270302,
+      "raw_text": "20 displaced residents need emergency shelter beds",
+      "timestamp": "2026-12-02T04:39:46Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0076",
+      "lat": 13.117546,
+      "lng": 80.301549,
+      "raw_text": "evacuate our street water entered ground floor",
+      "timestamp": "2026-12-02T04:40:37Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0077",
+      "lat": 13.109325,
+      "lng": 80.282674,
+      "raw_text": "stranded family starving need food packets",
+      "timestamp": "2026-12-02T04:41:29Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0078",
+      "lat": 13.163037,
+      "lng": 80.179932,
+      "raw_text": "20 displaced residents need emergency shelter beds",
+      "timestamp": "2026-12-02T04:42:16Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0079",
+      "lat": 13.10813,
+      "lng": 80.292492,
+      "raw_text": "plz send ambulance fast injured person bleeding",
+      "timestamp": "2026-12-02T04:42:46Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0080",
+      "lat": 13.00648,
+      "lng": 80.264629,
+      "raw_text": "evacuate our street water entered ground floor",
+      "timestamp": "2026-12-02T04:43:05Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0081",
+      "lat": 13.106505,
+      "lng": 80.29517,
+      "raw_text": "stranded family starving need food packets",
+      "timestamp": "2026-12-02T04:44:22Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0082",
+      "lat": 13.020706,
+      "lng": 80.258811,
+      "raw_text": "roof blown off seeking safe shelter camp",
+      "timestamp": "2026-12-02T04:45:14Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0083",
+      "lat": 13.088896,
+      "lng": 80.265535,
+      "raw_text": "3 ppl stuck near bridge help",
+      "timestamp": "2026-12-02T04:45:30Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0084",
+      "lat": 13.120588,
+      "lng": 80.303145,
+      "raw_text": "need food and water for 25 people",
+      "timestamp": "2026-12-02T04:46:18Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0085",
+      "lat": 13.037905,
+      "lng": 80.228563,
+      "raw_text": "building collasped 4 people under rubble",
+      "timestamp": "2026-12-02T04:47:03Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0086",
+      "lat": 13.119828,
+      "lng": 80.279336,
+      "raw_text": "house flooded need shelter evacuation",
+      "timestamp": "2026-12-02T04:48:36Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0087",
+      "lat": 13.113443,
+      "lng": 80.288133,
+      "raw_text": "elderly patient heart trouble need doctor asap",
+      "timestamp": "2026-12-02T04:48:30Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0088",
+      "lat": 13.00648,
+      "lng": 80.264629,
+      "raw_text": "evacuate our street water entered ground floor",
+      "timestamp": "2026-12-02T04:49:19Z",
+      "source": "sensor",
+      "status": "received",
+      "duplicate_of": "sos_0080",
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0089",
+      "lat": 13.09653,
+      "lng": 80.260017,
+      "raw_text": "urgent helpppp water rising fast trapped on roof",
+      "timestamp": "2026-12-02T04:50:28Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0090",
+      "lat": 13.124385,
+      "lng": 80.303521,
+      "raw_text": "Need medical help urgently.",
+      "timestamp": "2026-12-02T04:51:13Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0091",
+      "lat": 13.03521,
+      "lng": 80.222373,
+      "raw_text": "plz send ambulance fast injured person bleeding",
+      "timestamp": "2026-12-02T04:51:28Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0092",
+      "lat": 13.000955,
+      "lng": 80.249881,
+      "raw_text": "house flooded need shelter evacuation",
+      "timestamp": "2026-12-02T04:52:16Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0093",
+      "lat": 13.039704,
+      "lng": 80.235348,
+      "raw_text": "no drinking water since morning plz send rations",
+      "timestamp": "2026-12-02T04:53:10Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0094",
+      "lat": 13.116961,
+      "lng": 80.298879,
+      "raw_text": "house flooded need shelter evacuation",
+      "timestamp": "2026-12-02T04:54:19Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0095",
+      "lat": 13.019195,
+      "lng": 80.257413,
+      "raw_text": "Need medical help urgently.",
+      "timestamp": "2026-12-02T04:54:47Z",
+      "source": "responder",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0096",
+      "lat": 13.117204,
+      "lng": 80.276524,
+      "raw_text": "elderly patient heart trouble need doctor asap",
+      "timestamp": "2026-12-02T04:55:48Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0097",
+      "lat": 12.989646,
+      "lng": 80.176818,
+      "raw_text": "urgent helpppp water rising fast trapped on roof",
+      "timestamp": "2026-12-02T04:56:31Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0098",
+      "lat": 13.08186,
+      "lng": 80.268134,
+      "raw_text": "plz send ambulance fast injured person bleeding",
+      "timestamp": "2026-12-02T04:57:44Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0099",
+      "lat": 13.00087,
+      "lng": 80.269865,
+      "raw_text": "multiple casualties near junction need medical kit",
+      "timestamp": "2026-12-02T04:57:16Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0100",
+      "lat": 13.103546,
+      "lng": 80.297431,
+      "raw_text": "multiple casualties near junction need medical kit",
+      "timestamp": "2026-12-02T04:58:12Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    },
+    {
+      "id": "sos_0101",
+      "lat": 13.117734,
+      "lng": 80.289758,
+      "raw_text": "plz send ambulance fast injured person bleeding",
+      "timestamp": "2026-12-02T04:59:08Z",
+      "source": "citizen",
+      "status": "received",
+      "duplicate_of": null,
+      "related_incident_id": null
+    }
+  ],
+  "timeline": [
+    {
+      "tick": 0,
+      "timestamp": "2026-12-02T04:00:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0001",
+          "lat": 12.993277,
+          "lng": 80.180823,
+          "raw_text": "people trapped in water",
+          "timestamp": "2026-12-02T04:00:29Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0002",
+          "lat": 13.104854,
+          "lng": 80.285748,
+          "raw_text": "plz send ambulance fast injured person bleeding",
+          "timestamp": "2026-12-02T04:00:15Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 1,
+      "timestamp": "2026-12-02T04:01:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0003",
+          "lat": 13.040743,
+          "lng": 80.227659,
+          "raw_text": "building collasped 4 people under rubble",
+          "timestamp": "2026-12-02T04:01:49Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 2,
+      "timestamp": "2026-12-02T04:02:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0004",
+          "lat": 13.075113,
+          "lng": 80.257599,
+          "raw_text": "need food and water for 25 people",
+          "timestamp": "2026-12-02T04:02:36Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 3,
+      "timestamp": "2026-12-02T04:03:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0005",
+          "lat": 13.106254,
+          "lng": 80.289778,
+          "raw_text": "20 displaced residents need emergency shelter beds",
+          "timestamp": "2026-12-02T04:03:15Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0006",
+          "lat": 13.121216,
+          "lng": 80.287796,
+          "raw_text": "no drinking water since morning plz send rations",
+          "timestamp": "2026-12-02T04:03:08Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 4,
+      "timestamp": "2026-12-02T04:04:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0007",
+          "lat": 13.121216,
+          "lng": 80.287796,
+          "raw_text": "no drinking water since morning plz send rations",
+          "timestamp": "2026-12-02T04:04:38Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": "sos_0006",
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 5,
+      "timestamp": "2026-12-02T04:05:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0008",
+          "lat": 13.079473,
+          "lng": 80.273385,
+          "raw_text": "need food and water for 25 people",
+          "timestamp": "2026-12-02T04:05:07Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 6,
+      "timestamp": "2026-12-02T04:06:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0009",
+          "lat": 13.121821,
+          "lng": 80.285325,
+          "raw_text": "urgent helpppp water rising fast trapped on roof",
+          "timestamp": "2026-12-02T04:06:46Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0010",
+          "lat": 13.127513,
+          "lng": 80.297135,
+          "raw_text": "elderly patient heart trouble need doctor asap",
+          "timestamp": "2026-12-02T04:06:32Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 7,
+      "timestamp": "2026-12-02T04:07:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0011",
+          "lat": 12.985834,
+          "lng": 80.17815,
+          "raw_text": "elderly patient heart trouble need doctor asap",
+          "timestamp": "2026-12-02T04:07:07Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 8,
+      "timestamp": "2026-12-02T04:08:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0012",
+          "lat": 13.124904,
+          "lng": 80.299087,
+          "raw_text": "plz send ambulance fast injured person bleeding",
+          "timestamp": "2026-12-02T04:08:05Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 9,
+      "timestamp": "2026-12-02T04:09:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0013",
+          "lat": 13.089193,
+          "lng": 80.279549,
+          "raw_text": "3 ppl stuck near bridge help",
+          "timestamp": "2026-12-02T04:09:35Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0014",
+          "lat": 13.035222,
+          "lng": 80.244528,
+          "raw_text": "3 ppl stuck near bridge help",
+          "timestamp": "2026-12-02T04:09:25Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 10,
+      "timestamp": "2026-12-02T04:10:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0015",
+          "lat": 13.127513,
+          "lng": 80.297135,
+          "raw_text": "elderly patient heart trouble need doctor asap",
+          "timestamp": "2026-12-02T04:10:35Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": "sos_0010",
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 11,
+      "timestamp": "2026-12-02T04:11:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0016",
+          "lat": 13.044276,
+          "lng": 80.220301,
+          "raw_text": "plz send ambulance fast injured person bleeding",
+          "timestamp": "2026-12-02T04:11:02Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 12,
+      "timestamp": "2026-12-02T04:12:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0017",
+          "lat": 13.102284,
+          "lng": 80.282464,
+          "raw_text": "3 ppl stuck near bridge help",
+          "timestamp": "2026-12-02T04:12:36Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0018",
+          "lat": 12.999604,
+          "lng": 80.256643,
+          "raw_text": "Need medical help urgently.",
+          "timestamp": "2026-12-02T04:12:22Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [
+        {
+          "event_id": "road_event_001",
+          "tick": 12,
+          "timestamp": "2026-12-02T04:12:00+00:00",
+          "edge_id": "edge_106",
+          "u": "n_2_7",
+          "v": "n_2_6",
+          "event_type": "road_closure",
+          "severity": "high",
+          "status": "blocked",
+          "affected_area": "Corridor n_2_7 -> n_2_6",
+          "operational_impact": "Waterlogging submerged arterial road"
+        }
+      ],
+      "special_events": []
+    },
+    {
+      "tick": 13,
+      "timestamp": "2026-12-02T04:13:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0019",
+          "lat": 13.124904,
+          "lng": 80.299087,
+          "raw_text": "plz send ambulance fast injured person bleeding",
+          "timestamp": "2026-12-02T04:13:51Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": "sos_0012",
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 14,
+      "timestamp": "2026-12-02T04:14:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0020",
+          "lat": 12.986984,
+          "lng": 80.171283,
+          "raw_text": "20 displaced residents need emergency shelter beds",
+          "timestamp": "2026-12-02T04:14:15Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 15,
+      "timestamp": "2026-12-02T04:15:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0021",
+          "lat": 13.081108,
+          "lng": 80.280818,
+          "raw_text": "Need medical help urgently.",
+          "timestamp": "2026-12-02T04:15:48Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0022",
+          "lat": 13.032457,
+          "lng": 80.233698,
+          "raw_text": "house flooded need shelter evacuation",
+          "timestamp": "2026-12-02T04:15:00Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 16,
+      "timestamp": "2026-12-02T04:16:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0023",
+          "lat": 13.000226,
+          "lng": 80.265354,
+          "raw_text": "evacuate our street water entered ground floor",
+          "timestamp": "2026-12-02T04:16:18Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 17,
+      "timestamp": "2026-12-02T04:17:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0024",
+          "lat": 13.054924,
+          "lng": 80.236317,
+          "raw_text": "need food and water for 25 people",
+          "timestamp": "2026-12-02T04:17:30Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 18,
+      "timestamp": "2026-12-02T04:18:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0025",
+          "lat": 13.029393,
+          "lng": 80.234319,
+          "raw_text": "Need medical help urgently.",
+          "timestamp": "2026-12-02T04:18:15Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0026",
+          "lat": 12.996157,
+          "lng": 80.268328,
+          "raw_text": "Need medical help urgently.",
+          "timestamp": "2026-12-02T04:18:37Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 19,
+      "timestamp": "2026-12-02T04:19:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0027",
+          "lat": 13.126472,
+          "lng": 80.281519,
+          "raw_text": "building collasped 4 people under rubble",
+          "timestamp": "2026-12-02T04:19:42Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 20,
+      "timestamp": "2026-12-02T04:20:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0028",
+          "lat": 13.113102,
+          "lng": 80.301813,
+          "raw_text": "multiple casualties near junction need medical kit",
+          "timestamp": "2026-12-02T04:20:36Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 21,
+      "timestamp": "2026-12-02T04:21:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0029",
+          "lat": 12.984879,
+          "lng": 80.171558,
+          "raw_text": "need food and water for 25 people",
+          "timestamp": "2026-12-02T04:21:23Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0030",
+          "lat": 13.104717,
+          "lng": 80.299145,
+          "raw_text": "elderly patient heart trouble need doctor asap",
+          "timestamp": "2026-12-02T04:21:06Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 22,
+      "timestamp": "2026-12-02T04:22:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0031",
+          "lat": 13.035205,
+          "lng": 80.245012,
+          "raw_text": "building collasped 4 people under rubble",
+          "timestamp": "2026-12-02T04:22:13Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 23,
+      "timestamp": "2026-12-02T04:23:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0032",
+          "lat": 13.106001,
+          "lng": 80.293559,
+          "raw_text": "roof blown off seeking safe shelter camp",
+          "timestamp": "2026-12-02T04:23:54Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 24,
+      "timestamp": "2026-12-02T04:24:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0033",
+          "lat": 13.071284,
+          "lng": 80.26856,
+          "raw_text": "elderly patient heart trouble need doctor asap",
+          "timestamp": "2026-12-02T04:24:40Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0034",
+          "lat": 13.104824,
+          "lng": 80.288171,
+          "raw_text": "Need medical help urgently.",
+          "timestamp": "2026-12-02T04:24:44Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [
+        {
+          "event_id": "road_event_002",
+          "tick": 24,
+          "timestamp": "2026-12-02T04:24:00+00:00",
+          "edge_id": "edge_014",
+          "u": "n_1_2",
+          "v": "n_0_2",
+          "event_type": "road_closure",
+          "severity": "critical",
+          "status": "blocked",
+          "affected_area": "Corridor n_1_2 -> n_0_2",
+          "operational_impact": "Bridge structural damage halted traffic"
+        }
+      ],
+      "special_events": []
+    },
+    {
+      "tick": 25,
+      "timestamp": "2026-12-02T04:25:00+00:00",
+      "spike_active": true,
+      "zone_pressure_multiplier": 2.2,
+      "new_incidents": [
+        {
+          "id": "sos_0035",
+          "lat": 13.013263,
+          "lng": 80.258129,
+          "raw_text": "building collasped near Adyar bridge need rescue and ambulance NOW",
+          "timestamp": "2026-12-02T04:25:02Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0036",
+          "lat": 13.003732,
+          "lng": 80.263784,
+          "raw_text": "CRITICAL embankment breach! 15 ppl trapped in water urgent helpppp",
+          "timestamp": "2026-12-02T04:25:13Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0037",
+          "lat": 13.009713,
+          "lng": 80.260071,
+          "raw_text": "20 displaced residents need emergency shelter beds",
+          "timestamp": "2026-12-02T04:25:15Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0038",
+          "lat": 13.012634,
+          "lng": 80.265019,
+          "raw_text": "house flooded need shelter evacuation",
+          "timestamp": "2026-12-02T04:25:21Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0039",
+          "lat": 13.015263,
+          "lng": 80.267594,
+          "raw_text": "no drinking water since morning plz send rations",
+          "timestamp": "2026-12-02T04:25:06Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0040",
+          "lat": 13.017221,
+          "lng": 80.267441,
+          "raw_text": "roof blown off seeking safe shelter camp",
+          "timestamp": "2026-12-02T04:25:50Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0041",
+          "lat": 13.034042,
+          "lng": 80.238581,
+          "raw_text": "need food and water for 25 people",
+          "timestamp": "2026-12-02T04:25:17Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": [
+        {
+          "event_id": "severity_spike_025",
+          "tick": 25,
+          "timestamp": "2026-12-02T04:25:00+00:00",
+          "event_type": "severity_spike",
+          "severity": "critical",
+          "affected_area": "Adyar Basin & Central Chennai",
+          "operational_impact": "Embankment breach causing surge in trapped-civilian and medical SOS reports"
+        }
+      ]
+    },
+    {
+      "tick": 26,
+      "timestamp": "2026-12-02T04:26:00+00:00",
+      "spike_active": true,
+      "zone_pressure_multiplier": 1.5,
+      "new_incidents": [
+        {
+          "id": "sos_0042",
+          "lat": 13.004418,
+          "lng": 80.25755,
+          "raw_text": "flash flood surge! people trapped on terrace plz send boat and medical",
+          "timestamp": "2026-12-02T04:26:07Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0043",
+          "lat": 13.012833,
+          "lng": 80.253579,
+          "raw_text": "flash flood surge! people trapped on terrace plz send boat and medical",
+          "timestamp": "2026-12-02T04:26:38Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0044",
+          "lat": 13.005753,
+          "lng": 80.261057,
+          "raw_text": "multiple casualties near junction need medical kit",
+          "timestamp": "2026-12-02T04:26:12Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 27,
+      "timestamp": "2026-12-02T04:27:00+00:00",
+      "spike_active": true,
+      "zone_pressure_multiplier": 1.5,
+      "new_incidents": [
+        {
+          "id": "sos_0045",
+          "lat": 13.017221,
+          "lng": 80.267441,
+          "raw_text": "roof blown off seeking safe shelter camp",
+          "timestamp": "2026-12-02T04:27:42Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": "sos_0040",
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0046",
+          "lat": 13.013532,
+          "lng": 80.25937,
+          "raw_text": "CRITICAL embankment breach! 15 ppl trapped in water urgent helpppp",
+          "timestamp": "2026-12-02T04:27:19Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0047",
+          "lat": 13.006914,
+          "lng": 80.26007,
+          "raw_text": "no drinking water since morning plz send rations",
+          "timestamp": "2026-12-02T04:27:42Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 28,
+      "timestamp": "2026-12-02T04:28:00+00:00",
+      "spike_active": true,
+      "zone_pressure_multiplier": 1.5,
+      "new_incidents": [
+        {
+          "id": "sos_0048",
+          "lat": 13.013846,
+          "lng": 80.260237,
+          "raw_text": "flash flood surge! people trapped on terrace plz send boat and medical",
+          "timestamp": "2026-12-02T04:28:53Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0049",
+          "lat": 12.998806,
+          "lng": 80.253991,
+          "raw_text": "flash flood surge! people trapped on terrace plz send boat and medical",
+          "timestamp": "2026-12-02T04:28:28Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0050",
+          "lat": 13.00961,
+          "lng": 80.257579,
+          "raw_text": "people trapped in water",
+          "timestamp": "2026-12-02T04:28:42Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 29,
+      "timestamp": "2026-12-02T04:29:00+00:00",
+      "spike_active": true,
+      "zone_pressure_multiplier": 1.5,
+      "new_incidents": [
+        {
+          "id": "sos_0051",
+          "lat": 13.008927,
+          "lng": 80.254763,
+          "raw_text": "building collasped near Adyar bridge need rescue and ambulance NOW",
+          "timestamp": "2026-12-02T04:29:14Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0052",
+          "lat": 13.008927,
+          "lng": 80.254763,
+          "raw_text": "multiple casualties near junction need medical kit",
+          "timestamp": "2026-12-02T04:29:40Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": "sos_0051"
+        },
+        {
+          "id": "sos_0053",
+          "lat": 13.008011,
+          "lng": 80.260894,
+          "raw_text": "20 displaced residents need emergency shelter beds",
+          "timestamp": "2026-12-02T04:29:44Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 30,
+      "timestamp": "2026-12-02T04:30:00+00:00",
+      "spike_active": true,
+      "zone_pressure_multiplier": 1.5,
+      "new_incidents": [
+        {
+          "id": "sos_0054",
+          "lat": 12.998889,
+          "lng": 80.261415,
+          "raw_text": "CRITICAL embankment breach! 15 ppl trapped in water urgent helpppp",
+          "timestamp": "2026-12-02T04:30:14Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0055",
+          "lat": 13.001614,
+          "lng": 80.264727,
+          "raw_text": "CRITICAL embankment breach! 15 ppl trapped in water urgent helpppp",
+          "timestamp": "2026-12-02T04:30:54Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0056",
+          "lat": 13.000742,
+          "lng": 80.251533,
+          "raw_text": "stranded family starving need food packets",
+          "timestamp": "2026-12-02T04:30:46Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 31,
+      "timestamp": "2026-12-02T04:31:00+00:00",
+      "spike_active": true,
+      "zone_pressure_multiplier": 1.5,
+      "new_incidents": [
+        {
+          "id": "sos_0057",
+          "lat": 13.013072,
+          "lng": 80.256228,
+          "raw_text": "SOS!! 30 people stranded without food water or shelter urgent!!",
+          "timestamp": "2026-12-02T04:31:47Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0058",
+          "lat": 13.012584,
+          "lng": 80.256601,
+          "raw_text": "flash flood surge! people trapped on terrace plz send boat and medical",
+          "timestamp": "2026-12-02T04:31:33Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0059",
+          "lat": 13.006554,
+          "lng": 80.253228,
+          "raw_text": "no drinking water since morning plz send rations",
+          "timestamp": "2026-12-02T04:31:20Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 32,
+      "timestamp": "2026-12-02T04:32:00+00:00",
+      "spike_active": true,
+      "zone_pressure_multiplier": 1.5,
+      "new_incidents": [
+        {
+          "id": "sos_0060",
+          "lat": 13.012584,
+          "lng": 80.256601,
+          "raw_text": "people trapped in water",
+          "timestamp": "2026-12-02T04:32:21Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": "sos_0058"
+        },
+        {
+          "id": "sos_0061",
+          "lat": 13.007482,
+          "lng": 80.256052,
+          "raw_text": "SOS!! 30 people stranded without food water or shelter urgent!!",
+          "timestamp": "2026-12-02T04:32:49Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0062",
+          "lat": 13.008145,
+          "lng": 80.260528,
+          "raw_text": "evacuate our street water entered ground floor",
+          "timestamp": "2026-12-02T04:32:22Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 33,
+      "timestamp": "2026-12-02T04:33:00+00:00",
+      "spike_active": true,
+      "zone_pressure_multiplier": 1.5,
+      "new_incidents": [
+        {
+          "id": "sos_0063",
+          "lat": 13.003578,
+          "lng": 80.25564,
+          "raw_text": "SOS!! 30 people stranded without food water or shelter urgent!!",
+          "timestamp": "2026-12-02T04:33:47Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0064",
+          "lat": 13.007538,
+          "lng": 80.259052,
+          "raw_text": "building collasped near Adyar bridge need rescue and ambulance NOW",
+          "timestamp": "2026-12-02T04:33:31Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0065",
+          "lat": 12.999264,
+          "lng": 80.254778,
+          "raw_text": "20 displaced residents need emergency shelter beds",
+          "timestamp": "2026-12-02T04:33:08Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 34,
+      "timestamp": "2026-12-02T04:34:00+00:00",
+      "spike_active": true,
+      "zone_pressure_multiplier": 1.5,
+      "new_incidents": [
+        {
+          "id": "sos_0066",
+          "lat": 13.014492,
+          "lng": 80.257946,
+          "raw_text": "CRITICAL embankment breach! 15 ppl trapped in water urgent helpppp",
+          "timestamp": "2026-12-02T04:34:27Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0067",
+          "lat": 12.999264,
+          "lng": 80.254778,
+          "raw_text": "20 displaced residents need emergency shelter beds",
+          "timestamp": "2026-12-02T04:34:21Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": "sos_0065",
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0068",
+          "lat": 13.01098,
+          "lng": 80.255466,
+          "raw_text": "roof blown off seeking safe shelter camp",
+          "timestamp": "2026-12-02T04:34:30Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 35,
+      "timestamp": "2026-12-02T04:35:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0069",
+          "lat": 12.992988,
+          "lng": 80.169625,
+          "raw_text": "people trapped in water",
+          "timestamp": "2026-12-02T04:35:41Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 36,
+      "timestamp": "2026-12-02T04:36:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0070",
+          "lat": 13.089819,
+          "lng": 80.283289,
+          "raw_text": "plz send ambulance fast injured person bleeding",
+          "timestamp": "2026-12-02T04:36:30Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0071",
+          "lat": 13.084491,
+          "lng": 80.262803,
+          "raw_text": "no drinking water since morning plz send rations",
+          "timestamp": "2026-12-02T04:36:47Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 37,
+      "timestamp": "2026-12-02T04:37:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0072",
+          "lat": 13.090478,
+          "lng": 80.261285,
+          "raw_text": "elderly patient heart trouble need doctor asap",
+          "timestamp": "2026-12-02T04:37:24Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 38,
+      "timestamp": "2026-12-02T04:38:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0073",
+          "lat": 13.019161,
+          "lng": 80.248953,
+          "raw_text": "people trapped in water",
+          "timestamp": "2026-12-02T04:38:19Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [
+        {
+          "event_id": "road_event_003",
+          "tick": 38,
+          "timestamp": "2026-12-02T04:38:00+00:00",
+          "edge_id": "edge_035",
+          "u": "n_0_6",
+          "v": "n_1_7",
+          "event_type": "weather_disruption",
+          "severity": "medium",
+          "status": "degraded",
+          "affected_area": "Corridor n_0_6 -> n_1_7",
+          "operational_impact": "Heavy squall reduced visibility and lane speed"
+        }
+      ],
+      "special_events": []
+    },
+    {
+      "tick": 39,
+      "timestamp": "2026-12-02T04:39:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0074",
+          "lat": 13.090478,
+          "lng": 80.261285,
+          "raw_text": "elderly patient heart trouble need doctor asap",
+          "timestamp": "2026-12-02T04:39:26Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": "sos_0072"
+        },
+        {
+          "id": "sos_0075",
+          "lat": 12.995755,
+          "lng": 80.270302,
+          "raw_text": "20 displaced residents need emergency shelter beds",
+          "timestamp": "2026-12-02T04:39:46Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 40,
+      "timestamp": "2026-12-02T04:40:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0076",
+          "lat": 13.117546,
+          "lng": 80.301549,
+          "raw_text": "evacuate our street water entered ground floor",
+          "timestamp": "2026-12-02T04:40:37Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 41,
+      "timestamp": "2026-12-02T04:41:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0077",
+          "lat": 13.109325,
+          "lng": 80.282674,
+          "raw_text": "stranded family starving need food packets",
+          "timestamp": "2026-12-02T04:41:29Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 42,
+      "timestamp": "2026-12-02T04:42:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0078",
+          "lat": 13.163037,
+          "lng": 80.179932,
+          "raw_text": "20 displaced residents need emergency shelter beds",
+          "timestamp": "2026-12-02T04:42:16Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0079",
+          "lat": 13.10813,
+          "lng": 80.292492,
+          "raw_text": "plz send ambulance fast injured person bleeding",
+          "timestamp": "2026-12-02T04:42:46Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 43,
+      "timestamp": "2026-12-02T04:43:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0080",
+          "lat": 13.00648,
+          "lng": 80.264629,
+          "raw_text": "evacuate our street water entered ground floor",
+          "timestamp": "2026-12-02T04:43:05Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 44,
+      "timestamp": "2026-12-02T04:44:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0081",
+          "lat": 13.106505,
+          "lng": 80.29517,
+          "raw_text": "stranded family starving need food packets",
+          "timestamp": "2026-12-02T04:44:22Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 45,
+      "timestamp": "2026-12-02T04:45:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0082",
+          "lat": 13.020706,
+          "lng": 80.258811,
+          "raw_text": "roof blown off seeking safe shelter camp",
+          "timestamp": "2026-12-02T04:45:14Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0083",
+          "lat": 13.088896,
+          "lng": 80.265535,
+          "raw_text": "3 ppl stuck near bridge help",
+          "timestamp": "2026-12-02T04:45:30Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 46,
+      "timestamp": "2026-12-02T04:46:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0084",
+          "lat": 13.120588,
+          "lng": 80.303145,
+          "raw_text": "need food and water for 25 people",
+          "timestamp": "2026-12-02T04:46:18Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 47,
+      "timestamp": "2026-12-02T04:47:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0085",
+          "lat": 13.037905,
+          "lng": 80.228563,
+          "raw_text": "building collasped 4 people under rubble",
+          "timestamp": "2026-12-02T04:47:03Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 48,
+      "timestamp": "2026-12-02T04:48:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0086",
+          "lat": 13.119828,
+          "lng": 80.279336,
+          "raw_text": "house flooded need shelter evacuation",
+          "timestamp": "2026-12-02T04:48:36Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0087",
+          "lat": 13.113443,
+          "lng": 80.288133,
+          "raw_text": "elderly patient heart trouble need doctor asap",
+          "timestamp": "2026-12-02T04:48:30Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 49,
+      "timestamp": "2026-12-02T04:49:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0088",
+          "lat": 13.00648,
+          "lng": 80.264629,
+          "raw_text": "evacuate our street water entered ground floor",
+          "timestamp": "2026-12-02T04:49:19Z",
+          "source": "sensor",
+          "status": "received",
+          "duplicate_of": "sos_0080",
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 50,
+      "timestamp": "2026-12-02T04:50:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0089",
+          "lat": 13.09653,
+          "lng": 80.260017,
+          "raw_text": "urgent helpppp water rising fast trapped on roof",
+          "timestamp": "2026-12-02T04:50:28Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 51,
+      "timestamp": "2026-12-02T04:51:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0090",
+          "lat": 13.124385,
+          "lng": 80.303521,
+          "raw_text": "Need medical help urgently.",
+          "timestamp": "2026-12-02T04:51:13Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0091",
+          "lat": 13.03521,
+          "lng": 80.222373,
+          "raw_text": "plz send ambulance fast injured person bleeding",
+          "timestamp": "2026-12-02T04:51:28Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 52,
+      "timestamp": "2026-12-02T04:52:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0092",
+          "lat": 13.000955,
+          "lng": 80.249881,
+          "raw_text": "house flooded need shelter evacuation",
+          "timestamp": "2026-12-02T04:52:16Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 53,
+      "timestamp": "2026-12-02T04:53:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0093",
+          "lat": 13.039704,
+          "lng": 80.235348,
+          "raw_text": "no drinking water since morning plz send rations",
+          "timestamp": "2026-12-02T04:53:10Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 54,
+      "timestamp": "2026-12-02T04:54:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0094",
+          "lat": 13.116961,
+          "lng": 80.298879,
+          "raw_text": "house flooded need shelter evacuation",
+          "timestamp": "2026-12-02T04:54:19Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0095",
+          "lat": 13.019195,
+          "lng": 80.257413,
+          "raw_text": "Need medical help urgently.",
+          "timestamp": "2026-12-02T04:54:47Z",
+          "source": "responder",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 55,
+      "timestamp": "2026-12-02T04:55:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0096",
+          "lat": 13.117204,
+          "lng": 80.276524,
+          "raw_text": "elderly patient heart trouble need doctor asap",
+          "timestamp": "2026-12-02T04:55:48Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 56,
+      "timestamp": "2026-12-02T04:56:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0097",
+          "lat": 12.989646,
+          "lng": 80.176818,
+          "raw_text": "urgent helpppp water rising fast trapped on roof",
+          "timestamp": "2026-12-02T04:56:31Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 57,
+      "timestamp": "2026-12-02T04:57:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0098",
+          "lat": 13.08186,
+          "lng": 80.268134,
+          "raw_text": "plz send ambulance fast injured person bleeding",
+          "timestamp": "2026-12-02T04:57:44Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        },
+        {
+          "id": "sos_0099",
+          "lat": 13.00087,
+          "lng": 80.269865,
+          "raw_text": "multiple casualties near junction need medical kit",
+          "timestamp": "2026-12-02T04:57:16Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 58,
+      "timestamp": "2026-12-02T04:58:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0100",
+          "lat": 13.103546,
+          "lng": 80.297431,
+          "raw_text": "multiple casualties near junction need medical kit",
+          "timestamp": "2026-12-02T04:58:12Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    },
+    {
+      "tick": 59,
+      "timestamp": "2026-12-02T04:59:00+00:00",
+      "spike_active": false,
+      "zone_pressure_multiplier": 1.0,
+      "new_incidents": [
+        {
+          "id": "sos_0101",
+          "lat": 13.117734,
+          "lng": 80.289758,
+          "raw_text": "plz send ambulance fast injured person bleeding",
+          "timestamp": "2026-12-02T04:59:08Z",
+          "source": "citizen",
+          "status": "received",
+          "duplicate_of": null,
+          "related_incident_id": null
+        }
+      ],
+      "road_events": [],
+      "special_events": []
+    }
+  ]
+}

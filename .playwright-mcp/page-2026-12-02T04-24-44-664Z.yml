@@ -1,0 +1,656 @@
+- generic [ref=f10e2]:
+  - generic [ref=f10e3]:
+    - banner "Global navigation menu" [ref=f10e4]:
+      - generic [ref=f10e5]:
+        - generic [ref=f10e6]:
+          - button "Open menu" [ref=f10e8] [cursor=pointer]
+          - link "Homepage (g then d)" [ref=f10e11] [cursor=pointer]:
+            - /url: /
+        - generic [ref=f10e14]:
+          - navigation "Breadcrumbs" [ref=f10e15]:
+            - list [ref=f10e16]:
+              - listitem [ref=f10e17]:
+                - link "Repositories" [ref=f10e18] [cursor=pointer]:
+                  - /url: /repos
+          - generic [ref=f10e20]:
+            - button "Open quick search dialog, type / to search" [ref=f10e22] [cursor=pointer]:
+              - generic [ref=f10e24]:
+                - generic:
+                  - text: Type
+                  - generic: /
+                  - text: to search
+            - button "Command palette" [disabled] [ref=f10e26]
+        - generic [ref=f10e29]:
+          - generic [ref=f10e30]:
+            - generic [ref=f10e33]:
+              - link "Chat with Copilot" [ref=f10e35] [cursor=pointer]:
+                - /url: /copilot
+              - button "Open Copilot…" [ref=f10e40] [cursor=pointer]
+            - button "Create new..." [ref=f10e42] [cursor=pointer]
+            - generic [ref=f10e44]:
+              - link "All issues (g then i)" [ref=f10e45] [cursor=pointer]:
+                - /url: /issues
+              - link "All pull requests (g then p)" [ref=f10e49] [cursor=pointer]:
+                - /url: /pulls
+              - link "All repositories" [ref=f10e52] [cursor=pointer]:
+                - /url: /repos
+          - link "You have no unread notifications (g then n)" [ref=f10e55] [cursor=pointer]:
+            - /url: /notifications
+          - button "Open user navigation menu" [ref=f10e59] [cursor=pointer]:
+            - img "Abhisheik Raja ST" [ref=f10e60]
+    - main [ref=f10e62]:
+      - generic [ref=f10e64]:
+        - complementary "Repository filters" [ref=f10e65]:
+          - navigation "Repositories" [ref=f10e69]:
+            - generic [ref=f10e70]:
+              - link "My contributions" [ref=f10e72] [cursor=pointer]:
+                - /url: "?q=contributed-by:@me"
+              - link "My repositories" [ref=f10e79] [cursor=pointer]:
+                - /url: "?q=owner:@me"
+              - link "My forks" [ref=f10e86] [cursor=pointer]:
+                - /url: "?q=owner:@me fork:true"
+              - link "Admin access" [ref=f10e93] [cursor=pointer]:
+                - /url: "?q=admin:@me"
+            - generic [ref=f10e100]:
+              - generic [ref=f10e101]:
+                - heading "Views" [level=2] [ref=f10e102]
+                - button "Create view" [ref=f10e108] [cursor=pointer]
+              - generic [ref=f10e111]: No saved views
+          - button "Collapse sidebar" [expanded] [ref=f10e120] [cursor=pointer]
+        - generic [ref=f10e123]:
+          - generic [ref=f10e127]:
+            - heading "My contributions" [level=1] [ref=f10e129]
+            - link "New repository" [ref=f10e132] [cursor=pointer]:
+              - /url: /new
+          - generic [ref=f10e137]:
+            - search "Filter repositories" [ref=f10e138]:
+              - form "Search repositories" [ref=f10e139]:
+                - generic [ref=f10e142]:
+                  - generic [ref=f10e143]:
+                    - generic [ref=f10e144]:
+                      - generic [ref=f10e146]:
+                        - text: "contributed-by:"
+                        - generic [ref=f10e147]: "@me"
+                      - combobox "Search repositories" [ref=f10e149]: contributed-by:@me
+                    - button "Clear filter" [ref=f10e150] [cursor=pointer]
+                  - button "Search" [ref=f10e153] [cursor=pointer]
+            - region "My contributions" [ref=f10e156]:
+              - generic [ref=f10e160]:
+                - heading "Repositories list" [level=2] [ref=f10e161]
+                - generic [ref=f10e162]:
+                  - heading "45 repositories" [level=2] [ref=f10e163]
+                  - generic [ref=f10e165]:
+                    - button "Sort by Relevance descending" [ref=f10e167] [cursor=pointer]:
+                      - generic [ref=f10e168]: Relevance
+                    - list "Repositories list display density" [ref=f10e170]:
+                      - listitem [ref=f10e171]:
+                        - button "Comfortable display density" [pressed] [ref=f10e172] [cursor=pointer]
+                      - listitem [ref=f10e176]:
+                        - button "Compact display density" [ref=f10e177] [cursor=pointer]
+                - list "Repositories list" [ref=f10e181]:
+                  - listitem "." [ref=f10e182]:
+                    - generic [ref=f10e183]:
+                      - heading [level=3] [ref=f10e184]:
+                        - link "vsp-2007/PlantCare" [ref=f10e185] [cursor=pointer]:
+                          - /url: /vsp-2007/PlantCare
+                          - generic [ref=f10e187]:
+                            - generic [ref=f10e188]: vsp-2007/
+                            - text: PlantCare
+                      - generic [ref=f10e189]: Public
+                      - link "vsp-2007/PlantCare's past year of commit activity" [ref=f10e191] [cursor=pointer]:
+                        - /url: /vsp-2007/PlantCare/graphs/commit-activity
+                    - generic [ref=f10e199]:
+                      - 'generic "PlantCare: Smart Plant Maintenance" [ref=f10e202]'
+                      - generic [ref=f10e203]:
+                        - generic [ref=f10e204]: TypeScript
+                        - generic [ref=f10e207]: •
+                        - link "0 forks in vsp-2007/PlantCare" [ref=f10e208] [cursor=pointer]:
+                          - /url: /vsp-2007/PlantCare/forks
+                          - text: "0"
+                        - generic [ref=f10e211]: •
+                        - link "0 stars in vsp-2007/PlantCare" [ref=f10e212] [cursor=pointer]:
+                          - /url: /vsp-2007/PlantCare/stargazers
+                          - text: "0"
+                        - generic [ref=f10e215]: •
+                        - link "0 issues in vsp-2007/PlantCare" [ref=f10e216] [cursor=pointer]:
+                          - /url: /vsp-2007/PlantCare/issues
+                          - text: "0"
+                        - generic [ref=f10e220]: •
+                        - link "0 pull requests in vsp-2007/PlantCare" [ref=f10e221] [cursor=pointer]:
+                          - /url: /vsp-2007/PlantCare/pulls
+                          - text: "0"
+                        - generic [ref=f10e224]: •
+                        - generic [ref=f10e225]: Updated Jul 24, 2026
+                  - listitem "." [ref=f10e226]:
+                    - generic [ref=f10e227]:
+                      - heading [level=3] [ref=f10e228]:
+                        - link "abhisheikraja2007-droid/Abhisheik" [ref=f10e229] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Abhisheik
+                          - generic [ref=f10e231]:
+                            - generic [ref=f10e232]: abhisheikraja2007-droid/
+                            - text: Abhisheik
+                      - generic [ref=f10e233]: Public
+                      - link "abhisheikraja2007-droid/Abhisheik's past year of commit activity" [ref=f10e235] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Abhisheik/graphs/commit-activity
+                    - generic [ref=f10e244]:
+                      - link "0 forks in abhisheikraja2007-droid/Abhisheik" [ref=f10e245] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Abhisheik/forks
+                        - text: "0"
+                      - generic [ref=f10e248]: •
+                      - link "0 stars in abhisheikraja2007-droid/Abhisheik" [ref=f10e249] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Abhisheik/stargazers
+                        - text: "0"
+                      - generic [ref=f10e252]: •
+                      - link "0 issues in abhisheikraja2007-droid/Abhisheik" [ref=f10e253] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Abhisheik/issues
+                        - text: "0"
+                      - generic [ref=f10e257]: •
+                      - link "0 pull requests in abhisheikraja2007-droid/Abhisheik" [ref=f10e258] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Abhisheik/pulls
+                        - text: "0"
+                      - generic [ref=f10e261]: •
+                      - generic [ref=f10e262]: Updated Nov 20, 2026
+                      - generic [ref=f10e263]: •
+                      - link "Repository settings" [ref=f10e264] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Abhisheik/settings
+                  - listitem "." [ref=f10e267]:
+                    - generic [ref=f10e268]:
+                      - heading [level=3] [ref=f10e269]:
+                        - link "abhisheikraja2007-droid/Creonix-EWaste-Classifier" [ref=f10e270] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Creonix-EWaste-Classifier
+                          - generic [ref=f10e272]:
+                            - generic [ref=f10e273]: abhisheikraja2007-droid/
+                            - text: Creonix-EWaste-Classifier
+                      - generic [ref=f10e274]: Public
+                      - link "abhisheikraja2007-droid/Creonix-EWaste-Classifier's past year of commit activity" [ref=f10e276] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Creonix-EWaste-Classifier/graphs/commit-activity
+                    - generic [ref=f10e284]:
+                      - generic "AI-Powered E-Waste Object Detection & Segregation System (CNN + YOLOv8)" [ref=f10e287]
+                      - generic [ref=f10e288]:
+                        - generic [ref=f10e289]: Python
+                        - generic [ref=f10e292]: •
+                        - link "0 forks in abhisheikraja2007-droid/Creonix-EWaste-Classifier" [ref=f10e293] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Creonix-EWaste-Classifier/forks
+                          - text: "0"
+                        - generic [ref=f10e296]: •
+                        - link "0 stars in abhisheikraja2007-droid/Creonix-EWaste-Classifier" [ref=f10e297] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Creonix-EWaste-Classifier/stargazers
+                          - text: "0"
+                        - generic [ref=f10e300]: •
+                        - link "0 issues in abhisheikraja2007-droid/Creonix-EWaste-Classifier" [ref=f10e301] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Creonix-EWaste-Classifier/issues
+                          - text: "0"
+                        - generic [ref=f10e305]: •
+                        - link "0 pull requests in abhisheikraja2007-droid/Creonix-EWaste-Classifier" [ref=f10e306] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Creonix-EWaste-Classifier/pulls
+                          - text: "0"
+                        - generic [ref=f10e309]: •
+                        - generic [ref=f10e310]: Updated Nov 20, 2026
+                        - generic [ref=f10e311]: •
+                        - link "Repository settings" [ref=f10e312] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Creonix-EWaste-Classifier/settings
+                  - listitem "." [ref=f10e315]:
+                    - generic [ref=f10e316]:
+                      - heading [level=3] [ref=f10e317]:
+                        - link "abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition" [ref=f10e318] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition
+                          - generic [ref=f10e320]:
+                            - generic [ref=f10e321]: abhisheikraja2007-droid/
+                            - text: SIH2025-Cattle-Breed-Recognition
+                      - generic [ref=f10e322]: Public
+                      - link "abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition's past year of commit activity" [ref=f10e324] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition/graphs/commit-activity
+                    - generic [ref=f10e332]:
+                      - generic "Smart India Hackathon 2025 (PS 25004) - Image-Based Breed Recognition for Cattle & Buffaloes of India" [ref=f10e335]
+                      - generic [ref=f10e336]:
+                        - link "0 forks in abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition" [ref=f10e337] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition/forks
+                          - text: "0"
+                        - generic [ref=f10e340]: •
+                        - link "0 stars in abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition" [ref=f10e341] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition/stargazers
+                          - text: "0"
+                        - generic [ref=f10e344]: •
+                        - link "0 issues in abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition" [ref=f10e345] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition/issues
+                          - text: "0"
+                        - generic [ref=f10e349]: •
+                        - link "0 pull requests in abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition" [ref=f10e350] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition/pulls
+                          - text: "0"
+                        - generic [ref=f10e353]: •
+                        - generic [ref=f10e354]: Updated Nov 20, 2026
+                        - generic [ref=f10e355]: •
+                        - link "Repository settings" [ref=f10e356] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/SIH2025-Cattle-Breed-Recognition/settings
+                  - listitem "." [ref=f10e359]:
+                    - generic [ref=f10e360]:
+                      - heading [level=3] [ref=f10e361]:
+                        - link "abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder" [ref=f10e362] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder
+                          - generic [ref=f10e364]:
+                            - generic [ref=f10e365]: abhisheikraja2007-droid/
+                            - text: Neurathon-AI-Portfolio-Builder
+                      - generic [ref=f10e366]: Public
+                      - link "abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder's past year of commit activity" [ref=f10e368] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder/graphs/commit-activity
+                    - generic [ref=f10e376]:
+                      - generic "AI-Powered Dynamic Resume & Portfolio Builder Single-Page Application (SPA)" [ref=f10e379]
+                      - generic [ref=f10e380]:
+                        - generic [ref=f10e381]: HTML
+                        - generic [ref=f10e384]: •
+                        - link "0 forks in abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder" [ref=f10e385] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder/forks
+                          - text: "0"
+                        - generic [ref=f10e388]: •
+                        - link "0 stars in abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder" [ref=f10e389] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder/stargazers
+                          - text: "0"
+                        - generic [ref=f10e392]: •
+                        - link "0 issues in abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder" [ref=f10e393] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder/issues
+                          - text: "0"
+                        - generic [ref=f10e397]: •
+                        - link "0 pull requests in abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder" [ref=f10e398] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder/pulls
+                          - text: "0"
+                        - generic [ref=f10e401]: •
+                        - generic [ref=f10e402]: Updated Nov 20, 2026
+                        - generic [ref=f10e403]: •
+                        - link "Repository settings" [ref=f10e404] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Neurathon-AI-Portfolio-Builder/settings
+                  - listitem "." [ref=f10e407]:
+                    - generic [ref=f10e408]:
+                      - heading [level=3] [ref=f10e409]:
+                        - link "abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard" [ref=f10e410] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard
+                          - generic [ref=f10e412]:
+                            - generic [ref=f10e413]: abhisheikraja2007-droid/
+                            - text: MUN-Delegate-Intelligence-Dashboard
+                      - generic [ref=f10e414]: Public
+                      - link "abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard's past year of commit activity" [ref=f10e416] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard/graphs/commit-activity
+                    - generic [ref=f10e424]:
+                      - generic "Interactive Model United Nations (MUN) Delegate Command Center & Speech Analytics Portal" [ref=f10e427]
+                      - generic [ref=f10e428]:
+                        - generic [ref=f10e429]: HTML
+                        - generic [ref=f10e432]: •
+                        - link "0 forks in abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard" [ref=f10e433] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard/forks
+                          - text: "0"
+                        - generic [ref=f10e436]: •
+                        - link "0 stars in abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard" [ref=f10e437] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard/stargazers
+                          - text: "0"
+                        - generic [ref=f10e440]: •
+                        - link "0 issues in abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard" [ref=f10e441] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard/issues
+                          - text: "0"
+                        - generic [ref=f10e445]: •
+                        - link "0 pull requests in abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard" [ref=f10e446] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard/pulls
+                          - text: "0"
+                        - generic [ref=f10e449]: •
+                        - generic [ref=f10e450]: Updated Nov 20, 2026
+                        - generic [ref=f10e451]: •
+                        - link "Repository settings" [ref=f10e452] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/MUN-Delegate-Intelligence-Dashboard/settings
+                  - listitem "." [ref=f10e455]:
+                    - generic [ref=f10e456]:
+                      - heading [level=3] [ref=f10e457]:
+                        - link "abhisheikraja2007-droid/Warehouse-Dispatch-System-Console" [ref=f10e458] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Warehouse-Dispatch-System-Console
+                          - generic [ref=f10e460]:
+                            - generic [ref=f10e461]: abhisheikraja2007-droid/
+                            - text: Warehouse-Dispatch-System-Console
+                      - generic [ref=f10e462]: Public
+                      - link "abhisheikraja2007-droid/Warehouse-Dispatch-System-Console's past year of commit activity" [ref=f10e464] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Warehouse-Dispatch-System-Console/graphs/commit-activity
+                    - generic [ref=f10e472]:
+                      - generic "Enterprise warehouse logistics dispatch terminal console with dynamic tariff engine, gate clearance, and Playwright verification." [ref=f10e475]
+                      - generic [ref=f10e476]:
+                        - generic [ref=f10e477]: TypeScript
+                        - generic [ref=f10e480]: •
+                        - link "0 forks in abhisheikraja2007-droid/Warehouse-Dispatch-System-Console" [ref=f10e481] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Warehouse-Dispatch-System-Console/forks
+                          - text: "0"
+                        - generic [ref=f10e484]: •
+                        - link "0 stars in abhisheikraja2007-droid/Warehouse-Dispatch-System-Console" [ref=f10e485] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Warehouse-Dispatch-System-Console/stargazers
+                          - text: "0"
+                        - generic [ref=f10e488]: •
+                        - link "0 issues in abhisheikraja2007-droid/Warehouse-Dispatch-System-Console" [ref=f10e489] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Warehouse-Dispatch-System-Console/issues
+                          - text: "0"
+                        - generic [ref=f10e493]: •
+                        - link "0 pull requests in abhisheikraja2007-droid/Warehouse-Dispatch-System-Console" [ref=f10e494] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Warehouse-Dispatch-System-Console/pulls
+                          - text: "0"
+                        - generic [ref=f10e497]: •
+                        - generic [ref=f10e498]: Updated Nov 20, 2026
+                        - generic [ref=f10e499]: •
+                        - link "Repository settings" [ref=f10e500] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Warehouse-Dispatch-System-Console/settings
+                  - listitem "." [ref=f10e503]:
+                    - generic [ref=f10e504]:
+                      - heading [level=3] [ref=f10e505]:
+                        - link "abhisheikraja2007-droid/IronPulse-Gym-Management" [ref=f10e506] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/IronPulse-Gym-Management
+                          - generic [ref=f10e508]:
+                            - generic [ref=f10e509]: abhisheikraja2007-droid/
+                            - text: IronPulse-Gym-Management
+                      - generic [ref=f10e510]: Public
+                      - link "abhisheikraja2007-droid/IronPulse-Gym-Management's past year of commit activity" [ref=f10e512] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/IronPulse-Gym-Management/graphs/commit-activity
+                    - generic [ref=f10e520]:
+                      - generic "Elite gym logistics, training session booking, coach dashboard, and facility analytics platform." [ref=f10e523]
+                      - generic [ref=f10e524]:
+                        - generic [ref=f10e525]: TypeScript
+                        - generic [ref=f10e528]: •
+                        - link "0 forks in abhisheikraja2007-droid/IronPulse-Gym-Management" [ref=f10e529] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/IronPulse-Gym-Management/forks
+                          - text: "0"
+                        - generic [ref=f10e532]: •
+                        - link "0 stars in abhisheikraja2007-droid/IronPulse-Gym-Management" [ref=f10e533] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/IronPulse-Gym-Management/stargazers
+                          - text: "0"
+                        - generic [ref=f10e536]: •
+                        - link "0 issues in abhisheikraja2007-droid/IronPulse-Gym-Management" [ref=f10e537] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/IronPulse-Gym-Management/issues
+                          - text: "0"
+                        - generic [ref=f10e541]: •
+                        - link "0 pull requests in abhisheikraja2007-droid/IronPulse-Gym-Management" [ref=f10e542] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/IronPulse-Gym-Management/pulls
+                          - text: "0"
+                        - generic [ref=f10e545]: •
+                        - generic [ref=f10e546]: Updated Nov 20, 2026
+                        - generic [ref=f10e547]: •
+                        - link "Repository settings" [ref=f10e548] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/IronPulse-Gym-Management/settings
+                  - listitem "." [ref=f10e551]:
+                    - generic [ref=f10e552]:
+                      - heading [level=3] [ref=f10e553]:
+                        - link "abhisheikraja2007-droid/Java-Project" [ref=f10e554] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Java-Project
+                          - generic [ref=f10e556]:
+                            - generic [ref=f10e557]: abhisheikraja2007-droid/
+                            - text: Java-Project
+                      - generic [ref=f10e558]: Public
+                      - link "abhisheikraja2007-droid/Java-Project's past year of commit activity" [ref=f10e560] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Java-Project/graphs/commit-activity
+                    - generic [ref=f10e569]:
+                      - generic [ref=f10e570]: TypeScript
+                      - generic [ref=f10e573]: •
+                      - link "0 forks in abhisheikraja2007-droid/Java-Project" [ref=f10e574] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Java-Project/forks
+                        - text: "0"
+                      - generic [ref=f10e577]: •
+                      - link "0 stars in abhisheikraja2007-droid/Java-Project" [ref=f10e578] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Java-Project/stargazers
+                        - text: "0"
+                      - generic [ref=f10e581]: •
+                      - link "0 issues in abhisheikraja2007-droid/Java-Project" [ref=f10e582] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Java-Project/issues
+                        - text: "0"
+                      - generic [ref=f10e586]: •
+                      - link "0 pull requests in abhisheikraja2007-droid/Java-Project" [ref=f10e587] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Java-Project/pulls
+                        - text: "0"
+                      - generic [ref=f10e590]: •
+                      - generic [ref=f10e591]: Updated Nov 20, 2026
+                      - generic [ref=f10e592]: •
+                      - link "Repository settings" [ref=f10e593] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Java-Project/settings
+                  - listitem "." [ref=f10e596]:
+                    - generic [ref=f10e597]:
+                      - heading [level=3] [ref=f10e598]:
+                        - link "abhisheikraja2007-droid/DeepGuard-Deepfake-Detection" [ref=f10e599] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/DeepGuard-Deepfake-Detection
+                          - generic [ref=f10e601]:
+                            - generic [ref=f10e602]: abhisheikraja2007-droid/
+                            - text: DeepGuard-Deepfake-Detection
+                      - generic [ref=f10e603]: Public
+                      - link "abhisheikraja2007-droid/DeepGuard-Deepfake-Detection's past year of commit activity" [ref=f10e605] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/DeepGuard-Deepfake-Detection/graphs/commit-activity
+                    - generic [ref=f10e613]:
+                      - generic "Real-Time Deepfake Detection Platform with video & audio analysis, explainable AI, and offline functionality." [ref=f10e616]
+                      - generic [ref=f10e617]:
+                        - generic [ref=f10e618]: Python
+                        - generic [ref=f10e621]: •
+                        - link "0 forks in abhisheikraja2007-droid/DeepGuard-Deepfake-Detection" [ref=f10e622] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/DeepGuard-Deepfake-Detection/forks
+                          - text: "0"
+                        - generic [ref=f10e625]: •
+                        - link "0 stars in abhisheikraja2007-droid/DeepGuard-Deepfake-Detection" [ref=f10e626] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/DeepGuard-Deepfake-Detection/stargazers
+                          - text: "0"
+                        - generic [ref=f10e629]: •
+                        - link "0 issues in abhisheikraja2007-droid/DeepGuard-Deepfake-Detection" [ref=f10e630] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/DeepGuard-Deepfake-Detection/issues
+                          - text: "0"
+                        - generic [ref=f10e634]: •
+                        - link "0 pull requests in abhisheikraja2007-droid/DeepGuard-Deepfake-Detection" [ref=f10e635] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/DeepGuard-Deepfake-Detection/pulls
+                          - text: "0"
+                        - generic [ref=f10e638]: •
+                        - generic [ref=f10e639]: Updated Nov 20, 2026
+                        - generic [ref=f10e640]: •
+                        - link "Repository settings" [ref=f10e641] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/DeepGuard-Deepfake-Detection/settings
+                  - listitem "." [ref=f10e644]:
+                    - generic [ref=f10e645]:
+                      - heading [level=3] [ref=f10e646]:
+                        - link "abhisheikraja2007-droid/12-th-project" [ref=f10e647] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/12-th-project
+                          - generic [ref=f10e649]:
+                            - generic [ref=f10e650]: abhisheikraja2007-droid/
+                            - text: 12-th-project
+                      - generic [ref=f10e651]: Public
+                      - link "abhisheikraja2007-droid/12-th-project's past year of commit activity" [ref=f10e653] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/12-th-project/graphs/commit-activity
+                    - generic [ref=f10e662]:
+                      - generic [ref=f10e663]: Python
+                      - generic [ref=f10e666]: •
+                      - link "0 forks in abhisheikraja2007-droid/12-th-project" [ref=f10e667] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/12-th-project/forks
+                        - text: "0"
+                      - generic [ref=f10e670]: •
+                      - link "0 stars in abhisheikraja2007-droid/12-th-project" [ref=f10e671] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/12-th-project/stargazers
+                        - text: "0"
+                      - generic [ref=f10e674]: •
+                      - link "0 issues in abhisheikraja2007-droid/12-th-project" [ref=f10e675] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/12-th-project/issues
+                        - text: "0"
+                      - generic [ref=f10e679]: •
+                      - link "0 pull requests in abhisheikraja2007-droid/12-th-project" [ref=f10e680] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/12-th-project/pulls
+                        - text: "0"
+                      - generic [ref=f10e683]: •
+                      - generic [ref=f10e684]: Updated Nov 20, 2026
+                      - generic [ref=f10e685]: •
+                      - link "Repository settings" [ref=f10e686] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/12-th-project/settings
+                  - listitem "." [ref=f10e689]:
+                    - generic [ref=f10e690]:
+                      - heading [level=3] [ref=f10e691]:
+                        - link "abhisheikraja2007-droid/AIML-task-2" [ref=f10e692] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/AIML-task-2
+                          - generic [ref=f10e694]:
+                            - generic [ref=f10e695]: abhisheikraja2007-droid/
+                            - text: AIML-task-2
+                      - generic [ref=f10e696]: Public
+                      - link "abhisheikraja2007-droid/AIML-task-2's past year of commit activity" [ref=f10e698] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/AIML-task-2/graphs/commit-activity
+                    - generic [ref=f10e707]:
+                      - generic [ref=f10e708]: Python
+                      - generic [ref=f10e711]: •
+                      - link "0 forks in abhisheikraja2007-droid/AIML-task-2" [ref=f10e712] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/AIML-task-2/forks
+                        - text: "0"
+                      - generic [ref=f10e715]: •
+                      - link "0 stars in abhisheikraja2007-droid/AIML-task-2" [ref=f10e716] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/AIML-task-2/stargazers
+                        - text: "0"
+                      - generic [ref=f10e719]: •
+                      - link "0 issues in abhisheikraja2007-droid/AIML-task-2" [ref=f10e720] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/AIML-task-2/issues
+                        - text: "0"
+                      - generic [ref=f10e724]: •
+                      - link "0 pull requests in abhisheikraja2007-droid/AIML-task-2" [ref=f10e725] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/AIML-task-2/pulls
+                        - text: "0"
+                      - generic [ref=f10e728]: •
+                      - generic [ref=f10e729]: Updated Oct 17, 2026
+                      - generic [ref=f10e730]: •
+                      - link "Repository settings" [ref=f10e731] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/AIML-task-2/settings
+                  - listitem "." [ref=f10e734]:
+                    - generic [ref=f10e735]:
+                      - heading [level=3] [ref=f10e736]:
+                        - link "abhisheikraja2007-droid/AIML-task-1-sem" [ref=f10e737] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/AIML-task-1-sem
+                          - generic [ref=f10e739]:
+                            - generic [ref=f10e740]: abhisheikraja2007-droid/
+                            - text: AIML-task-1-sem
+                      - generic [ref=f10e741]: Public
+                      - link "abhisheikraja2007-droid/AIML-task-1-sem's past year of commit activity" [ref=f10e743] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/AIML-task-1-sem/graphs/commit-activity
+                    - generic [ref=f10e752]:
+                      - generic [ref=f10e753]: Python
+                      - generic [ref=f10e756]: •
+                      - link "0 forks in abhisheikraja2007-droid/AIML-task-1-sem" [ref=f10e757] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/AIML-task-1-sem/forks
+                        - text: "0"
+                      - generic [ref=f10e760]: •
+                      - link "0 stars in abhisheikraja2007-droid/AIML-task-1-sem" [ref=f10e761] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/AIML-task-1-sem/stargazers
+                        - text: "0"
+                      - generic [ref=f10e764]: •
+                      - link "0 issues in abhisheikraja2007-droid/AIML-task-1-sem" [ref=f10e765] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/AIML-task-1-sem/issues
+                        - text: "0"
+                      - generic [ref=f10e769]: •
+                      - link "0 pull requests in abhisheikraja2007-droid/AIML-task-1-sem" [ref=f10e770] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/AIML-task-1-sem/pulls
+                        - text: "0"
+                      - generic [ref=f10e773]: •
+                      - generic [ref=f10e774]: Updated Oct 17, 2026
+                      - generic [ref=f10e775]: •
+                      - link "Repository settings" [ref=f10e776] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/AIML-task-1-sem/settings
+                  - listitem "." [ref=f10e779]:
+                    - generic [ref=f10e780]:
+                      - heading [level=3] [ref=f10e781]:
+                        - link "abhisheikraja2007-droid/Road---SOS" [ref=f10e782] [cursor=pointer]:
+                          - /url: /abhisheikraja2007-droid/Road---SOS
+                          - generic [ref=f10e784]:
+                            - generic [ref=f10e785]: abhisheikraja2007-droid/
+                            - text: Road---SOS
+                      - generic [ref=f10e786]: Private
+                      - link "abhisheikraja2007-droid/Road---SOS's past year of commit activity" [ref=f10e788] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Road---SOS/graphs/commit-activity
+                    - generic [ref=f10e797]:
+                      - generic [ref=f10e798]: TypeScript
+                      - generic [ref=f10e801]: •
+                      - link "0 forks in abhisheikraja2007-droid/Road---SOS" [ref=f10e802] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Road---SOS/forks
+                        - text: "0"
+                      - generic [ref=f10e805]: •
+                      - link "1 star in abhisheikraja2007-droid/Road---SOS" [ref=f10e806] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Road---SOS/stargazers
+                        - text: "1"
+                      - generic [ref=f10e809]: •
+                      - link "0 issues in abhisheikraja2007-droid/Road---SOS" [ref=f10e810] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Road---SOS/issues
+                        - text: "0"
+                      - generic [ref=f10e814]: •
+                      - link "0 pull requests in abhisheikraja2007-droid/Road---SOS" [ref=f10e815] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Road---SOS/pulls
+                        - text: "0"
+                      - generic [ref=f10e818]: •
+                      - generic [ref=f10e819]: Updated Jul 7, 2026
+                      - generic [ref=f10e820]: •
+                      - link "Repository settings" [ref=f10e821] [cursor=pointer]:
+                        - /url: /abhisheikraja2007-droid/Road---SOS/settings
+                  - listitem "." [ref=f10e824]:
+                    - generic [ref=f10e825]:
+                      - heading [level=3] [ref=f10e826]:
+                        - link "sajitha7962/Protocol_SIFT" [ref=f10e827] [cursor=pointer]:
+                          - /url: /sajitha7962/Protocol_SIFT
+                          - generic [ref=f10e829]:
+                            - generic [ref=f10e830]: sajitha7962/
+                            - text: Protocol_SIFT
+                      - generic [ref=f10e831]: Public
+                      - link "sajitha7962/Protocol_SIFT's past year of commit activity" [ref=f10e833] [cursor=pointer]:
+                        - /url: /sajitha7962/Protocol_SIFT/graphs/commit-activity
+                    - generic [ref=f10e842]:
+                      - generic [ref=f10e843]: TypeScript
+                      - generic [ref=f10e846]: •
+                      - link "0 forks in sajitha7962/Protocol_SIFT" [ref=f10e847] [cursor=pointer]:
+                        - /url: /sajitha7962/Protocol_SIFT/forks
+                        - text: "0"
+                      - generic [ref=f10e850]: •
+                      - link "0 stars in sajitha7962/Protocol_SIFT" [ref=f10e851] [cursor=pointer]:
+                        - /url: /sajitha7962/Protocol_SIFT/stargazers
+                        - text: "0"
+                      - generic [ref=f10e854]: •
+                      - link "0 issues in sajitha7962/Protocol_SIFT" [ref=f10e855] [cursor=pointer]:
+                        - /url: /sajitha7962/Protocol_SIFT/issues
+                        - text: "0"
+                      - generic [ref=f10e859]: •
+                      - link "0 pull requests in sajitha7962/Protocol_SIFT" [ref=f10e860] [cursor=pointer]:
+                        - /url: /sajitha7962/Protocol_SIFT/pulls
+                        - text: "0"
+                      - generic [ref=f10e863]: •
+                      - generic [ref=f10e864]: Updated Jun 14, 2026
+              - navigation "Pagination" [ref=f10e865]:
+                - generic [ref=f10e866]:
+                  - link "Previous Page" [ref=f10e867] [cursor=pointer]:
+                    - /url: "#1"
+                    - text: Previous
+                  - link "Page 1" [ref=f10e870] [cursor=pointer]:
+                    - /url: "#1"
+                    - text: "1"
+                  - link "Page 2" [ref=f10e871] [cursor=pointer]:
+                    - /url: "#2"
+                    - text: "2"
+                  - generic [aria-hidden] [ref=f10e872]: Next
+              - generic [ref=f10e875]:
+                - strong [ref=f10e878]: ProTip!
+                - text: Don't forget that you can create saved views to keep track of your most important repositories!
+  - contentinfo [ref=f10e879]:
+    - heading "Footer" [level=2] [ref=f10e880]
+    - generic [ref=f10e881]:
+      - generic [ref=f10e882]:
+        - link "GitHub Homepage" [ref=f10e883] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f10e886]: ©2026 GitHub, Inc.
+      - navigation "Footer" [ref=f10e887]:
+        - heading "Footer navigation" [level=3] [ref=f10e888]
+        - list "Footer navigation" [ref=f10e889]:
+          - listitem [ref=f10e890]:
+            - link "Terms" [ref=f10e891] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f10e892]:
+            - link "Privacy" [ref=f10e893] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f10e894]:
+            - link "Security" [ref=f10e895] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f10e896]:
+            - link "Status" [ref=f10e897] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f10e898]:
+            - link "Community" [ref=f10e899] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f10e900]:
+            - link "Docs" [ref=f10e901] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f10e902]:
+            - link "Contact" [ref=f10e903] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f10e904]:
+            - button "Manage cookies" [ref=f10e905] [cursor=pointer]
+          - listitem [ref=f10e906]:
+            - button "Do not share my personal information" [ref=f10e907] [cursor=pointer]
