@@ -4,6 +4,7 @@ import {
   checkMlHealth,
   computeRoute,
   computeTravelMatrix,
+  getBenchmarkJobStatus,
   getForecast,
   getGraphStatus,
   getLatestBenchmark,
@@ -130,6 +131,10 @@ router.get("/live-feeds/status", async (_req, res) => {
 router.post("/live-feeds/sync", async (req, res) => {
   try {
     const data = await syncLiveFeeds(req.query.force !== "false");
+    const io = req.app.get("io");
+    if (io && data?.status) {
+      io.emit("live-feeds:updated", data.status);
+    }
     res.json(data);
   } catch (err) {
     sendError(res, err);
@@ -139,6 +144,10 @@ router.post("/live-feeds/sync", async (req, res) => {
 router.post("/live-feeds/mode", async (req, res) => {
   try {
     const data = await setLiveFeedMode(req.body?.mode, req.body?.reason || null);
+    const io = req.app.get("io");
+    if (io && data) {
+      io.emit("live-feeds:updated", data);
+    }
     res.json(data);
   } catch (err) {
     sendError(res, err);
@@ -187,12 +196,13 @@ router.post("/overrides/locks/:lockId/release", async (req, res) => {
 
 router.post("/benchmark/run", async (req, res) => {
   try {
+    const asyncJob = req.query.async_job !== "false";
     const io = req.app.get("io");
     if (io) {
       io.emit("benchmark:started", { scenario_id: req.body?.scenario_id || "sim_scenario_01" });
     }
-    const data = await runBenchmark(req.body || {});
-    if (io) {
+    const data = await runBenchmark(req.body || {}, asyncJob);
+    if (!asyncJob && io && data?.benchmark_id) {
       io.emit("benchmark:completed", { benchmark_id: data.benchmark_id, scenario_id: data.scenario_id });
     }
     res.json(data);
@@ -201,6 +211,22 @@ router.post("/benchmark/run", async (req, res) => {
     if (io) {
       io.emit("benchmark:failed", { error: err?.message || "Benchmark failed" });
     }
+    sendError(res, err);
+  }
+});
+
+router.get("/benchmark/status/:jobId", async (req, res) => {
+  try {
+    const data = await getBenchmarkJobStatus(req.params.jobId);
+    const io = req.app.get("io");
+    if (io && data?.status === "completed" && data?.report) {
+      io.emit("benchmark:completed", {
+        benchmark_id: data.report.benchmark_id,
+        scenario_id: data.report.scenario_id,
+      });
+    }
+    res.json(data);
+  } catch (err) {
     sendError(res, err);
   }
 });

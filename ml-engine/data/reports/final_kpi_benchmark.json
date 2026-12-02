@@ -1,5 +1,5 @@
 {
-  "benchmark_id": "bench_6f6a24fae3",
+  "benchmark_id": "bench_5d27d47ec7",
   "scenario_id": "sim_scenario_01",
   "duration_seconds": 3600,
   "tick_count": 60,
@@ -19,7 +19,7 @@
         "jains_equity_index": 0.3147,
         "starvation_score": 299.83,
         "reallocation_latency_p50_ms": 0.01,
-        "reallocation_latency_p95_ms": 4.8,
+        "reallocation_latency_p95_ms": 4.25,
         "vehicle_utilization_pct": 94.58,
         "payload_utilization_pct": 30.57,
         "stranded_stock_ratio_pct": 52.65,
@@ -39,8 +39,8 @@
         "critical_demand_fulfillment_pct": 66.36,
         "jains_equity_index": 0.432,
         "starvation_score": 9.83,
-        "reallocation_latency_p50_ms": 6.31,
-        "reallocation_latency_p95_ms": 7.18,
+        "reallocation_latency_p50_ms": 5.38,
+        "reallocation_latency_p95_ms": 6.88,
         "vehicle_utilization_pct": 78.75,
         "payload_utilization_pct": 36.76,
         "stranded_stock_ratio_pct": 27.82,
@@ -60,8 +60,8 @@
         "critical_demand_fulfillment_pct": 47.2,
         "jains_equity_index": 0.6439,
         "starvation_score": 9.83,
-        "reallocation_latency_p50_ms": 2007.25,
-        "reallocation_latency_p95_ms": 2015.75,
+        "reallocation_latency_p50_ms": 2006.68,
+        "reallocation_latency_p95_ms": 2013.23,
         "vehicle_utilization_pct": 37.36,
         "payload_utilization_pct": 19.6,
         "stranded_stock_ratio_pct": 37.99,
@@ -173,52 +173,52 @@
       "event_type": "weather_disruption"
     }
   ],
-  "generated_at": "2026-12-02T06:51:01.055231+00:00",
+  "generated_at": "2026-12-02T07:59:19.519285+00:00",
   "reproducibility": {
     "seed": 42,
     "scenario_id": "sim_scenario_01",
     "tick_interval_seconds": 60,
-    "runtime_ms": 100610.96,
+    "runtime_ms": 100166.78,
     "improvements_c_vs_a": {
-      "reallocation_latency_p95_ms": {
-        "abs_diff": 2010.95,
-        "pct_improvement": -41894.79
-      },
-      "jains_equity_index": {
-        "abs_diff": 0.3292,
-        "pct_improvement": 104.61
-      },
-      "critical_demand_fulfillment_pct": {
-        "abs_diff": 12.55,
-        "pct_improvement": 36.22
-      },
-      "stranded_stock_ratio_pct": {
-        "abs_diff": -14.66,
-        "pct_improvement": 27.84
-      },
-      "starvation_score": {
-        "abs_diff": -290.0,
-        "pct_improvement": 96.72
-      },
-      "payload_utilization_pct": {
-        "abs_diff": -10.97,
-        "pct_improvement": -35.88
-      },
-      "average_response_time_sec": {
-        "abs_diff": -0.77,
-        "pct_improvement": 0.1
-      },
-      "vehicle_utilization_pct": {
-        "abs_diff": -57.22,
-        "pct_improvement": -60.5
+      "reallocation_latency_p50_ms": {
+        "abs_diff": 2006.67,
+        "pct_improvement": -20066700.0
       },
       "mean_time_to_dispatch_sec": {
         "abs_diff": -258.18,
         "pct_improvement": 75.94
       },
-      "reallocation_latency_p50_ms": {
-        "abs_diff": 2007.24,
-        "pct_improvement": -20072400.0
+      "starvation_score": {
+        "abs_diff": -290.0,
+        "pct_improvement": 96.72
+      },
+      "stranded_stock_ratio_pct": {
+        "abs_diff": -14.66,
+        "pct_improvement": 27.84
+      },
+      "jains_equity_index": {
+        "abs_diff": 0.3292,
+        "pct_improvement": 104.61
+      },
+      "payload_utilization_pct": {
+        "abs_diff": -10.97,
+        "pct_improvement": -35.88
+      },
+      "vehicle_utilization_pct": {
+        "abs_diff": -57.22,
+        "pct_improvement": -60.5
+      },
+      "critical_demand_fulfillment_pct": {
+        "abs_diff": 12.55,
+        "pct_improvement": 36.22
+      },
+      "reallocation_latency_p95_ms": {
+        "abs_diff": 2008.98,
+        "pct_improvement": -47270.12
+      },
+      "average_response_time_sec": {
+        "abs_diff": -0.77,
+        "pct_improvement": 0.1
       }
     }
   },

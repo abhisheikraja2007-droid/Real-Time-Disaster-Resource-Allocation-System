@@ -1,7 +1,7 @@
 {
   "zones_count": 2,
   "resources_count": 4,
-  "warm_avg_ms": 11.761,
-  "warm_median_ms": 11.306,
-  "warm_p95_ms": 12.19
+  "warm_avg_ms": 9.584,
+  "warm_median_ms": 9.052,
+  "warm_p95_ms": 10.965
 }

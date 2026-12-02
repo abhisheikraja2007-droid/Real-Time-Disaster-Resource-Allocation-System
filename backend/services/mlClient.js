@@ -23,9 +23,20 @@ export class MlServiceError extends Error {
   }
 }
 
+const TIMEOUTS = {
+  health: 5000,
+  triage: 15000,
+  optimize: 15000,
+  overrides: 15000,
+  forecast: 15000,
+  routing: 15000,
+  liveSync: 25000,
+  benchmark: 90000,
+};
+
 const httpClient = axios.create({
   baseURL: mlConfig.baseUrl,
-  timeout: mlConfig.timeoutMs,
+  timeout: TIMEOUTS.triage,
   headers: { "Content-Type": "application/json" },
 });
 
@@ -36,19 +47,25 @@ function handleAxiosError(error, endpoint) {
     throw error;
   }
   if (error.response) {
+    const rawDetail = error.response.data?.detail;
+    const serverMsg =
+      error.response.data?.error ||
+      (typeof rawDetail === "object" && rawDetail !== null ? rawDetail.error || rawDetail.execution_error : rawDetail) ||
+      error.response.data?.message ||
+      `ML Engine error on ${endpoint} (${error.response.status})`;
     console.error(`[mlClient] ${endpoint} returned ${error.response.status}:`, error.response.data);
-    throw new MlServiceError(
-      `ML Engine error on ${endpoint} (${error.response.status})`,
-      error.response.status,
-      error.response.data
-    );
+    throw new MlServiceError(String(serverMsg), error.response.status, error.response.data);
   }
-  if (error.code === "ECONNABORTED" || error.code === "ECONNREFUSED") {
+  if (error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+    console.error(`[mlClient] ${endpoint} timed out (${error.code})`);
+    throw new MlServiceError(`ML Engine request timed out on ${endpoint}`, 504, { code: error.code });
+  }
+  if (error.code === "ECONNREFUSED") {
     console.error(`[mlClient] ${endpoint} unreachable (${error.code})`);
-    throw new MlServiceError(`ML Engine unavailable at ${mlConfig.baseUrl}`, 503);
+    throw new MlServiceError(`ML Engine unreachable at ${mlConfig.baseUrl} — check port 8000`, 503, { code: error.code });
   }
   console.error(`[mlClient] ${endpoint} unexpected error:`, error.message);
-  throw new MlServiceError(`ML Engine communication failure: ${error.message}`, 502);
+  throw new MlServiceError(`ML Engine communication failure on ${endpoint}: ${error.message}`, 502);
 }
 
 function validateResponse(schema, data, endpoint) {
@@ -62,7 +79,7 @@ function validateResponse(schema, data, endpoint) {
 
 export async function checkMlHealth() {
   try {
-    const res = await httpClient.get("/health");
+    const res = await httpClient.get("/health", { timeout: TIMEOUTS.health });
     return res.data;
   } catch (err) {
     handleAxiosError(err, "/health");
@@ -190,7 +207,7 @@ export async function getLiveFeedStatus() {
 
 export async function syncLiveFeeds(force = true) {
   try {
-    const res = await httpClient.post(`/api/ml/live-feeds/sync?force=${Boolean(force)}`);
+    const res = await httpClient.post(`/api/ml/live-feeds/sync?force=${Boolean(force)}`, {}, { timeout: TIMEOUTS.liveSync });
     return res.data;
   } catch (err) {
     handleAxiosError(err, "/api/ml/live-feeds/sync");
@@ -199,7 +216,7 @@ export async function syncLiveFeeds(force = true) {
 
 export async function setLiveFeedMode(mode, reason = null) {
   try {
-    const res = await httpClient.post("/api/ml/live-feeds/mode", { mode, reason });
+    const res = await httpClient.post("/api/ml/live-feeds/mode", { mode, reason }, { timeout: TIMEOUTS.health });
     return res.data;
   } catch (err) {
     handleAxiosError(err, "/api/ml/live-feeds/mode");
@@ -213,6 +230,7 @@ export async function submitOverride(payload, role = "coordinator") {
   }
   try {
     const res = await httpClient.post("/api/ml/overrides", parsed.data, {
+      timeout: TIMEOUTS.overrides,
       headers: { "x-coordinator-role": role },
     });
     return res.data;
@@ -223,7 +241,7 @@ export async function submitOverride(payload, role = "coordinator") {
 
 export async function getOverridesSummary() {
   try {
-    const res = await httpClient.get("/api/ml/overrides/summary");
+    const res = await httpClient.get("/api/ml/overrides/summary", { timeout: TIMEOUTS.overrides });
     return res.data;
   } catch (err) {
     handleAxiosError(err, "/api/ml/overrides/summary");
@@ -232,25 +250,36 @@ export async function getOverridesSummary() {
 
 export async function releaseAssignmentLock(lockId) {
   try {
-    const res = await httpClient.post(`/api/ml/overrides/locks/${encodeURIComponent(lockId)}/release`);
+    const res = await httpClient.post(`/api/ml/overrides/locks/${encodeURIComponent(lockId)}/release`, {}, { timeout: TIMEOUTS.overrides });
     return res.data;
   } catch (err) {
     handleAxiosError(err, "/api/ml/overrides/locks/release");
   }
 }
 
-export async function runBenchmark(payload = {}) {
+export async function runBenchmark(payload = {}, asyncJob = true) {
   try {
-    const res = await httpClient.post("/api/ml/benchmark/run", payload, { timeout: 120000 });
+    const res = await httpClient.post(`/api/ml/benchmark/run?async_job=${Boolean(asyncJob)}`, payload, {
+      timeout: asyncJob ? TIMEOUTS.overrides : TIMEOUTS.benchmark,
+    });
     return res.data;
   } catch (err) {
     handleAxiosError(err, "/api/ml/benchmark/run");
   }
 }
 
+export async function getBenchmarkJobStatus(jobId) {
+  try {
+    const res = await httpClient.get(`/api/ml/benchmark/status/${encodeURIComponent(jobId)}`, { timeout: TIMEOUTS.health });
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/benchmark/status");
+  }
+}
+
 export async function getLatestBenchmark() {
   try {
-    const res = await httpClient.get("/api/ml/benchmark/latest");
+    const res = await httpClient.get("/api/ml/benchmark/latest", { timeout: TIMEOUTS.health });
     return res.data;
   } catch (err) {
     handleAxiosError(err, "/api/ml/benchmark/latest");

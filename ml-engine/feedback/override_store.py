@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import sqlite3
 import threading
 from typing import Any, Optional
 
@@ -13,23 +14,69 @@ class OverrideStore:
         self,
         audit_path: Optional[Path] = None,
         locks_path: Optional[Path] = None,
+        db_path: Optional[Path] = None,
     ) -> None:
         self.audit_path = audit_path or (settings.base_dir / "data" / "coordinator_overrides.jsonl")
         self.locks_path = locks_path or (settings.base_dir / "data" / "coordinator_locks.json")
+        self.db_path = db_path or self.audit_path.with_suffix(".db")
         self._lock = threading.RLock()
         self._records: list[OverrideAuditRecord] = []
         self._by_idempotency: dict[str, OverrideAuditRecord] = {}
         self._locks: dict[str, AssignmentLock] = {}
         self.corrupted_lines: int = 0
         self.total_relevant_decisions: int = 0
+        self._init_db()
         self._load_existing()
+
+    def _connect(self) -> sqlite3.Connection:
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(self.db_path), timeout=30.0, check_same_thread=False)
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("PRAGMA synchronous=NORMAL")
+        return conn
+
+    def _init_db(self) -> None:
+        with self._lock:
+            with self._connect() as conn:
+                conn.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS coordinator_overrides (
+                        override_id TEXT PRIMARY KEY,
+                        idempotency_key TEXT UNIQUE NOT NULL,
+                        timestamp_utc TEXT NOT NULL,
+                        payload_json TEXT NOT NULL
+                    )
+                    """
+                )
+                conn.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS assignment_locks (
+                        lock_id TEXT PRIMARY KEY,
+                        payload_json TEXT NOT NULL
+                    )
+                    """
+                )
+                conn.commit()
 
     def _load_existing(self) -> None:
         with self._lock:
             self._records.clear()
             self._by_idempotency.clear()
             self.corrupted_lines = 0
-            if self.audit_path.exists():
+
+            with self._connect() as conn:
+                rows = conn.execute(
+                    "SELECT payload_json FROM coordinator_overrides ORDER BY timestamp_utc ASC"
+                ).fetchall()
+                for (raw_json,) in rows:
+                    try:
+                        rec = OverrideAuditRecord.model_validate_json(raw_json)
+                        self._records.append(rec)
+                        self._by_idempotency[rec.idempotency_key] = rec
+                    except Exception:
+                        self.corrupted_lines += 1
+
+            if not self._records and self.audit_path.exists():
                 for line in self.audit_path.read_text(encoding="utf-8").splitlines():
                     raw = line.strip()
                     if not raw:
@@ -42,7 +89,15 @@ class OverrideStore:
                         self.corrupted_lines += 1
 
             self._locks.clear()
-            if self.locks_path.exists():
+            with self._connect() as conn:
+                lock_rows = conn.execute("SELECT payload_json FROM assignment_locks").fetchall()
+                for (raw_json,) in lock_rows:
+                    try:
+                        lk = AssignmentLock(**json.loads(raw_json))
+                        self._locks[lk.lock_id] = lk
+                    except Exception:
+                        pass
+            if not self._locks and self.locks_path.exists():
                 try:
                     data = json.loads(self.locks_path.read_text(encoding="utf-8"))
                     for item in data:
@@ -61,11 +116,25 @@ class OverrideStore:
 
     def append_record(self, record: OverrideAuditRecord) -> OverrideAuditRecord:
         with self._lock:
+            if record.idempotency_key in self._by_idempotency:
+                return self._by_idempotency[record.idempotency_key]
+
+            raw_json = record.model_dump_json()
+            with self._connect() as conn:
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO coordinator_overrides (override_id, idempotency_key, timestamp_utc, payload_json)
+                    VALUES (?, ?, ?, ?)
+                    """,
+                    (record.override_id, record.idempotency_key, record.timestamp_utc, raw_json),
+                )
+                conn.commit()
+
             self.audit_path.parent.mkdir(parents=True, exist_ok=True)
-            payload = record.model_dump_json() + "\n"
             with self.audit_path.open("a", encoding="utf-8") as fh:
-                fh.write(payload)
+                fh.write(raw_json + "\n")
                 fh.flush()
+
             self._records.append(record)
             self._by_idempotency[record.idempotency_key] = record
             return record
@@ -78,6 +147,17 @@ class OverrideStore:
             return items
 
     def _persist_locks(self) -> None:
+        with self._connect() as conn:
+            for lk in self._locks.values():
+                conn.execute(
+                    """
+                    INSERT OR REPLACE INTO assignment_locks (lock_id, payload_json)
+                    VALUES (?, ?)
+                    """,
+                    (lk.lock_id, lk.model_dump_json()),
+                )
+            conn.commit()
+
         self.locks_path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.locks_path.with_suffix(".tmp")
         serialized = [lk.model_dump(mode="json") for lk in self._locks.values()]
@@ -161,4 +241,5 @@ class OverrideStore:
                 "active_locks": [lk.model_dump(mode="json") for lk in self.get_active_locks()],
                 "recent_overrides": [r.model_dump(mode="json") for r in records[-10:]],
                 "corrupted_lines_skipped": self.corrupted_lines,
+                "storage_backend": "sqlite_wal_plus_jsonl",
             }

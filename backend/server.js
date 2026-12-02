@@ -9,14 +9,18 @@ import { registerSocketHandlers } from "./socket/socketHandler.js";
 const app = express();
 const server = http.createServer(app);
 
+const allowedOrigins = Array.from(
+  new Set([serverConfig.corsOrigin, "http://localhost:5173", "http://127.0.0.1:5173"])
+);
+
 const io = new Server(server, {
   cors: {
-    origin: serverConfig.corsOrigin,
+    origin: allowedOrigins,
     methods: ["GET", "POST"],
   },
 });
 
-app.use(cors({ origin: serverConfig.corsOrigin }));
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: "2mb" }));
 
 app.get("/health", (_req, res) => {

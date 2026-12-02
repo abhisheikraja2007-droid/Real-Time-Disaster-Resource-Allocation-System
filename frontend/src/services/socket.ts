@@ -19,10 +19,39 @@ export function getSocket(): Socket {
   socket = io(BACKEND_URL, {
     transports: ["websocket", "polling"],
     autoConnect: true,
+    reconnection: true,
+    reconnectionAttempts: Infinity,
+    reconnectionDelay: 1000,
   });
 
   socket.on("connect", () => useDisasterStore.getState().setConnected(true));
   socket.on("disconnect", () => useDisasterStore.getState().setConnected(false));
+
+  socket.on("simulation:started", (payload: { depots?: unknown[]; vehicles?: unknown[] }) => {
+    const st = useDisasterStore.getState();
+    st.setSimRunning(true);
+    if (Array.isArray(payload?.depots)) st.setDepots(payload.depots as any);
+    if (Array.isArray(payload?.vehicles)) {
+      for (const v of payload.vehicles) {
+        const parsed = VehicleSchema.safeParse(v);
+        if (parsed.success) st.upsertVehicle(parsed.data);
+      }
+    }
+  });
+
+  socket.on("simulation:stopped", () => {
+    useDisasterStore.getState().setSimRunning(false);
+  });
+
+  socket.on("simulation:completed", () => {
+    const st = useDisasterStore.getState();
+    st.setSimRunning(false);
+    st.addToast({
+      level: "success",
+      title: "Simulation Completed",
+      message: "60-tick scenario replay finished.",
+    });
+  });
 
   socket.on("incident:received", (data: unknown) => {
     const parsed = SOSIncidentSchema.safeParse(data);
@@ -43,28 +72,57 @@ export function getSocket(): Socket {
     if (parsed.success) useDisasterStore.getState().addDecision(parsed.data);
   });
 
+  socket.on("dispatch:plan_updated", (payload: { plan_version?: string; graph_version?: number }) => {
+    const st = useDisasterStore.getState();
+    if (payload?.plan_version) st.setPlanVersion(payload.plan_version);
+    if (typeof payload?.graph_version === "number") st.setGraphVersion(payload.graph_version);
+  });
+
   socket.on("vehicle:updated", (data: unknown) => {
     const parsed = VehicleSchema.safeParse(data);
     if (parsed.success) useDisasterStore.getState().upsertVehicle(parsed.data);
   });
 
-  socket.on("simulation:tick", (payload: { tick?: number; spike_active?: boolean; status?: string }) => {
-    if (payload.status === "reset") {
-      useDisasterStore.getState().resetAll();
-      return;
+  socket.on(
+    "simulation:tick",
+    (payload: { tick?: number; spike_active?: boolean; status?: string; depots?: unknown[]; vehicles?: unknown[] }) => {
+      const st = useDisasterStore.getState();
+      if (payload.status === "reset") {
+        st.resetAll();
+        if (Array.isArray(payload.depots)) st.setDepots(payload.depots as any);
+        if (Array.isArray(payload.vehicles)) {
+          for (const v of payload.vehicles) {
+            const parsed = VehicleSchema.safeParse(v);
+            if (parsed.success) st.upsertVehicle(parsed.data);
+          }
+        }
+        return;
+      }
+      if (typeof payload.tick === "number") {
+        st.setSimTick(payload.tick, Boolean(payload.spike_active));
+      }
+      if (Array.isArray(payload.depots)) {
+        st.setDepots(payload.depots as any);
+      }
     }
-    if (typeof payload.tick === "number") {
-      useDisasterStore.getState().setSimTick(payload.tick, Boolean(payload.spike_active));
-    }
-  });
+  );
 
-  socket.on("road:event", (payload: { event_id?: string; edge_id?: string; status?: string; ml_response?: { updated_graph_version?: number } }) => {
-    useDisasterStore.getState().addRoadEvent({
-      event_id: payload.event_id || "road_evt",
-      edge_id: payload.edge_id,
-      status: (payload.status as "open" | "degraded" | "blocked" | "unknown") || "unknown",
-      graph_version: payload.ml_response?.updated_graph_version,
-    });
+  socket.on(
+    "road:event",
+    (payload: { event_id?: string; edge_id?: string; status?: string; ml_response?: { updated_graph_version?: number } }) => {
+      useDisasterStore.getState().addRoadEvent({
+        event_id: payload.event_id || "road_evt",
+        edge_id: payload.edge_id,
+        status: (payload.status as "open" | "degraded" | "blocked" | "unknown") || "unknown",
+        graph_version: payload.ml_response?.updated_graph_version,
+      });
+    }
+  );
+
+  socket.on("route:updated", (payload: { graph_version?: number }) => {
+    if (typeof payload?.graph_version === "number") {
+      useDisasterStore.getState().setGraphVersion(payload.graph_version);
+    }
   });
 
   socket.on("forecast:updated", (payload: { forecasts?: unknown[]; preposition_recommendations?: unknown[] }) => {
@@ -72,7 +130,10 @@ export function getSocket(): Socket {
       ? payload.forecasts.map((f) => ZoneForecastSchema.safeParse(f)).filter((r) => r.success).map((r) => r.data)
       : [];
     const preps = Array.isArray(payload?.preposition_recommendations)
-      ? payload.preposition_recommendations.map((p) => PrepositionRecommendationSchema.safeParse(p)).filter((r) => r.success).map((r) => r.data)
+      ? payload.preposition_recommendations
+          .map((p) => PrepositionRecommendationSchema.safeParse(p))
+          .filter((r) => r.success)
+          .map((r) => r.data)
       : [];
     useDisasterStore.getState().setForecastPayload(fcs, preps);
   });
@@ -83,18 +144,33 @@ export function getSocket(): Socket {
     }
   });
 
-  socket.on("dispatch:override_applied", (payload: unknown) => {
-    if (payload && typeof payload === "object") {
-      useDisasterStore.getState().setError(null);
-    }
+  socket.on("dispatch:override_applied", (payload: { override_id?: string; plan_version?: string; action_type?: string }) => {
+    const st = useDisasterStore.getState();
+    st.setError(null);
+    if (payload?.plan_version) st.setPlanVersion(payload.plan_version);
+    st.addToast({
+      level: "info",
+      title: "Coordinator Override Synced",
+      message: `${payload?.action_type || "override"} (${payload?.override_id || ""}) applied on ${payload?.plan_version || "latest"}.`,
+    });
   });
 
   socket.on("benchmark:failed", (payload: { error?: string }) => {
-    useDisasterStore.getState().setError(payload?.error || "Benchmark failed");
+    const msg = payload?.error || "Benchmark failed";
+    const st = useDisasterStore.getState();
+    st.setError(msg);
+    st.addToast({ level: "error", title: "Benchmark Execution Error", message: msg });
   });
 
-  socket.on("system:error", (err: { message?: string }) => {
-    useDisasterStore.getState().setError(err?.message || "Unknown system error");
+  socket.on("system:error", (err: { event?: string; message?: string }) => {
+    const msg = err?.message || "Unknown system error";
+    const st = useDisasterStore.getState();
+    st.setError(msg);
+    st.addToast({
+      level: "error",
+      title: `System Error (${err?.event || "socket"})`,
+      message: msg,
+    });
   });
 
   return socket;

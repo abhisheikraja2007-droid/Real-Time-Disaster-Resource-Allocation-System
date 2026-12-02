@@ -47,6 +47,9 @@ export const ZoneStateSchema = z.object({
   corroboration_count: z.number().int().min(0).optional().default(0),
   vulnerability_flags: z.record(z.string(), VulnerabilityFlagSchema).optional().default({}),
   urgency_drivers: z.array(z.string()).optional().default([]),
+  coordinator_priority: z.number().nullable().optional(),
+  effective_operational_priority: z.number().nullable().optional(),
+  explanation: z.record(z.string(), z.unknown()).nullable().optional(),
 });
 
 export const DepotSchema = z.object({
@@ -94,6 +97,9 @@ export const DispatchDecisionSchema = z.object({
   diff_status: z.string().nullable().optional(),
   is_handoff: z.boolean().optional().default(false),
   graph_version: z.number().int().nullable().optional(),
+  is_locked: z.boolean().optional().default(false),
+  lock_id: z.string().nullable().optional(),
+  explanation: z.record(z.string(), z.unknown()).nullable().optional(),
 });
 
 export const TriageRequestSchema = z.object({

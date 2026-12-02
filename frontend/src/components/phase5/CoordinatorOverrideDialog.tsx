@@ -1,10 +1,18 @@
-import { useState, type FC } from "react";
-import type { CoordinatorOverrideRequest, OverrideActionType } from "../../types/contracts";
+import { useEffect, useState, type FC } from "react";
+import type {
+  CoordinatorOverrideRequest,
+  OverrideActionType,
+  Vehicle,
+  ZoneState,
+} from "../../types/contracts";
 
 interface CoordinatorOverrideDialogProps {
   open: boolean;
   planVersion: string;
-  defaultEntityId?: string;
+  zones: ZoneState[];
+  vehicles: Vehicle[];
+  defaultVehicleId?: string;
+  defaultZoneId?: string;
   onClose: () => void;
   onSubmit: (req: CoordinatorOverrideRequest) => Promise<void>;
 }
@@ -12,19 +20,43 @@ interface CoordinatorOverrideDialogProps {
 export const CoordinatorOverrideDialog: FC<CoordinatorOverrideDialogProps> = ({
   open,
   planVersion,
-  defaultEntityId = "",
+  zones = [],
+  vehicles = [],
+  defaultVehicleId,
+  defaultZoneId,
   onClose,
   onSubmit,
 }) => {
-  const [actionType, setActionType] = useState<OverrideActionType>("reprioritize_zone");
-  const [entityId, setEntityId] = useState<string>(defaultEntityId);
+  const [actionType, setActionType] = useState<OverrideActionType>(
+    defaultVehicleId ? "reassign_vehicle" : "reprioritize_zone"
+  );
+  const [entityId, setEntityId] = useState<string>(defaultZoneId || zones?.[0]?.zone_id || "");
   const [priority, setPriority] = useState<string>("90");
-  const [vehicleId, setVehicleId] = useState<string>("veh_01");
-  const [targetZone, setTargetZone] = useState<string>("");
+  const [vehicleId, setVehicleId] = useState<string>(defaultVehicleId || vehicles?.[0]?.vehicle_id || "veh_01");
+  const [targetZone, setTargetZone] = useState<string>(defaultZoneId || zones?.[0]?.zone_id || "");
   const [roadStatus, setRoadStatus] = useState<"open" | "degraded" | "blocked">("blocked");
   const [reasonCategory, setReasonCategory] = useState<string>("field_intelligence");
   const [notes, setNotes] = useState<string>("");
+  const [confirmed, setConfirmed] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (defaultVehicleId) {
+      setActionType("reassign_vehicle");
+      setVehicleId(defaultVehicleId);
+      setEntityId(defaultVehicleId);
+    }
+    if (defaultZoneId) {
+      setTargetZone(defaultZoneId);
+      if (!defaultVehicleId) setEntityId(defaultZoneId);
+    } else if (zones?.[0]?.zone_id && !entityId) {
+      setEntityId(zones[0].zone_id);
+      setTargetZone(zones[0].zone_id);
+    }
+    if (vehicles?.[0]?.vehicle_id && !vehicleId) {
+      setVehicleId(vehicles[0].vehicle_id);
+    }
+  }, [defaultVehicleId, defaultZoneId, zones, vehicles, open]);
 
   if (!open) return null;
 
@@ -36,28 +68,32 @@ export const CoordinatorOverrideDialog: FC<CoordinatorOverrideDialogProps> = ({
     verify_or_clear_roadblock: "road_segment",
   };
 
+  const effectiveEntityId =
+    actionType === "reassign_vehicle" || actionType === "force_dispatch"
+      ? vehicleId
+      : entityId;
+
   const handleConfirm = async () => {
-    if (!entityId.trim()) return;
-    if (!window.confirm(`Confirm coordinator override (${actionType}) on ${entityId}?`)) return;
+    if (!effectiveEntityId.trim() || !confirmed) return;
     setSubmitting(true);
     try {
       const choice: Record<string, unknown> = {};
       if (actionType === "reprioritize_zone") {
         choice.coordinator_priority = Number(priority);
       } else if (actionType === "reassign_vehicle" || actionType === "force_dispatch") {
-        choice.vehicle_id = vehicleId || entityId;
-        choice.to_zone = targetZone || entityId;
+        choice.vehicle_id = vehicleId;
+        choice.to_zone = targetZone;
       } else if (actionType === "reject_preposition") {
         choice.recommendation_id = entityId;
       } else if (actionType === "verify_or_clear_roadblock") {
         choice.status = roadStatus;
       }
-      const id = `ovr_${Date.now()}`;
+      const id = `ovr_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
       await onSubmit({
         override_id: id,
         action_type: actionType,
         plan_version: planVersion || "latest",
-        entity_id: entityId.trim(),
+        entity_id: effectiveEntityId.trim(),
         entity_type: entityTypeMap[actionType],
         coordinator_choice: choice,
         reason_category: reasonCategory,
@@ -65,6 +101,7 @@ export const CoordinatorOverrideDialog: FC<CoordinatorOverrideDialogProps> = ({
         idempotency_key: id,
         operator_id: "coord_01",
       });
+      setConfirmed(false);
       onClose();
     } finally {
       setSubmitting(false);
@@ -76,79 +113,149 @@ export const CoordinatorOverrideDialog: FC<CoordinatorOverrideDialogProps> = ({
       style={{
         position: "fixed",
         inset: 0,
-        background: "rgba(11, 15, 23, 0.8)",
+        background: "rgba(11, 15, 23, 0.82)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        zIndex: 2000,
+        zIndex: 2500,
       }}
     >
       <div
         style={{
           background: "#111827",
           border: "1px solid #06B6D4",
-          borderRadius: 8,
+          borderRadius: 10,
           padding: 18,
-          width: 400,
+          width: 440,
+          maxWidth: "94vw",
           color: "#F8FAFC",
           fontSize: 12,
         }}
       >
-        <strong style={{ color: "#06B6D4", fontSize: 14 }}>Coordinator Override Control</strong>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <strong style={{ color: "#06B6D4", fontSize: 14 }}>Coordinator Override Control</strong>
+          <span style={{ fontSize: 11, color: "#94A3B8" }}>Plan: {planVersion || "latest"}</span>
+        </div>
+
         <div style={{ marginTop: 10 }}>
           <label style={{ display: "block", color: "#94A3B8", marginBottom: 4 }}>Action Type</label>
           <select
             value={actionType}
             onChange={(e) => setActionType(e.target.value as OverrideActionType)}
-            style={{ width: "100%", padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155" }}
+            style={{ width: "100%", padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155", borderRadius: 4 }}
           >
             <option value="reprioritize_zone">Reprioritize Zone</option>
             <option value="reassign_vehicle">Reassign Vehicle (Locks Assignment)</option>
-            <option value="force_dispatch">Force Dispatch</option>
+            <option value="force_dispatch">Force Dispatch (Safety-Validated)</option>
             <option value="reject_preposition">Reject Pre-Position</option>
             <option value="verify_or_clear_roadblock">Verify / Clear Roadblock</option>
           </select>
         </div>
-        <div style={{ marginTop: 8 }}>
-          <label style={{ display: "block", color: "#94A3B8", marginBottom: 4 }}>Entity ID (Zone / Vehicle / Edge)</label>
-          <input
-            value={entityId}
-            onChange={(e) => setEntityId(e.target.value)}
-            placeholder="e.g. 88618c4f45fffff or edge_106"
-            style={{ width: "100%", padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155" }}
-          />
-        </div>
+
         {actionType === "reprioritize_zone" && (
+          <>
+            <div style={{ marginTop: 8 }}>
+              <label style={{ display: "block", color: "#94A3B8", marginBottom: 4 }}>Target Zone</label>
+              {zones.length > 0 ? (
+                <select
+                  value={entityId}
+                  onChange={(e) => setEntityId(e.target.value)}
+                  style={{ width: "100%", padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155", borderRadius: 4 }}
+                >
+                  {zones.map((z) => (
+                    <option key={z.zone_id} value={z.zone_id}>
+                      {z.zone_id} (Urgency: {z.urgency_score.toFixed(1)})
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  value={entityId}
+                  onChange={(e) => setEntityId(e.target.value)}
+                  placeholder="H3 Zone ID"
+                  style={{ width: "100%", padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155" }}
+                />
+              )}
+            </div>
+            <div style={{ marginTop: 8 }}>
+              <label style={{ display: "block", color: "#94A3B8", marginBottom: 4 }}>New Priority (0-100)</label>
+              <input
+                type="number"
+                min={0}
+                max={100}
+                value={priority}
+                onChange={(e) => setPriority(e.target.value)}
+                style={{ width: "100%", padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155" }}
+              />
+            </div>
+          </>
+        )}
+
+        {(actionType === "reassign_vehicle" || actionType === "force_dispatch") && (
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 8 }}>
+            <div>
+              <label style={{ display: "block", color: "#94A3B8", marginBottom: 4 }}>Vehicle</label>
+              {vehicles.length > 0 ? (
+                <select
+                  value={vehicleId}
+                  onChange={(e) => setVehicleId(e.target.value)}
+                  style={{ width: "100%", padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155" }}
+                >
+                  {vehicles.map((v) => (
+                    <option key={v.vehicle_id} value={v.vehicle_id}>
+                      {v.vehicle_id} ({v.status}, cap {v.capacity})
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  value={vehicleId}
+                  onChange={(e) => setVehicleId(e.target.value)}
+                  style={{ width: "100%", padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155" }}
+                />
+              )}
+            </div>
+            <div>
+              <label style={{ display: "block", color: "#94A3B8", marginBottom: 4 }}>Destination Zone</label>
+              {zones.length > 0 ? (
+                <select
+                  value={targetZone}
+                  onChange={(e) => setTargetZone(e.target.value)}
+                  style={{ width: "100%", padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155" }}
+                >
+                  {zones.map((z) => (
+                    <option key={z.zone_id} value={z.zone_id}>
+                      {z.zone_id.slice(0, 12)}… ({z.urgency_score.toFixed(0)})
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  value={targetZone}
+                  onChange={(e) => setTargetZone(e.target.value)}
+                  placeholder="Target Zone H3"
+                  style={{ width: "100%", padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155" }}
+                />
+              )}
+            </div>
+          </div>
+        )}
+
+        {(actionType === "reject_preposition" || actionType === "verify_or_clear_roadblock") && (
           <div style={{ marginTop: 8 }}>
-            <label style={{ display: "block", color: "#94A3B8", marginBottom: 4 }}>New Priority (0-100)</label>
+            <label style={{ display: "block", color: "#94A3B8", marginBottom: 4 }}>Entity ID</label>
             <input
-              type="number"
-              min={0}
-              max={100}
-              value={priority}
-              onChange={(e) => setPriority(e.target.value)}
+              value={entityId}
+              onChange={(e) => setEntityId(e.target.value)}
+              placeholder={actionType === "verify_or_clear_roadblock" ? "edge_106" : "prep_0001"}
               style={{ width: "100%", padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155" }}
             />
           </div>
         )}
-        {(actionType === "reassign_vehicle" || actionType === "force_dispatch") && (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 8 }}>
-            <input
-              value={vehicleId}
-              onChange={(e) => setVehicleId(e.target.value)}
-              placeholder="Vehicle ID"
-              style={{ padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155" }}
-            />
-            <input
-              value={targetZone}
-              onChange={(e) => setTargetZone(e.target.value)}
-              placeholder="Target Zone H3"
-              style={{ padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155" }}
-            />
-          </div>
-        )}
+
         {actionType === "verify_or_clear_roadblock" && (
           <div style={{ marginTop: 8 }}>
+            <label style={{ display: "block", color: "#94A3B8", marginBottom: 4 }}>Verified Road Status</label>
             <select
               value={roadStatus}
               onChange={(e) => setRoadStatus(e.target.value as "open" | "degraded" | "blocked")}
@@ -160,6 +267,7 @@ export const CoordinatorOverrideDialog: FC<CoordinatorOverrideDialogProps> = ({
             </select>
           </div>
         )}
+
         <div style={{ marginTop: 8 }}>
           <label style={{ display: "block", color: "#94A3B8", marginBottom: 4 }}>Reason Category</label>
           <input
@@ -173,10 +281,16 @@ export const CoordinatorOverrideDialog: FC<CoordinatorOverrideDialogProps> = ({
           <input
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Optional operational justification"
+            placeholder="Operational justification for audit record"
             style={{ width: "100%", padding: 6, background: "#0B0F17", color: "#F8FAFC", border: "1px solid #334155" }}
           />
         </div>
+
+        <label style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 10, color: "#EAB308", cursor: "pointer" }}>
+          <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
+          Confirm override preserves safety bounds and creates an immutable audit record.
+        </label>
+
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 14 }}>
           <button
             onClick={onClose}
@@ -186,10 +300,18 @@ export const CoordinatorOverrideDialog: FC<CoordinatorOverrideDialogProps> = ({
           </button>
           <button
             onClick={handleConfirm}
-            disabled={submitting}
-            style={{ background: "#EAB308", color: "#0B0F17", border: "none", padding: "6px 12px", borderRadius: 4, fontWeight: 600, cursor: "pointer" }}
+            disabled={submitting || !confirmed || !effectiveEntityId.trim()}
+            style={{
+              background: confirmed ? "#EAB308" : "#334155",
+              color: "#0B0F17",
+              border: "none",
+              padding: "6px 12px",
+              borderRadius: 4,
+              fontWeight: 600,
+              cursor: confirmed ? "pointer" : "not-allowed",
+            }}
           >
-            {submitting ? "Applying..." : "Confirm Override"}
+            {submitting ? "Applying..." : "Apply Override"}
           </button>
         </div>
       </div>

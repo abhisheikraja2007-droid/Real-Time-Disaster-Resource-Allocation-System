@@ -92,9 +92,9 @@ class LiveFeedManager:
 
     async def _fetch_with_retry(self, client: httpx.AsyncClient, url: str, params: dict[str, Any] | None = None) -> httpx.Response:
         last_exc: Exception | None = None
-        for attempt in range(1, 4):
+        for attempt in range(1, 3):
             try:
-                resp = await client.get(url, params=params, timeout=10.0)
+                resp = await client.get(url, params=params, timeout=6.0)
                 resp.raise_for_status()
                 return resp
             except Exception as exc:

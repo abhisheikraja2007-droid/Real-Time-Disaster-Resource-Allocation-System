@@ -5,6 +5,7 @@ from fastapi import APIRouter, Header, HTTPException
 from dependencies import get_engine_state
 from feedback.calibrator import FeedbackCalibrator
 from feedback.override_executor import OverrideExecutor
+from feedback.override_validator import AUTHORIZED_ROLES
 from schemas import CoordinatorOverrideRequest
 
 router = APIRouter(prefix="/api/ml/overrides", tags=["overrides"])
@@ -16,6 +17,14 @@ def submit_override(
     x_coordinator_role: str = Header(default="coordinator"),
     x_correlation_id: Optional[str] = Header(default=None),
 ) -> dict[str, Any]:
+    if not req.operator_id or not req.operator_id.strip():
+        raise HTTPException(status_code=401, detail={"error": "Missing authenticated operator_id"})
+    if x_coordinator_role.lower() not in AUTHORIZED_ROLES:
+        raise HTTPException(
+            status_code=403,
+            detail={"error": f"Unauthorized coordinator role '{x_coordinator_role}'"},
+        )
+
     state = get_engine_state()
     executor = OverrideExecutor(
         store=state.override_store,
@@ -29,7 +38,9 @@ def submit_override(
         correlation_id=x_correlation_id,
     )
     if not res.get("success", False):
-        raise HTTPException(status_code=400, detail=res)
+        err_msg = str(res.get("error") or "Override rejected")
+        status_code = 409 if ("Stale plan_version" in err_msg or "Conflict with active lock" in err_msg) else 400
+        raise HTTPException(status_code=status_code, detail=res)
     return res
 
 

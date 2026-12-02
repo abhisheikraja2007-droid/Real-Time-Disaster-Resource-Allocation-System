@@ -46,6 +46,11 @@ export class SimulationRunner {
       this.loadScenario();
     }
     this.running = true;
+    this.io.emit("simulation:started", {
+      tick: this.tickIndex,
+      depots: this.depots,
+      vehicles: this.vehicles,
+    });
     this.timer = setInterval(() => {
       void this.step();
     }, serverConfig.simTickMs);
@@ -57,6 +62,7 @@ export class SimulationRunner {
       clearInterval(this.timer);
       this.timer = null;
     }
+    this.io.emit("simulation:stopped", { tick: this.tickIndex });
   }
 
   reset() {
@@ -186,6 +192,7 @@ export class SimulationRunner {
         spike_active: tickData.spike_active,
         incident_count: this.incidents.length,
         zone_count: this.zones.length,
+        depots: this.depots,
       });
     } catch (err) {
       this.io.emit("system:error", {

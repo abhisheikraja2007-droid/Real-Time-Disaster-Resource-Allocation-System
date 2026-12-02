@@ -25,3 +25,8 @@ data/raw/real_telemetry/
 data/processed/**/*.parquet
 data/processed/india_flood_inventory/
 data/processed/forecast_train_real.csv
+data/coordinator_overrides.db*
+data/coordinator_overrides.jsonl
+data/coordinator_locks.json
+data/reports/e2e_trace.zip
+data/reports/e2e_screenshots/

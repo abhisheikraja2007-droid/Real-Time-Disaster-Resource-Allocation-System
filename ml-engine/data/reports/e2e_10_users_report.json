@@ -1,0 +1,53 @@
+{
+  "test_name": "10-user concurrent E2E verification",
+  "status": "PASS",
+  "total_users": 10,
+  "browser_users": 3,
+  "api_socket_users": 7,
+  "top_bar_actions": {
+    "Start Sim": {
+      "status": "PASS",
+      "observed": "DISASTER COMMAND CENTER\nML ENGINE :8000\nSOCKET :5000\nGRAPH v11\nSync Live Feeds\nMode: LIVE_REAL_TIME\nTick 2/60\nRunning\nSt"
+    },
+    "Stop": {
+      "status": "PASS"
+    },
+    "Sync Live Feeds": {
+      "status": "PASS"
+    },
+    "Switch Mode": {
+      "status": "PASS"
+    },
+    "KPI Benchmark": {
+      "status": "PASS",
+      "drawer_rendered": true
+    },
+    "Override Control": {
+      "status": "PASS"
+    },
+    "Reset": {
+      "status": "PASS"
+    }
+  },
+  "concurrency_checks": {
+    "duplicate_idempotency_prevented": true,
+    "concurrent_roadblocks_broadcast": true,
+    "vehicle_updates_broadcast": true,
+    "sos_dedup_corroborated": true,
+    "shelter_forecast_ok": true
+  },
+  "override_integrity": {
+    "storage_backend": "sqlite_wal_plus_jsonl",
+    "corrupted_lines_skipped": 0,
+    "active_locks": 1
+  },
+  "socket_delivery": {
+    "road:event": 4,
+    "vehicle:updated": 3,
+    "dispatch:override_applied": 0
+  },
+  "browser_errors": [],
+  "http_errors": [],
+  "failed_assertions": [],
+  "execution_duration_seconds": 9.73
+}
