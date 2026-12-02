@@ -3,6 +3,7 @@ import logging
 import sys
 
 from fastapi import FastAPI, Request
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -64,7 +65,7 @@ async def validation_exception_handler(_request: Request, exc: RequestValidation
     logger.warning("Request validation error: %s", exc.errors())
     return JSONResponse(
         status_code=422,
-        content={"success": False, "error": "validation_error", "details": exc.errors()},
+        content={"success": False, "error": "validation_error", "details": jsonable_encoder(exc.errors())},
     )
 
 

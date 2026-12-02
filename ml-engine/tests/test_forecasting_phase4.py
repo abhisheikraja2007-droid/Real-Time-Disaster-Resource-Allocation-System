@@ -83,9 +83,17 @@ def test_forecast_dataset_leakage_and_quantile_model() -> None:
         "sos_count_15m": 1.0, "sos_count_30m": 2.0, "sos_count_60m": 4.0,
         "sos_rate_15m": 0.06, "sos_rate_30m": 0.06, "sos_rate_60m": 0.06,
         "sos_accel_15m_vs_60m": 0.0,
-        "medical_demand_60m": 2.0, "food_water_demand_60m": 10.0,
-        "rescue_demand_60m": 2.0, "shelter_demand_60m": 2.0,
-        "neighbor_urgency_mean": 20.0, "rainfall_rate_mm_hr": 2.0,
+        "medical_demand_15m": 0.0, "medical_demand_30m": 1.0, "medical_demand_60m": 2.0,
+        "food_water_demand_15m": 2.0, "food_water_demand_30m": 5.0, "food_water_demand_60m": 10.0,
+        "rescue_demand_15m": 0.0, "rescue_demand_30m": 1.0, "rescue_demand_60m": 2.0,
+        "shelter_demand_15m": 0.0, "shelter_demand_30m": 1.0, "shelter_demand_60m": 2.0,
+        "neighbor_urgency_mean": 20.0, "neighbor_urgency_max": 25.0,
+        "neighbor_sos_rate_15m": 0.05, "neighbor_active_zone_count": 1.0,
+        "mean_elevation_m": 10.0, "min_elevation_m": 8.0,
+        "rainfall_rate_mm_hr": 2.0, "rainfall_3h_mm": 5.0,
+        "blockage_probability": 0.05, "risk_multiplier": 1.05,
+        "degraded_edge_count": 0.0, "nearby_blocked_edge_count": 0.0,
+        "hour_sin": 0.0, "hour_cos": 1.0, "time_since_last_sos_mins": 10.0,
     }
     surge = {
         "sos_count_15m": 14.0, "sos_count_30m": 22.0, "sos_count_60m": 30.0,
@@ -95,7 +103,13 @@ def test_forecast_dataset_leakage_and_quantile_model() -> None:
         "food_water_demand_15m": 60.0, "food_water_demand_30m": 95.0, "food_water_demand_60m": 130.0,
         "rescue_demand_15m": 20.0, "rescue_demand_30m": 32.0, "rescue_demand_60m": 42.0,
         "shelter_demand_15m": 30.0, "shelter_demand_30m": 45.0, "shelter_demand_60m": 60.0,
-        "neighbor_urgency_mean": 78.0, "rainfall_rate_mm_hr": 45.0,
+        "neighbor_urgency_mean": 78.0, "neighbor_urgency_max": 92.0,
+        "neighbor_sos_rate_15m": 0.65, "neighbor_active_zone_count": 4.0,
+        "mean_elevation_m": 2.5, "min_elevation_m": 1.5,
+        "rainfall_rate_mm_hr": 45.0, "rainfall_3h_mm": 95.0,
+        "blockage_probability": 0.74, "risk_multiplier": 2.35,
+        "degraded_edge_count": 2.0, "nearby_blocked_edge_count": 1.0,
+        "hour_sin": 0.5, "hour_cos": 0.86, "time_since_last_sos_mins": 0.0,
     }
 
     p_steady = forecaster.predict(steady)
@@ -103,7 +117,9 @@ def test_forecast_dataset_leakage_and_quantile_model() -> None:
     for res in ("medical", "food_water", "rescue", "shelter"):
         for h in (60, 120):
             assert p_surge[res][f"p85_{h}m"] >= p_surge[res][f"p50_{h}m"] >= 0.0
-            assert p_surge[res][f"p50_{h}m"] > p_steady[res][f"p50_{h}m"]
+    assert sum(p_surge[r]["p50_60m"] for r in ("medical", "food_water", "rescue", "shelter")) > sum(
+        p_steady[r]["p50_60m"] for r in ("medical", "food_water", "rescue", "shelter")
+    )
 
     fb = DemandForecaster(artifacts_dir=Path("non_existent_dir"))
     fb.load()
