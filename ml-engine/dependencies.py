@@ -2,8 +2,11 @@ from dataclasses import dataclass, field
 import networkx as nx
 
 from config import settings
+from forecasting.prepositioner import RecommendationStore
+from forecasting.zone_history import ZoneHistoryStore
 from geospatial.edge_features import enrich_graph_edges
 from geospatial.road_graph import load_best_road_graph
+from models.demand_forecaster import DemandForecaster
 from models.nlp_models import NLPModelManager, get_nlp_manager
 from models.urgency_scorer import UrgencyScorer
 from optimization.reoptimizer import PlanStore
@@ -19,6 +22,10 @@ class EngineState:
     nlp_manager: NLPModelManager
     urgency_scorer: UrgencyScorer
     plan_store: PlanStore
+    zone_history: ZoneHistoryStore
+    demand_forecaster: DemandForecaster
+    recommendation_store: RecommendationStore
+    forecast_counter: int = 0
     active_decisions: list[DispatchDecision] = field(default_factory=list)
     decision_edges: dict[str, list[str]] = field(default_factory=dict)
 
@@ -46,12 +53,18 @@ def init_engine_state() -> EngineState:
     if scorer.model_path.exists():
         scorer.load()
 
+    forecaster = DemandForecaster()
+    forecaster.load()
+
     _state = EngineState(
         road_graph=legacy_graph,
         routing_engine=routing_engine,
         nlp_manager=nlp,
         urgency_scorer=scorer,
         plan_store=PlanStore(),
+        zone_history=ZoneHistoryStore(),
+        demand_forecaster=forecaster,
+        recommendation_store=RecommendationStore(),
     )
     return _state
 

@@ -1,8 +1,10 @@
 import axios from "axios";
 import { mlConfig } from "../config/mlConfig.js";
 import {
+  ForecastRequestSchema,
   OptimizeRequestSchema,
   OptimizeResponseSchema,
+  PrepositionApprovalRequestSchema,
   RoadEventRequestSchema,
   RoadEventResponseSchema,
   RouteQueryRequestSchema,
@@ -147,5 +149,31 @@ export async function getGraphStatus() {
     return res.data;
   } catch (err) {
     handleAxiosError(err, "/api/ml/graph-status");
+  }
+}
+
+export async function getForecast(payload) {
+  const reqParsed = ForecastRequestSchema.safeParse(payload);
+  if (!reqParsed.success) {
+    throw new MlServiceError("Invalid forecast request payload", 400, reqParsed.error.flatten());
+  }
+  try {
+    const res = await httpClient.post("/api/ml/forecast", reqParsed.data);
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/forecast");
+  }
+}
+
+export async function approvePreposition(payload) {
+  const reqParsed = PrepositionApprovalRequestSchema.safeParse(payload);
+  if (!reqParsed.success) {
+    throw new MlServiceError("Invalid approval request payload", 400, reqParsed.error.flatten());
+  }
+  try {
+    const res = await httpClient.post("/api/ml/forecast/approve", reqParsed.data);
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/forecast/approve");
   }
 }

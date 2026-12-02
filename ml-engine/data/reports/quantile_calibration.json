@@ -1,0 +1,42 @@
+{
+  "medical_60m": {
+    "p50_empirical_coverage": 0.6944,
+    "p85_empirical_coverage": 0.9167,
+    "raw_quantile_crossing_rate": 0.0
+  },
+  "medical_120m": {
+    "p50_empirical_coverage": 0.6528,
+    "p85_empirical_coverage": 0.9306,
+    "raw_quantile_crossing_rate": 0.0
+  },
+  "food_water_60m": {
+    "p50_empirical_coverage": 0.5972,
+    "p85_empirical_coverage": 0.8611,
+    "raw_quantile_crossing_rate": 0.0
+  },
+  "food_water_120m": {
+    "p50_empirical_coverage": 0.6389,
+    "p85_empirical_coverage": 0.9028,
+    "raw_quantile_crossing_rate": 0.0
+  },
+  "rescue_60m": {
+    "p50_empirical_coverage": 0.5833,
+    "p85_empirical_coverage": 0.8194,
+    "raw_quantile_crossing_rate": 0.0278
+  },
+  "rescue_120m": {
+    "p50_empirical_coverage": 0.6111,
+    "p85_empirical_coverage": 0.9028,
+    "raw_quantile_crossing_rate": 0.0139
+  },
+  "shelter_60m": {
+    "p50_empirical_coverage": 0.6528,
+    "p85_empirical_coverage": 0.8194,
+    "raw_quantile_crossing_rate": 0.0
+  },
+  "shelter_120m": {
+    "p50_empirical_coverage": 0.625,
+    "p85_empirical_coverage": 0.9167,
+    "raw_quantile_crossing_rate": 0.0
+  }
+}

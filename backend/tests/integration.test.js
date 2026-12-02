@@ -7,7 +7,7 @@ import {
   TriageResponseSchema,
   ZoneStateSchema,
 } from "../schemas/contracts.js";
-import { checkMlHealth, optimizeDispatch, reportRoadEvent, triageIncidents } from "../services/mlClient.js";
+import { checkMlHealth, getForecast, optimizeDispatch, reportRoadEvent, triageIncidents } from "../services/mlClient.js";
 
 test("Zod contracts validate valid payloads and reject invalid coordinates", () => {
   const valid = SOSIncidentSchema.safeParse({
@@ -64,7 +64,7 @@ test("Node mlClient integrates with running Python FastAPI ML Engine", async () 
   try {
     const health = await waitForHealth();
     assert.equal(health.status, "healthy");
-    assert.equal(health.phase, 3);
+    assert.equal(health.phase, 4);
 
     const now = "2026-12-02T04:30:00Z";
     const triage = await triageIncidents({
@@ -123,6 +123,13 @@ test("Node mlClient integrates with running Python FastAPI ML Engine", async () 
       risk_multiplier: 5.0,
     });
     assert.equal(roadRes.edge_found, true);
+
+    const fcRes = await getForecast({
+      zone_ids: triage.zones.map((z) => z.zone_id),
+      include_prepositioning: false,
+    });
+    assert.equal(fcRes.success, true);
+    assert.equal(fcRes.forecasts.length, 1);
   } finally {
     proc.kill();
   }

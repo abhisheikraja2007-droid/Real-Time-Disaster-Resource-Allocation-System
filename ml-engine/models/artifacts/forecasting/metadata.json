@@ -1,0 +1,56 @@
+{
+  "model_version": "phase4_lgbm_quantile_v1",
+  "trained_at": "2026-12-02T05:59:32.227812+00:00",
+  "feature_columns": [
+    "sos_count_15m",
+    "sos_count_30m",
+    "sos_count_60m",
+    "sos_rate_15m",
+    "sos_rate_30m",
+    "sos_rate_60m",
+    "sos_accel_15m_vs_60m",
+    "medical_demand_15m",
+    "medical_demand_30m",
+    "medical_demand_60m",
+    "food_water_demand_15m",
+    "food_water_demand_30m",
+    "food_water_demand_60m",
+    "rescue_demand_15m",
+    "rescue_demand_30m",
+    "rescue_demand_60m",
+    "shelter_demand_15m",
+    "shelter_demand_30m",
+    "shelter_demand_60m",
+    "neighbor_urgency_mean",
+    "neighbor_urgency_max",
+    "neighbor_sos_rate_15m",
+    "neighbor_active_zone_count",
+    "mean_elevation_m",
+    "min_elevation_m",
+    "rainfall_rate_mm_hr",
+    "rainfall_3h_mm",
+    "blockage_probability",
+    "risk_multiplier",
+    "degraded_edge_count",
+    "nearby_blocked_edge_count",
+    "hour_sin",
+    "hour_cos",
+    "time_since_last_sos_mins"
+  ],
+  "resources": [
+    "medical",
+    "food_water",
+    "rescue",
+    "shelter"
+  ],
+  "horizons": [
+    60,
+    120
+  ],
+  "quantiles": [
+    0.5,
+    0.85
+  ],
+  "provenance": "synthetic_simulation",
+  "seed": 42
+}

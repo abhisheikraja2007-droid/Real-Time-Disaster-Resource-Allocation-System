@@ -1,6 +1,6 @@
 {
   "ortools": {
-    "solve_time_ms": 2000.825,
+    "solve_time_ms": 2001.059,
     "travel_time_sec": 3432.0,
     "critical_fulfillment_rate": 0.5,
     "overall_fulfillment_rate": 0.3889,
@@ -11,7 +11,7 @@
     "violations": 0
   },
   "greedy": {
-    "solve_time_ms": 0.037,
+    "solve_time_ms": 0.054,
     "travel_time_sec": 1716.0,
     "critical_fulfillment_rate": 0.5,
     "overall_fulfillment_rate": 0.3889,

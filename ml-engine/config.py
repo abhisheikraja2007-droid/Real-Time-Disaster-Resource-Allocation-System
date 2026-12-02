@@ -10,8 +10,8 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "ml-engine"
-    app_version: str = "0.3.0"
-    app_phase: int = 3
+    app_version: str = "0.4.0"
+    app_phase: int = 4
     host: str = "127.0.0.1"
     port: int = 8000
     log_level: str = "INFO"
@@ -64,6 +64,17 @@ class Settings(BaseSettings):
     chunk_size_medical: int = 10
     chunk_size_food_water: int = 50
     chunk_size_rescue: int = 10
+
+    forecast_bucket_minutes: int = 5
+    forecast_lookback_minutes: int = 120
+    forecast_horizons: list[int] = [60, 120]
+    forecast_quantiles: list[float] = [0.50, 0.85]
+    preposition_enabled: bool = True
+    preposition_advisory_only: bool = True
+    preposition_min_blockage_prob: float = 0.45
+    preposition_min_staging_elevation_m: float = 8.0
+    preposition_source_urgency_max: float = 30.0
+    target_forecast_latency_ms: float = 100.0
 
     @property
     def resolved_road_graph_path(self) -> Path:

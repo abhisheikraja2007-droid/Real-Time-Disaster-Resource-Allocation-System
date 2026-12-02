@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { serverConfig } from "../config/mlConfig.js";
-import { optimizeDispatch, reportRoadEvent, triageIncidents } from "./mlClient.js";
+import { getForecast, optimizeDispatch, reportRoadEvent, triageIncidents } from "./mlClient.js";
 
 export class SimulationRunner {
   constructor(io) {
@@ -166,6 +166,17 @@ export class SimulationRunner {
             veh.assigned_route = decision.route_coords;
             this.io.emit("vehicle:updated", veh);
           }
+        }
+
+        if (tickData.tick % 5 === 0) {
+          const fcRes = await getForecast({
+            zone_ids: this.zones.slice(0, 10).map((z) => z.zone_id),
+            include_prepositioning: true,
+            zones: this.zones,
+            depots: this.depots,
+            vehicles: this.vehicles,
+          });
+          this.io.emit("forecast:updated", fcRes);
         }
       }
 

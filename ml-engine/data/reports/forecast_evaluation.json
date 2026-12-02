@@ -1,0 +1,58 @@
+{
+  "medical_60m": {
+    "p50_mae": 24.0259,
+    "p50_rmse": 30.2283,
+    "p50_wape": 0.4455,
+    "baseline_mae": 58.0972,
+    "p85_pinball_loss": 7.773
+  },
+  "medical_120m": {
+    "p50_mae": 31.6644,
+    "p50_rmse": 40.7772,
+    "p50_wape": 0.4692,
+    "baseline_mae": 110.9861,
+    "p85_pinball_loss": 10.2235
+  },
+  "food_water_60m": {
+    "p50_mae": 73.8791,
+    "p50_rmse": 104.1628,
+    "p50_wape": 0.3292,
+    "baseline_mae": 249.4861,
+    "p85_pinball_loss": 34.0797
+  },
+  "food_water_120m": {
+    "p50_mae": 93.4804,
+    "p50_rmse": 134.2047,
+    "p50_wape": 0.3371,
+    "baseline_mae": 468.8611,
+    "p85_pinball_loss": 43.2661
+  },
+  "rescue_60m": {
+    "p50_mae": 31.3824,
+    "p50_rmse": 47.3026,
+    "p50_wape": 0.3371,
+    "baseline_mae": 100.9306,
+    "p85_pinball_loss": 11.7461
+  },
+  "rescue_120m": {
+    "p50_mae": 37.3706,
+    "p50_rmse": 58.4864,
+    "p50_wape": 0.3194,
+    "baseline_mae": 188.3611,
+    "p85_pinball_loss": 14.9263
+  },
+  "shelter_60m": {
+    "p50_mae": 37.4711,
+    "p50_rmse": 56.3242,
+    "p50_wape": 0.3462,
+    "baseline_mae": 125.3333,
+    "p85_pinball_loss": 14.6857
+  },
+  "shelter_120m": {
+    "p50_mae": 46.3528,
+    "p50_rmse": 69.7779,
+    "p50_wape": 0.3524,
+    "baseline_mae": 233.5139,
+    "p85_pinball_loss": 17.2783
+  }
+}

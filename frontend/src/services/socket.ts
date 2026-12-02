@@ -2,8 +2,10 @@ import { io, Socket } from "socket.io-client";
 import { useDisasterStore } from "../store/useDisasterStore";
 import {
   DispatchDecisionSchema,
+  PrepositionRecommendationSchema,
   SOSIncidentSchema,
   VehicleSchema,
+  ZoneForecastSchema,
   ZoneStateSchema,
 } from "../types/contracts";
 
@@ -63,6 +65,16 @@ export function getSocket(): Socket {
       status: (payload.status as "open" | "degraded" | "blocked" | "unknown") || "unknown",
       graph_version: payload.ml_response?.updated_graph_version,
     });
+  });
+
+  socket.on("forecast:updated", (payload: { forecasts?: unknown[]; preposition_recommendations?: unknown[] }) => {
+    const fcs = Array.isArray(payload?.forecasts)
+      ? payload.forecasts.map((f) => ZoneForecastSchema.safeParse(f)).filter((r) => r.success).map((r) => r.data)
+      : [];
+    const preps = Array.isArray(payload?.preposition_recommendations)
+      ? payload.preposition_recommendations.map((p) => PrepositionRecommendationSchema.safeParse(p)).filter((r) => r.success).map((r) => r.data)
+      : [];
+    useDisasterStore.getState().setForecastPayload(fcs, preps);
   });
 
   socket.on("system:error", (err: { message?: string }) => {

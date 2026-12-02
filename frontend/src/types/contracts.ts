@@ -90,6 +90,52 @@ export type ZoneState = z.infer<typeof ZoneStateSchema>;
 export type Vehicle = z.infer<typeof VehicleSchema>;
 export type DispatchDecision = z.infer<typeof DispatchDecisionSchema>;
 
+export const ResourceDemandForecastSchema = z.object({
+  resource_type: z.enum(["medical", "food_water", "rescue", "shelter"]),
+  current_demand: z.number().min(0),
+  p50_60m: z.number().min(0),
+  p85_60m: z.number().min(0),
+  p50_120m: z.number().min(0),
+  p85_120m: z.number().min(0),
+  expected_incremental_demand: z.number().min(0),
+  forecast_unit: z.string(),
+});
+
+export const ZoneForecastSchema = z.object({
+  zone_id: z.string(),
+  forecast_timestamp: z.string(),
+  surge_risk_score: z.number().min(0).max(1),
+  forecast_quality: z.enum(["high", "medium", "low", "unavailable"]),
+  history_coverage: z.number().min(0).max(1),
+  model_status: z.string(),
+  anticipated_blockage: z.boolean().optional(),
+  resources: z.record(z.string(), ResourceDemandForecastSchema),
+  graph_version: z.number().int(),
+  forecast_version: z.string(),
+});
+
+export const PrepositionRecommendationSchema = z.object({
+  recommendation_id: z.string(),
+  vehicle_id: z.string(),
+  source_depot_id: z.string(),
+  target_staging_node_id: z.string(),
+  target_latitude: z.number(),
+  target_longitude: z.number(),
+  predicted_surge_zone_id: z.string(),
+  eta_sec: z.number().min(0),
+  staging_elevation_m: z.number(),
+  priority: z.literal("advisory_preposition"),
+  status: z.enum(["recommended", "approved", "rejected", "in_progress", "completed", "expired", "superseded"]),
+  requires_coordinator_approval: z.boolean(),
+  explanation_tags: z.array(z.string()),
+  forecast_version: z.string(),
+  graph_version: z.number().int(),
+});
+
+export type ResourceDemandForecast = z.infer<typeof ResourceDemandForecastSchema>;
+export type ZoneForecast = z.infer<typeof ZoneForecastSchema>;
+export type PrepositionRecommendation = z.infer<typeof PrepositionRecommendationSchema>;
+
 export const GEO_CONFIG = {
   centerLat: Number(import.meta.env.VITE_GEO_CENTER_LAT || 13.0827),
   centerLng: Number(import.meta.env.VITE_GEO_CENTER_LNG || 80.2707),

@@ -1,8 +1,10 @@
 import express from "express";
 import {
+  approvePreposition,
   checkMlHealth,
   computeRoute,
   computeTravelMatrix,
+  getForecast,
   getGraphStatus,
   MlServiceError,
   optimizeDispatch,
@@ -84,6 +86,24 @@ router.post("/route", async (req, res) => {
 router.get("/graph-status", async (_req, res) => {
   try {
     const data = await getGraphStatus();
+    res.json(data);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+router.post("/forecast", async (req, res) => {
+  try {
+    const data = await getForecast(req.body);
+    res.json(data);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+router.post("/forecast/approve", async (req, res) => {
+  try {
+    const data = await approvePreposition(req.body);
     res.json(data);
   } catch (err) {
     sendError(res, err);

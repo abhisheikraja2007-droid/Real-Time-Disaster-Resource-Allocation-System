@@ -1,5 +1,13 @@
 import { create } from "zustand";
-import type { DispatchDecision, RoadEventNotice, SOSIncident, Vehicle, ZoneState } from "../types/contracts";
+import type {
+  DispatchDecision,
+  PrepositionRecommendation,
+  RoadEventNotice,
+  SOSIncident,
+  Vehicle,
+  ZoneForecast,
+  ZoneState,
+} from "../types/contracts";
 
 interface DisasterState {
   connected: boolean;
@@ -11,6 +19,8 @@ interface DisasterState {
   vehicles: Vehicle[];
   decisions: DispatchDecision[];
   roadEvents: RoadEventNotice[];
+  forecasts: ZoneForecast[];
+  prepositions: PrepositionRecommendation[];
   lastError: string | null;
   setConnected: (connected: boolean) => void;
   setSimTick: (tick: number, spikeActive?: boolean) => void;
@@ -19,6 +29,8 @@ interface DisasterState {
   upsertVehicle: (vehicle: Vehicle) => void;
   addDecision: (decision: DispatchDecision) => void;
   addRoadEvent: (ev: RoadEventNotice) => void;
+  setForecastPayload: (forecasts: ZoneForecast[], prepositions: PrepositionRecommendation[]) => void;
+  updatePrepositionStatus: (id: string, status: PrepositionRecommendation["status"]) => void;
   setError: (msg: string | null) => void;
   resetAll: () => void;
 }
@@ -33,6 +45,8 @@ export const useDisasterStore = create<DisasterState>((set) => ({
   vehicles: [],
   decisions: [],
   roadEvents: [],
+  forecasts: [],
+  prepositions: [],
   lastError: null,
   setConnected: (connected) => set({ connected }),
   setSimTick: (simTick, spikeActive = false) => set({ simTick, spikeActive }),
@@ -54,6 +68,11 @@ export const useDisasterStore = create<DisasterState>((set) => ({
       graphVersion: ev.graph_version ?? s.graphVersion,
       roadEvents: [ev, ...s.roadEvents].slice(0, 30),
     })),
+  setForecastPayload: (forecasts, prepositions) => set({ forecasts, prepositions }),
+  updatePrepositionStatus: (id, status) =>
+    set((s) => ({
+      prepositions: s.prepositions.map((p) => (p.recommendation_id === id ? { ...p, status } : p)),
+    })),
   setError: (lastError) => set({ lastError }),
   resetAll: () =>
     set({
@@ -65,6 +84,8 @@ export const useDisasterStore = create<DisasterState>((set) => ({
       vehicles: [],
       decisions: [],
       roadEvents: [],
+      forecasts: [],
+      prepositions: [],
       lastError: null,
     }),
 }));

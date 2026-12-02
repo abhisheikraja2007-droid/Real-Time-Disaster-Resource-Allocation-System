@@ -273,3 +273,71 @@ class WeatherUpdateRequest(BaseModel):
     source: str = "telemetry"
     confidence: float = Field(ge=0.0, le=1.0, default=0.85)
     timestamp: Optional[datetime] = None
+
+
+class ResourceDemandForecast(BaseModel):
+    resource_type: Literal["medical", "food_water", "rescue", "shelter"]
+    current_demand: float = Field(ge=0.0)
+    p50_60m: float = Field(ge=0.0)
+    p85_60m: float = Field(ge=0.0)
+    p50_120m: float = Field(ge=0.0)
+    p85_120m: float = Field(ge=0.0)
+    expected_incremental_demand: float = Field(ge=0.0)
+    forecast_unit: str = "requested_units"
+
+
+class ZoneForecast(BaseModel):
+    zone_id: str
+    forecast_timestamp: str
+    surge_risk_score: float = Field(ge=0.0, le=1.0)
+    forecast_quality: Literal["high", "medium", "low", "unavailable"]
+    history_coverage: float = Field(ge=0.0, le=1.0)
+    model_status: str
+    anticipated_blockage: bool = False
+    resources: dict[str, ResourceDemandForecast]
+    graph_version: int
+    forecast_version: str
+
+
+class PrepositionRecommendation(BaseModel):
+    recommendation_id: str
+    vehicle_id: str
+    source_depot_id: str
+    target_staging_node_id: str
+    target_latitude: float = Field(ge=-90.0, le=90.0)
+    target_longitude: float = Field(ge=-180.0, le=180.0)
+    predicted_surge_zone_id: str
+    eta_sec: float = Field(ge=0.0)
+    staging_elevation_m: float
+    priority: Literal["advisory_preposition"] = "advisory_preposition"
+    status: Literal["recommended", "approved", "rejected", "in_progress", "completed", "expired", "superseded"]
+    requires_coordinator_approval: bool = True
+    explanation_tags: list[str] = Field(default_factory=list)
+    forecast_version: str
+    graph_version: int
+
+
+class ForecastRequest(BaseModel):
+    zone_ids: list[str] = Field(min_length=1, max_length=100)
+    horizons_minutes: list[Literal[60, 120]] = Field(default_factory=lambda: [60, 120])
+    resources: list[Literal["medical", "food_water", "rescue", "shelter"]] = Field(
+        default_factory=lambda: ["medical", "food_water", "rescue", "shelter"]
+    )
+    include_prepositioning: bool = True
+    graph_version: Optional[int] = None
+    zones: list[ZoneState] = Field(default_factory=list)
+    depots: list[Depot] = Field(default_factory=list)
+    vehicles: list[Vehicle] = Field(default_factory=list)
+
+    @field_validator("zone_ids")
+    @classmethod
+    def validate_zone_ids(cls, value: list[str]) -> list[str]:
+        for zid in value:
+            if not h3.is_valid_cell(zid):
+                raise ValueError(f"Invalid H3 zone_id: {zid}")
+        return value
+
+
+class PrepositionApprovalRequest(BaseModel):
+    recommendation_id: str = Field(min_length=1)
+    approved: bool

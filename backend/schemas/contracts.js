@@ -204,3 +204,19 @@ export const RouteQueryRequestSchema = z.object({
   dest_lat: z.number().min(-90).max(90),
   dest_lng: z.number().min(-180).max(180),
 });
+
+export const ForecastRequestSchema = z.object({
+  zone_ids: z.array(z.string().regex(/^[0-9a-fA-F]{15}$/)).min(1).max(100),
+  horizons_minutes: z.array(z.union([z.literal(60), z.literal(120)])).optional().default([60, 120]),
+  resources: z.array(z.enum(["medical", "food_water", "rescue", "shelter"])).optional().default(["medical", "food_water", "rescue", "shelter"]),
+  include_prepositioning: z.boolean().optional().default(true),
+  graph_version: z.number().int().nullable().optional(),
+  zones: z.array(ZoneStateSchema).optional().default([]),
+  depots: z.array(DepotSchema).optional().default([]),
+  vehicles: z.array(VehicleSchema).optional().default([]),
+});
+
+export const PrepositionApprovalRequestSchema = z.object({
+  recommendation_id: z.string().min(1),
+  approved: z.boolean(),
+});
