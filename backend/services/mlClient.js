@@ -1,6 +1,7 @@
 import axios from "axios";
 import { mlConfig } from "../config/mlConfig.js";
 import {
+  CoordinatorOverrideRequestSchema,
   ForecastRequestSchema,
   OptimizeRequestSchema,
   OptimizeResponseSchema,
@@ -202,5 +203,56 @@ export async function setLiveFeedMode(mode, reason = null) {
     return res.data;
   } catch (err) {
     handleAxiosError(err, "/api/ml/live-feeds/mode");
+  }
+}
+
+export async function submitOverride(payload, role = "coordinator") {
+  const parsed = CoordinatorOverrideRequestSchema.safeParse(payload);
+  if (!parsed.success) {
+    throw new MlServiceError("Invalid override request payload", 400, parsed.error.flatten());
+  }
+  try {
+    const res = await httpClient.post("/api/ml/overrides", parsed.data, {
+      headers: { "x-coordinator-role": role },
+    });
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/overrides");
+  }
+}
+
+export async function getOverridesSummary() {
+  try {
+    const res = await httpClient.get("/api/ml/overrides/summary");
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/overrides/summary");
+  }
+}
+
+export async function releaseAssignmentLock(lockId) {
+  try {
+    const res = await httpClient.post(`/api/ml/overrides/locks/${encodeURIComponent(lockId)}/release`);
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/overrides/locks/release");
+  }
+}
+
+export async function runBenchmark(payload = {}) {
+  try {
+    const res = await httpClient.post("/api/ml/benchmark/run", payload, { timeout: 120000 });
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/benchmark/run");
+  }
+}
+
+export async function getLatestBenchmark() {
+  try {
+    const res = await httpClient.get("/api/ml/benchmark/latest");
+    return res.data;
+  } catch (err) {
+    handleAxiosError(err, "/api/ml/benchmark/latest");
   }
 }

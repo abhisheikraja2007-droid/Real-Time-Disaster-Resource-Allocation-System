@@ -1,9 +1,14 @@
 import axios from "axios";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { CircleMarker, MapContainer, Polyline, Popup, TileLayer } from "react-leaflet";
+import { BenchmarkComparisonDrawer } from "./components/phase5/BenchmarkComparisonDrawer";
+import { CoordinatorOverrideDialog } from "./components/phase5/CoordinatorOverrideDialog";
+import { DecisionExplanationPanel } from "./components/phase5/DecisionExplanationPanel";
+import { ExplanationBadge } from "./components/phase5/ExplanationBadge";
+import { OverrideHistoryPanel } from "./components/phase5/OverrideHistoryPanel";
 import { getSocket } from "./services/socket";
 import { useDisasterStore } from "./store/useDisasterStore";
-import { GEO_CONFIG } from "./types/contracts";
+import { GEO_CONFIG, type CoordinatorOverrideRequest, type DecisionExplanation } from "./types/contracts";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://127.0.0.1:5000";
 
@@ -18,10 +23,64 @@ export function App() {
     forecasts,
     prepositions,
     liveFeeds,
+    overrides,
+    activeLocks,
+    calibrationSuggestions,
+    benchmarkReport,
     lastError,
     updatePrepositionStatus,
     setLiveFeeds,
+    setOverrideSummary,
+    setBenchmarkReport,
   } = useDisasterStore();
+
+  const [selectedExplanation, setSelectedExplanation] = useState<DecisionExplanation | null>(null);
+  const [overrideOpen, setOverrideOpen] = useState(false);
+  const [benchmarkOpen, setBenchmarkOpen] = useState(false);
+  const [benchmarkRunning, setBenchmarkRunning] = useState(false);
+
+  const refreshOverrideSummary = async () => {
+    try {
+      const res = await axios.get(`${BACKEND_URL}/api/ml/overrides/summary`);
+      setOverrideSummary(
+        res.data?.recent_overrides || [],
+        res.data?.active_locks || [],
+        res.data?.calibration?.suggestions || []
+      );
+    } catch {
+      // ignore initial empty summary errors
+    }
+  };
+
+  const handleSubmitOverride = async (req: CoordinatorOverrideRequest) => {
+    try {
+      await axios.post(`${BACKEND_URL}/api/ml/overrides`, req);
+      await refreshOverrideSummary();
+    } catch (err: any) {
+      useDisasterStore.getState().setError(err?.response?.data?.error || "Override rejected");
+    }
+  };
+
+  const handleReleaseLock = async (lockId: string) => {
+    try {
+      await axios.post(`${BACKEND_URL}/api/ml/overrides/locks/${lockId}/release`);
+      await refreshOverrideSummary();
+    } catch {
+      useDisasterStore.getState().setError("Failed to release lock");
+    }
+  };
+
+  const handleRunBenchmark = async () => {
+    setBenchmarkRunning(true);
+    try {
+      const res = await axios.post(`${BACKEND_URL}/api/ml/benchmark/run`, {});
+      setBenchmarkReport(res.data);
+    } catch {
+      useDisasterStore.getState().setError("KPI benchmark execution failed");
+    } finally {
+      setBenchmarkRunning(false);
+    }
+  };
 
   const handleSyncFeeds = async () => {
     try {
@@ -56,6 +115,11 @@ export function App() {
 
   useEffect(() => {
     getSocket();
+    refreshOverrideSummary();
+    axios
+      .get(`${BACKEND_URL}/api/ml/benchmark/latest`)
+      .then((res) => setBenchmarkReport(res.data))
+      .catch(() => {});
   }, []);
 
   const socket = getSocket();
@@ -87,6 +151,18 @@ export function App() {
           </span>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
+          <button
+            onClick={() => setOverrideOpen(true)}
+            style={{ background: "#1E293B", color: "#EAB308", border: "1px solid #EAB308", padding: "6px 10px", borderRadius: 6, fontSize: 12, cursor: "pointer" }}
+          >
+            Override Control
+          </button>
+          <button
+            onClick={() => setBenchmarkOpen(true)}
+            style={{ background: "#1E293B", color: "#14B8A6", border: "1px solid #14B8A6", padding: "6px 10px", borderRadius: 6, fontSize: 12, cursor: "pointer" }}
+          >
+            KPI Benchmark
+          </button>
           <button
             onClick={handleSyncFeeds}
             style={{ background: "#1E293B", color: "#06B6D4", border: "1px solid #334155", padding: "6px 10px", borderRadius: 6, fontSize: 12, cursor: "pointer" }}
@@ -212,6 +288,50 @@ export function App() {
             <strong style={{ color: "#14B8A6" }}>{incidents.length}</strong> | Dispatches:{" "}
             <strong style={{ color: "#EAB308" }}>{decisions.length}</strong>
           </div>
+          <DecisionExplanationPanel
+            explanation={selectedExplanation}
+            onClose={() => setSelectedExplanation(null)}
+          />
+          {decisions.slice(0, 3).map((d) => (
+            <div
+              key={d.allocation_id}
+              style={{
+                background: "#0B0F17",
+                border: `1px solid ${d.is_locked ? "#06B6D4" : "#1E293B"}`,
+                borderRadius: 6,
+                padding: 8,
+                marginBottom: 8,
+                fontSize: 11,
+              }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <strong style={{ color: "#14B8A6" }}>
+                  {d.vehicle_id} → {d.to_zone.slice(0, 8)}… {d.is_locked ? "[LOCKED]" : ""}
+                </strong>
+                {d.explanation && (
+                  <button
+                    onClick={() => setSelectedExplanation(d.explanation as DecisionExplanation)}
+                    style={{ background: "#1E293B", color: "#06B6D4", border: "none", padding: "2px 6px", borderRadius: 4, fontSize: 10, cursor: "pointer" }}
+                  >
+                    Why?
+                  </button>
+                )}
+              </div>
+              {d.explanation?.reason_codes && (
+                <div style={{ marginTop: 4 }}>
+                  {(d.explanation as DecisionExplanation).reason_codes.slice(0, 3).map((c) => (
+                    <ExplanationBadge key={c} code={c} />
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+          <OverrideHistoryPanel
+            overrides={overrides}
+            locks={activeLocks}
+            suggestions={calibrationSuggestions}
+            onReleaseLock={handleReleaseLock}
+          />
           {prepositions.length > 0 && (
             <>
               <h3 style={{ fontSize: 13, color: "#EAB308", margin: "12px 0 8px" }}>
@@ -305,6 +425,19 @@ export function App() {
           ))}
         </aside>
       </div>
+      <CoordinatorOverrideDialog
+        open={overrideOpen}
+        planVersion="latest"
+        onClose={() => setOverrideOpen(false)}
+        onSubmit={handleSubmitOverride}
+      />
+      <BenchmarkComparisonDrawer
+        open={benchmarkOpen}
+        report={benchmarkReport}
+        running={benchmarkRunning}
+        onClose={() => setBenchmarkOpen(false)}
+        onRunBenchmark={handleRunBenchmark}
+      />
     </div>
   );
 }

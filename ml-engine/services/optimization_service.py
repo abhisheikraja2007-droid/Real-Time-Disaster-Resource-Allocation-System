@@ -1,6 +1,7 @@
 import time
 from typing import Any, Optional
 
+from explainability.decision_explainer import DecisionExplainer
 from optimization.equity_metrics import compute_equity_metrics
 from optimization.problem_builder import OptimizationProblem, RESOURCE_TYPES, build_optimization_problem
 from optimization.reoptimizer import (
@@ -221,6 +222,16 @@ def run_optimization(
         "unfulfilled_demand_count": len(unfulfilled_summary),
         **eq_metrics,
     }
+
+    explainer = DecisionExplainer()
+    for dec in decisions:
+        dec.explanation = explainer.explain_dispatch_decision(
+            decision=dec,
+            zone=zone_map.get(dec.to_zone),
+            routing_engine=routing_engine,
+            solver_metrics=solver_metrics,
+            is_locked=(dec.vehicle_id in locked_vids),
+        )
 
     plan_store.save(
         StoredPlan(

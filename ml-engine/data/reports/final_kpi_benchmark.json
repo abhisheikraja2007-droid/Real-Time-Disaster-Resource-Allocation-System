@@ -1,0 +1,230 @@
+{
+  "benchmark_id": "bench_6f6a24fae3",
+  "scenario_id": "sim_scenario_01",
+  "duration_seconds": 3600,
+  "tick_count": 60,
+  "seed": 42,
+  "strategies": [
+    {
+      "strategy_id": "STRATEGY_A_NAIVE_GREEDY",
+      "strategy_name": "Strategy A \u2014 Naive Greedy Baseline",
+      "metrics": {
+        "mean_time_to_dispatch_sec": 340.0,
+        "average_response_time_sec": 810.0,
+        "median_response_time_sec": 660.0,
+        "p90_response_time_sec": 1260.0,
+        "p95_response_time_sec": 1320.0,
+        "unserved_demand_units": 528.0,
+        "critical_demand_fulfillment_pct": 34.65,
+        "jains_equity_index": 0.3147,
+        "starvation_score": 299.83,
+        "reallocation_latency_p50_ms": 0.01,
+        "reallocation_latency_p95_ms": 4.8,
+        "vehicle_utilization_pct": 94.58,
+        "payload_utilization_pct": 30.57,
+        "stranded_stock_ratio_pct": 52.65,
+        "hard_constraint_violations": 0.0
+      }
+    },
+    {
+      "strategy_id": "STRATEGY_B_ML_HAZARD_GREEDY",
+      "strategy_name": "Strategy B \u2014 ML Triage + Hazard Routing + Greedy",
+      "metrics": {
+        "mean_time_to_dispatch_sec": 103.64,
+        "average_response_time_sec": 975.0,
+        "median_response_time_sec": 780.0,
+        "p90_response_time_sec": 1860.0,
+        "p95_response_time_sec": 2460.0,
+        "unserved_demand_units": 269.0,
+        "critical_demand_fulfillment_pct": 66.36,
+        "jains_equity_index": 0.432,
+        "starvation_score": 9.83,
+        "reallocation_latency_p50_ms": 6.31,
+        "reallocation_latency_p95_ms": 7.18,
+        "vehicle_utilization_pct": 78.75,
+        "payload_utilization_pct": 36.76,
+        "stranded_stock_ratio_pct": 27.82,
+        "hard_constraint_violations": 0.0
+      }
+    },
+    {
+      "strategy_id": "STRATEGY_C_FULL_PIPELINE",
+      "strategy_name": "Strategy C \u2014 Full ML + OR-Tools + Pre-Positioning",
+      "metrics": {
+        "mean_time_to_dispatch_sec": 81.82,
+        "average_response_time_sec": 809.23,
+        "median_response_time_sec": 660.0,
+        "p90_response_time_sec": 1680.0,
+        "p95_response_time_sec": 2100.0,
+        "unserved_demand_units": 300.0,
+        "critical_demand_fulfillment_pct": 47.2,
+        "jains_equity_index": 0.6439,
+        "starvation_score": 9.83,
+        "reallocation_latency_p50_ms": 2007.25,
+        "reallocation_latency_p95_ms": 2015.75,
+        "vehicle_utilization_pct": 37.36,
+        "payload_utilization_pct": 19.6,
+        "stranded_stock_ratio_pct": 37.99,
+        "hard_constraint_violations": 0.0
+      }
+    }
+  ],
+  "constraint_violations": 0,
+  "constraint_audit": {
+    "STRATEGY_A_NAIVE_GREEDY": {
+      "vehicle_capacity_violations": 0,
+      "depot_inventory_violations": 0,
+      "unreachable_route_violations": 0,
+      "duplicate_vehicle_assignments": 0,
+      "invalid_locked_assignments": 0,
+      "resource_compatibility_violations": 0,
+      "total_violations": 0
+    },
+    "STRATEGY_B_ML_HAZARD_GREEDY": {
+      "vehicle_capacity_violations": 0,
+      "depot_inventory_violations": 0,
+      "unreachable_route_violations": 0,
+      "duplicate_vehicle_assignments": 0,
+      "invalid_locked_assignments": 0,
+      "resource_compatibility_violations": 0,
+      "total_violations": 0
+    },
+    "STRATEGY_C_FULL_PIPELINE": {
+      "vehicle_capacity_violations": 0,
+      "depot_inventory_violations": 0,
+      "unreachable_route_violations": 0,
+      "duplicate_vehicle_assignments": 0,
+      "invalid_locked_assignments": 0,
+      "resource_compatibility_violations": 0,
+      "total_violations": 0
+    }
+  },
+  "event_log": [
+    {
+      "tick": 12,
+      "strategy_id": "STRATEGY_A_NAIVE_GREEDY",
+      "event_id": "road_event_001",
+      "event_type": "road_closure"
+    },
+    {
+      "tick": 24,
+      "strategy_id": "STRATEGY_A_NAIVE_GREEDY",
+      "event_id": "road_event_002",
+      "event_type": "road_closure"
+    },
+    {
+      "tick": 25,
+      "strategy_id": "STRATEGY_A_NAIVE_GREEDY",
+      "event_id": "severity_spike_025",
+      "event_type": "severity_spike"
+    },
+    {
+      "tick": 38,
+      "strategy_id": "STRATEGY_A_NAIVE_GREEDY",
+      "event_id": "road_event_003",
+      "event_type": "weather_disruption"
+    },
+    {
+      "tick": 12,
+      "strategy_id": "STRATEGY_B_ML_HAZARD_GREEDY",
+      "event_id": "road_event_001",
+      "event_type": "road_closure"
+    },
+    {
+      "tick": 24,
+      "strategy_id": "STRATEGY_B_ML_HAZARD_GREEDY",
+      "event_id": "road_event_002",
+      "event_type": "road_closure"
+    },
+    {
+      "tick": 25,
+      "strategy_id": "STRATEGY_B_ML_HAZARD_GREEDY",
+      "event_id": "severity_spike_025",
+      "event_type": "severity_spike"
+    },
+    {
+      "tick": 38,
+      "strategy_id": "STRATEGY_B_ML_HAZARD_GREEDY",
+      "event_id": "road_event_003",
+      "event_type": "weather_disruption"
+    },
+    {
+      "tick": 12,
+      "strategy_id": "STRATEGY_C_FULL_PIPELINE",
+      "event_id": "road_event_001",
+      "event_type": "road_closure"
+    },
+    {
+      "tick": 24,
+      "strategy_id": "STRATEGY_C_FULL_PIPELINE",
+      "event_id": "road_event_002",
+      "event_type": "road_closure"
+    },
+    {
+      "tick": 25,
+      "strategy_id": "STRATEGY_C_FULL_PIPELINE",
+      "event_id": "severity_spike_025",
+      "event_type": "severity_spike"
+    },
+    {
+      "tick": 38,
+      "strategy_id": "STRATEGY_C_FULL_PIPELINE",
+      "event_id": "road_event_003",
+      "event_type": "weather_disruption"
+    }
+  ],
+  "generated_at": "2026-12-02T06:51:01.055231+00:00",
+  "reproducibility": {
+    "seed": 42,
+    "scenario_id": "sim_scenario_01",
+    "tick_interval_seconds": 60,
+    "runtime_ms": 100610.96,
+    "improvements_c_vs_a": {
+      "reallocation_latency_p95_ms": {
+        "abs_diff": 2010.95,
+        "pct_improvement": -41894.79
+      },
+      "jains_equity_index": {
+        "abs_diff": 0.3292,
+        "pct_improvement": 104.61
+      },
+      "critical_demand_fulfillment_pct": {
+        "abs_diff": 12.55,
+        "pct_improvement": 36.22
+      },
+      "stranded_stock_ratio_pct": {
+        "abs_diff": -14.66,
+        "pct_improvement": 27.84
+      },
+      "starvation_score": {
+        "abs_diff": -290.0,
+        "pct_improvement": 96.72
+      },
+      "payload_utilization_pct": {
+        "abs_diff": -10.97,
+        "pct_improvement": -35.88
+      },
+      "average_response_time_sec": {
+        "abs_diff": -0.77,
+        "pct_improvement": 0.1
+      },
+      "vehicle_utilization_pct": {
+        "abs_diff": -57.22,
+        "pct_improvement": -60.5
+      },
+      "mean_time_to_dispatch_sec": {
+        "abs_diff": -258.18,
+        "pct_improvement": 75.94
+      },
+      "reallocation_latency_p50_ms": {
+        "abs_diff": 2007.24,
+        "pct_improvement": -20072400.0
+      }
+    }
+  },
+  "limitations": [
+    "Simulation-only benchmark on sim_scenario_01; does not represent live field deployment.",
+    "Road graph is the SRTM-enriched 64-node/274-edge network."
+  ],
+  "simulation_only": true
+}

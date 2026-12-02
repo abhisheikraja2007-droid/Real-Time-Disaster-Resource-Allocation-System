@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 import h3
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -50,6 +50,27 @@ class VulnerabilityFlag(BaseModel):
     evidence_terms: list[str] = Field(default_factory=list)
 
 
+class DecisionExplanation(BaseModel):
+    explanation_id: str = Field(min_length=1)
+    explanation_version: str = "phase5_v1"
+    entity_type: Literal["zone_state", "dispatch_decision", "preposition_recommendation"]
+    entity_id: str = Field(min_length=1)
+    decision_type: str = Field(min_length=1)
+    summary: str = Field(min_length=1)
+    reason_codes: list[str] = Field(default_factory=list)
+    contributing_factors: list[dict[str, Any]] = Field(default_factory=list)
+    confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    evidence: list[dict[str, Any]] = Field(default_factory=list)
+    alternatives_considered: list[dict[str, Any]] = Field(default_factory=list)
+    constraints_applied: list[str] = Field(default_factory=list)
+    trade_offs: list[str] = Field(default_factory=list)
+    source_phase: list[str] = Field(default_factory=list)
+    model_version: Optional[str] = None
+    graph_version: Optional[str] = None
+    plan_version: Optional[str] = None
+    generated_at: datetime
+
+
 class ZoneState(BaseModel):
     zone_id: str = Field(min_length=1)
     center_lat: float = Field(ge=-90.0, le=90.0)
@@ -61,6 +82,9 @@ class ZoneState(BaseModel):
     corroboration_count: int = Field(ge=0, default=0)
     vulnerability_flags: dict[str, VulnerabilityFlag] = Field(default_factory=dict)
     urgency_drivers: list[str] = Field(default_factory=list)
+    coordinator_priority: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    effective_operational_priority: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    explanation: Optional[DecisionExplanation] = None
 
     @field_validator("zone_id")
     @classmethod
@@ -115,6 +139,9 @@ class DispatchDecision(BaseModel):
     diff_status: Optional[str] = None
     is_handoff: bool = False
     graph_version: Optional[int] = None
+    is_locked: bool = False
+    lock_id: Optional[str] = None
+    explanation: Optional[DecisionExplanation] = None
 
     @field_validator("to_zone")
     @classmethod
@@ -315,6 +342,7 @@ class PrepositionRecommendation(BaseModel):
     explanation_tags: list[str] = Field(default_factory=list)
     forecast_version: str
     graph_version: int
+    explanation: Optional[DecisionExplanation] = None
 
 
 class ForecastRequest(BaseModel):
@@ -341,3 +369,118 @@ class ForecastRequest(BaseModel):
 class PrepositionApprovalRequest(BaseModel):
     recommendation_id: str = Field(min_length=1)
     approved: bool
+
+
+OverrideActionType = Literal[
+    "reprioritize_zone",
+    "reassign_vehicle",
+    "force_dispatch",
+    "reject_preposition",
+    "verify_or_clear_roadblock",
+]
+
+
+class CoordinatorOverrideRequest(BaseModel):
+    override_id: str = Field(min_length=1)
+    action_type: OverrideActionType
+    plan_version: str = Field(min_length=1)
+    entity_id: str = Field(min_length=1)
+    entity_type: Literal["zone", "vehicle", "preposition", "road_segment"]
+    coordinator_choice: dict[str, Any]
+    reason_category: str = Field(min_length=1)
+    operator_notes: Optional[str] = None
+    idempotency_key: str = Field(min_length=1)
+    operator_id: Optional[str] = None
+    emergency_constraint_bypass: bool = False
+    bypass_justification: Optional[str] = None
+
+
+class AssignmentLock(BaseModel):
+    lock_id: str = Field(min_length=1)
+    entity_type: str = Field(min_length=1)
+    entity_id: str = Field(min_length=1)
+    vehicle_id: Optional[str] = None
+    zone_id: Optional[str] = None
+    override_id: str = Field(min_length=1)
+    plan_version: str = Field(min_length=1)
+    locked_at: datetime
+    locked_by: str = Field(min_length=1)
+    lock_reason: str = Field(min_length=1)
+    expires_at: Optional[datetime] = None
+    lock_status: Literal["active", "released", "expired", "superseded"] = "active"
+
+
+class OverrideAuditRecord(BaseModel):
+    override_id: str
+    timestamp_utc: str
+    operator_id: str
+    plan_version: str
+    action_type: OverrideActionType
+    entity_type: str
+    entity_id: str
+    ai_recommendation: dict[str, Any]
+    coordinator_choice: dict[str, Any]
+    reason_category: str
+    operator_notes: Optional[str] = None
+    affected_vehicle_ids: list[str] = Field(default_factory=list)
+    affected_zone_ids: list[str] = Field(default_factory=list)
+    previous_state: dict[str, Any] = Field(default_factory=dict)
+    new_state: dict[str, Any] = Field(default_factory=dict)
+    validation_result: Literal["accepted", "rejected"]
+    execution_status: Literal["applied", "rejected", "failed", "duplicate"]
+    execution_error: Optional[str] = None
+    reoptimization_id: Optional[str] = None
+    correlation_id: Optional[str] = None
+    idempotency_key: str
+    record_version: str = "1.0"
+
+
+class CalibrationSuggestion(BaseModel):
+    parameter: str
+    current_value: Any
+    suggested_value: Any
+    override_count: int = Field(ge=0)
+    total_relevant_decisions: int = Field(ge=0)
+    override_rate: float = Field(ge=0.0, le=1.0)
+    confidence: str
+    reason: str
+    uncertainty: Optional[str] = None
+    expected_effect: Optional[str] = None
+    risk_of_change: Optional[str] = None
+    requires_human_approval: bool = True
+
+
+class BenchmarkRunRequest(BaseModel):
+    scenario_id: str = "sim_scenario_01"
+    seed: int = 42
+    duration_seconds: int = Field(default=3600, ge=60, le=7200)
+    tick_interval_seconds: int = Field(default=60, ge=10, le=300)
+    strategy_ids: list[str] = Field(
+        default_factory=lambda: [
+            "STRATEGY_A_NAIVE_GREEDY",
+            "STRATEGY_B_ML_HAZARD_GREEDY",
+            "STRATEGY_C_FULL_PIPELINE",
+        ]
+    )
+
+
+class BenchmarkStrategyResult(BaseModel):
+    strategy_id: str
+    strategy_name: str
+    metrics: dict[str, float]
+
+
+class BenchmarkReport(BaseModel):
+    benchmark_id: str
+    scenario_id: str
+    duration_seconds: int
+    tick_count: int
+    seed: int = 42
+    strategies: list[BenchmarkStrategyResult]
+    constraint_violations: int = Field(ge=0)
+    constraint_audit: dict[str, dict[str, int]] = Field(default_factory=dict)
+    event_log: list[dict[str, Any]] = Field(default_factory=list)
+    generated_at: str
+    reproducibility: dict[str, Any] = Field(default_factory=dict)
+    limitations: list[str] = Field(default_factory=list)
+    simulation_only: bool = True

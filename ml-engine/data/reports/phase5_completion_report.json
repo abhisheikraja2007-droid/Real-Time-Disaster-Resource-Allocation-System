@@ -1,0 +1,43 @@
+{
+  "phase": 5,
+  "status": "completed",
+  "benchmark_id": "bench_6f6a24fae3",
+  "scenario_id": "sim_scenario_01",
+  "seed": 42,
+  "explainability": {
+    "reason_code_count": 37,
+    "shap_method": "lightgbm_treeshap_pred_contrib",
+    "warm_latency_p50_ms": 3.368,
+    "warm_latency_p95_ms": 3.572
+  },
+  "overrides": {
+    "supported_actions": [
+      "reprioritize_zone",
+      "reassign_vehicle",
+      "force_dispatch",
+      "reject_preposition",
+      "verify_or_clear_roadblock"
+    ],
+    "persistence": "append_only_jsonl_with_lock_state",
+    "idempotent": true,
+    "failed_overrides_retained": true
+  },
+  "calibrator": {
+    "min_sample_size": 10,
+    "auto_applied_to_production": false
+  },
+  "benchmark_summary": {
+    "constraint_violations": 0,
+    "strategy_a_critical_fulfillment_pct": 34.65,
+    "strategy_b_critical_fulfillment_pct": 66.36,
+    "strategy_c_critical_fulfillment_pct": 47.2,
+    "strategy_a_jains_equity": 0.3147,
+    "strategy_b_jains_equity": 0.432,
+    "strategy_c_jains_equity": 0.6439
+  },
+  "tests": {
+    "ml_engine_pytest": "47 passed, 0 failed",
+    "backend_npm_test": "2 passed, 0 failed, 0 skipped",
+    "frontend_vite_build": "passed (239 modules, 3.52s)"
+  }
+}

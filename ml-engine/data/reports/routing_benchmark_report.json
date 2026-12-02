@@ -2,7 +2,7 @@
   "node_count": 64,
   "edge_count": 274,
   "matrix_dims": "3x3",
-  "cold_ms": 1.011,
-  "warm_avg_ms": 0.0025,
-  "warm_p95_ms": 0.0031
+  "cold_ms": 2.587,
+  "warm_avg_ms": 0.0028,
+  "warm_p95_ms": 0.0034
 }

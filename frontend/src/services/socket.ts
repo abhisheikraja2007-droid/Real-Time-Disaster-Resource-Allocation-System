@@ -83,6 +83,16 @@ export function getSocket(): Socket {
     }
   });
 
+  socket.on("dispatch:override_applied", (payload: unknown) => {
+    if (payload && typeof payload === "object") {
+      useDisasterStore.getState().setError(null);
+    }
+  });
+
+  socket.on("benchmark:failed", (payload: { error?: string }) => {
+    useDisasterStore.getState().setError(payload?.error || "Benchmark failed");
+  });
+
   socket.on("system:error", (err: { message?: string }) => {
     useDisasterStore.getState().setError(err?.message || "Unknown system error");
   });

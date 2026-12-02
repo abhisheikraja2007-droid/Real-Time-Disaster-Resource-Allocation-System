@@ -220,3 +220,84 @@ export const PrepositionApprovalRequestSchema = z.object({
   recommendation_id: z.string().min(1),
   approved: z.boolean(),
 });
+
+export const DecisionExplanationSchema = z.object({
+  explanation_id: z.string().min(1),
+  explanation_version: z.string().default("phase5_v1"),
+  entity_type: z.enum(["zone_state", "dispatch_decision", "preposition_recommendation"]),
+  entity_id: z.string().min(1),
+  decision_type: z.string().min(1),
+  summary: z.string().min(1),
+  reason_codes: z.array(z.string()).default([]),
+  contributing_factors: z.array(z.record(z.string(), z.unknown())).default([]),
+  confidence: z.number().min(0).max(1).nullable().optional(),
+  evidence: z.array(z.record(z.string(), z.unknown())).default([]),
+  alternatives_considered: z.array(z.record(z.string(), z.unknown())).default([]),
+  constraints_applied: z.array(z.string()).default([]),
+  trade_offs: z.array(z.string()).default([]),
+  source_phase: z.array(z.string()).default([]),
+  model_version: z.string().nullable().optional(),
+  graph_version: z.string().nullable().optional(),
+  plan_version: z.string().nullable().optional(),
+  generated_at: z.string(),
+});
+
+export const OverrideActionTypeSchema = z.enum([
+  "reprioritize_zone",
+  "reassign_vehicle",
+  "force_dispatch",
+  "reject_preposition",
+  "verify_or_clear_roadblock",
+]);
+
+export const CoordinatorOverrideRequestSchema = z.object({
+  override_id: z.string().min(1),
+  action_type: OverrideActionTypeSchema,
+  plan_version: z.string().min(1),
+  entity_id: z.string().min(1),
+  entity_type: z.enum(["zone", "vehicle", "preposition", "road_segment"]),
+  coordinator_choice: z.record(z.string(), z.unknown()),
+  reason_category: z.string().min(1),
+  operator_notes: z.string().nullable().optional(),
+  idempotency_key: z.string().min(1),
+  operator_id: z.string().nullable().optional(),
+  emergency_constraint_bypass: z.boolean().optional().default(false),
+  bypass_justification: z.string().nullable().optional(),
+});
+
+export const OverrideAuditRecordSchema = z.object({
+  override_id: z.string(),
+  timestamp_utc: z.string(),
+  operator_id: z.string(),
+  plan_version: z.string(),
+  action_type: OverrideActionTypeSchema,
+  entity_type: z.string(),
+  entity_id: z.string(),
+  ai_recommendation: z.record(z.string(), z.unknown()),
+  coordinator_choice: z.record(z.string(), z.unknown()),
+  reason_category: z.string(),
+  operator_notes: z.string().nullable().optional(),
+  validation_result: z.enum(["accepted", "rejected"]),
+  execution_status: z.enum(["applied", "rejected", "failed", "duplicate"]),
+  reoptimization_id: z.string().nullable().optional(),
+});
+
+export const BenchmarkReportSchema = z.object({
+  benchmark_id: z.string(),
+  scenario_id: z.string(),
+  duration_seconds: z.number().int().positive(),
+  tick_count: z.number().int().positive(),
+  seed: z.number().int().optional(),
+  strategies: z.array(
+    z.object({
+      strategy_id: z.string(),
+      strategy_name: z.string(),
+      metrics: z.record(z.string(), z.number()),
+    })
+  ),
+  constraint_violations: z.number().int().min(0),
+  event_log: z.array(z.record(z.string(), z.unknown())),
+  generated_at: z.string(),
+  reproducibility: z.record(z.string(), z.unknown()),
+  simulation_only: z.boolean().optional().default(true),
+});

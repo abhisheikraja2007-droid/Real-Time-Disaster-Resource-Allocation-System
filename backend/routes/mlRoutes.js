@@ -6,11 +6,16 @@ import {
   computeTravelMatrix,
   getForecast,
   getGraphStatus,
+  getLatestBenchmark,
   getLiveFeedStatus,
+  getOverridesSummary,
   MlServiceError,
   optimizeDispatch,
+  releaseAssignmentLock,
   reportRoadEvent,
+  runBenchmark,
   setLiveFeedMode,
+  submitOverride,
   syncLiveFeeds,
   triageIncidents,
 } from "../services/mlClient.js";
@@ -134,6 +139,75 @@ router.post("/live-feeds/sync", async (req, res) => {
 router.post("/live-feeds/mode", async (req, res) => {
   try {
     const data = await setLiveFeedMode(req.body?.mode, req.body?.reason || null);
+    res.json(data);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+router.post("/overrides", async (req, res) => {
+  try {
+    const role = req.headers["x-coordinator-role"] || "coordinator";
+    const data = await submitOverride(req.body, String(role));
+    const io = req.app.get("io");
+    if (io && data?.success && data?.audit_record) {
+      io.emit("dispatch:override_applied", {
+        override_id: data.audit_record.override_id,
+        plan_version: data.plan_version,
+        action_type: data.audit_record.action_type,
+        affected_zone_ids: data.audit_record.affected_zone_ids || [],
+        affected_vehicle_ids: data.audit_record.affected_vehicle_ids || [],
+        execution_status: data.audit_record.execution_status,
+        timestamp_utc: data.audit_record.timestamp_utc,
+      });
+    }
+    res.json(data);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+router.get("/overrides/summary", async (_req, res) => {
+  try {
+    const data = await getOverridesSummary();
+    res.json(data);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+router.post("/overrides/locks/:lockId/release", async (req, res) => {
+  try {
+    const data = await releaseAssignmentLock(req.params.lockId);
+    res.json(data);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+router.post("/benchmark/run", async (req, res) => {
+  try {
+    const io = req.app.get("io");
+    if (io) {
+      io.emit("benchmark:started", { scenario_id: req.body?.scenario_id || "sim_scenario_01" });
+    }
+    const data = await runBenchmark(req.body || {});
+    if (io) {
+      io.emit("benchmark:completed", { benchmark_id: data.benchmark_id, scenario_id: data.scenario_id });
+    }
+    res.json(data);
+  } catch (err) {
+    const io = req.app.get("io");
+    if (io) {
+      io.emit("benchmark:failed", { error: err?.message || "Benchmark failed" });
+    }
+    sendError(res, err);
+  }
+});
+
+router.get("/benchmark/latest", async (_req, res) => {
+  try {
+    const data = await getLatestBenchmark();
     res.json(data);
   } catch (err) {
     sendError(res, err);

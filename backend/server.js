@@ -31,6 +31,7 @@ app.get("/health", (_req, res) => {
 app.use("/api/ml", mlRoutes);
 
 registerSocketHandlers(io);
+app.set("io", io);
 
 if (process.env.NODE_ENV !== "test") {
   server.listen(serverConfig.port, () => {

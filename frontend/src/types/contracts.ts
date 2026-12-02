@@ -41,6 +41,9 @@ export const ZoneStateSchema = z.object({
   corroboration_count: z.number().int().min(0).optional(),
   vulnerability_flags: z.record(z.string(), VulnerabilityFlagSchema).optional(),
   urgency_drivers: z.array(z.string()).optional(),
+  coordinator_priority: z.number().nullable().optional(),
+  effective_operational_priority: z.number().nullable().optional(),
+  explanation: z.any().nullable().optional(),
 });
 
 export const VehicleSchema = z.object({
@@ -81,6 +84,9 @@ export const DispatchDecisionSchema = z.object({
   diff_status: z.string().nullable().optional(),
   is_handoff: z.boolean().optional(),
   graph_version: z.number().int().nullable().optional(),
+  is_locked: z.boolean().optional(),
+  lock_id: z.string().nullable().optional(),
+  explanation: z.any().nullable().optional(),
 });
 
 export type Coordinate = z.infer<typeof CoordinateSchema>;
@@ -130,11 +136,124 @@ export const PrepositionRecommendationSchema = z.object({
   explanation_tags: z.array(z.string()),
   forecast_version: z.string(),
   graph_version: z.number().int(),
+  explanation: z.any().nullable().optional(),
 });
 
 export type ResourceDemandForecast = z.infer<typeof ResourceDemandForecastSchema>;
 export type ZoneForecast = z.infer<typeof ZoneForecastSchema>;
 export type PrepositionRecommendation = z.infer<typeof PrepositionRecommendationSchema>;
+
+export const DecisionExplanationSchema = z.object({
+  explanation_id: z.string().min(1),
+  explanation_version: z.string().default("phase5_v1"),
+  entity_type: z.enum(["zone_state", "dispatch_decision", "preposition_recommendation"]),
+  entity_id: z.string().min(1),
+  decision_type: z.string().min(1),
+  summary: z.string().min(1),
+  reason_codes: z.array(z.string()).default([]),
+  contributing_factors: z.array(z.record(z.string(), z.unknown())).default([]),
+  confidence: z.number().min(0).max(1).nullable().optional(),
+  evidence: z.array(z.record(z.string(), z.unknown())).default([]),
+  alternatives_considered: z.array(z.record(z.string(), z.unknown())).default([]),
+  constraints_applied: z.array(z.string()).default([]),
+  trade_offs: z.array(z.string()).default([]),
+  source_phase: z.array(z.string()).default([]),
+  model_version: z.string().nullable().optional(),
+  graph_version: z.string().nullable().optional(),
+  plan_version: z.string().nullable().optional(),
+  generated_at: z.string(),
+});
+
+export type DecisionExplanation = z.infer<typeof DecisionExplanationSchema>;
+
+export const OverrideActionTypeSchema = z.enum([
+  "reprioritize_zone",
+  "reassign_vehicle",
+  "force_dispatch",
+  "reject_preposition",
+  "verify_or_clear_roadblock",
+]);
+
+export type OverrideActionType = z.infer<typeof OverrideActionTypeSchema>;
+
+export interface CoordinatorOverrideRequest {
+  override_id: string;
+  action_type: OverrideActionType;
+  plan_version: string;
+  entity_id: string;
+  entity_type: "zone" | "vehicle" | "preposition" | "road_segment";
+  coordinator_choice: Record<string, unknown>;
+  reason_category: string;
+  operator_notes?: string;
+  idempotency_key: string;
+  operator_id?: string;
+}
+
+export interface OverrideAuditRecord {
+  override_id: string;
+  timestamp_utc: string;
+  operator_id: string;
+  plan_version: string;
+  action_type: OverrideActionType;
+  entity_type: string;
+  entity_id: string;
+  ai_recommendation: Record<string, unknown>;
+  coordinator_choice: Record<string, unknown>;
+  reason_category: string;
+  operator_notes?: string;
+  affected_vehicle_ids?: string[];
+  affected_zone_ids?: string[];
+  validation_result: "accepted" | "rejected";
+  execution_status: "applied" | "rejected" | "failed" | "duplicate";
+  execution_error?: string | null;
+  reoptimization_id?: string | null;
+}
+
+export interface AssignmentLock {
+  lock_id: string;
+  entity_type: string;
+  entity_id: string;
+  vehicle_id?: string | null;
+  zone_id?: string | null;
+  override_id: string;
+  plan_version: string;
+  locked_at: string;
+  locked_by: string;
+  lock_reason: string;
+  expires_at?: string | null;
+  lock_status: "active" | "released" | "expired" | "superseded";
+}
+
+export interface CalibrationSuggestion {
+  parameter: string;
+  current_value: unknown;
+  suggested_value: unknown;
+  override_count: number;
+  total_relevant_decisions: number;
+  override_rate: number;
+  confidence: string;
+  reason: string;
+  requires_human_approval: boolean;
+}
+
+export interface BenchmarkReport {
+  benchmark_id: string;
+  scenario_id: string;
+  duration_seconds: number;
+  tick_count: number;
+  seed?: number;
+  strategies: {
+    strategy_id: string;
+    strategy_name: string;
+    metrics: Record<string, number>;
+  }[];
+  constraint_violations: number;
+  constraint_audit?: Record<string, Record<string, number>>;
+  event_log: Record<string, unknown>[];
+  generated_at: string;
+  reproducibility: Record<string, unknown>;
+  simulation_only?: boolean;
+}
 
 export const GEO_CONFIG = {
   centerLat: Number(import.meta.env.VITE_GEO_CENTER_LAT || 13.0827),

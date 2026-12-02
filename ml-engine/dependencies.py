@@ -3,6 +3,7 @@ import networkx as nx
 
 from config import settings
 from connectors.live_feeds import LiveFeedManager
+from feedback.override_store import OverrideStore
 from forecasting.prepositioner import RecommendationStore
 from forecasting.zone_history import ZoneHistoryStore
 from geospatial.edge_features import enrich_graph_edges
@@ -27,6 +28,7 @@ class EngineState:
     demand_forecaster: DemandForecaster
     recommendation_store: RecommendationStore
     live_feed_manager: LiveFeedManager
+    override_store: OverrideStore
     forecast_counter: int = 0
     active_decisions: list[DispatchDecision] = field(default_factory=list)
     decision_edges: dict[str, list[str]] = field(default_factory=dict)
@@ -68,6 +70,7 @@ def init_engine_state() -> EngineState:
         demand_forecaster=forecaster,
         recommendation_store=RecommendationStore(),
         live_feed_manager=LiveFeedManager(),
+        override_store=OverrideStore(),
     )
     return _state
 

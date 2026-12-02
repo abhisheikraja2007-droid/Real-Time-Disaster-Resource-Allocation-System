@@ -3,6 +3,7 @@ import time
 from typing import Any
 
 from config import settings
+from explainability.decision_explainer import DecisionExplainer
 from forecasting.feature_builder import build_zone_features
 from forecasting.prepositioner import RecommendationStore, generate_preposition_recommendations
 from forecasting.zone_history import ZoneHistoryStore
@@ -131,6 +132,16 @@ def run_forecast(
             forecast_version=forecast_version,
             locked_vehicle_ids=locked_vehicle_ids,
         )
+        explainer = DecisionExplainer()
+        fc_by_zone = {f["zone_id"]: ZoneForecast(**f) for f in forecasts}
+        from schemas import PrepositionRecommendation as PrepSchema
+        for rec in preposition_recs:
+            try:
+                prep_obj = PrepSchema(**rec)
+                exp = explainer.explain_preposition(prep_obj, fc_by_zone.get(prep_obj.predicted_surge_zone_id))
+                rec["explanation"] = exp.model_dump(mode="json")
+            except Exception:
+                pass
         prep_ms = (time.perf_counter() - tp0) * 1000.0
 
     total_ms = round((time.perf_counter() - t0) * 1000.0, 3)

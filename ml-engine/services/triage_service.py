@@ -5,6 +5,7 @@ import logging
 import time
 from typing import Any
 
+from explainability.decision_explainer import DecisionExplainer
 from models.nlp_models import NLPModelManager, get_nlp_manager
 from models.urgency_scorer import UrgencyScorer, compute_waiting_penalty
 from schemas import DemandVector, SOSIncident, TriageResponse, VulnerabilityFlag, ZoneState
@@ -143,20 +144,25 @@ def run_triage(
             urgency_score = round(min(100.0, max_sev + 0.08 * compute_waiting_penalty(max_wait_mins)), 2)
             urgency_drivers = ["fallback_heuristic"]
 
-        zones.append(
-            ZoneState(
-                zone_id=zone_id,
-                center_lat=round(center_lat, 6),
-                center_lng=round(center_lng, 6),
-                urgency_score=urgency_score,
-                demand_vector=DemandVector(medical=med, food_water=fw, rescue=res, shelter=sh),
-                unfulfilled_time_mins=round(max_wait_mins, 2),
-                incident_count=total_inc,
-                corroboration_count=total_corr,
-                vulnerability_flags=merged_flags,
-                urgency_drivers=urgency_drivers,
-            )
+        zone_obj = ZoneState(
+            zone_id=zone_id,
+            center_lat=round(center_lat, 6),
+            center_lng=round(center_lng, 6),
+            urgency_score=urgency_score,
+            demand_vector=DemandVector(medical=med, food_water=fw, rescue=res, shelter=sh),
+            unfulfilled_time_mins=round(max_wait_mins, 2),
+            incident_count=total_inc,
+            corroboration_count=total_corr,
+            vulnerability_flags=merged_flags,
+            urgency_drivers=urgency_drivers,
         )
+        zone_obj.explanation = DecisionExplainer().explain_zone_triage(
+            zone_obj,
+            features=zone_features,
+            scorer=urgency_scorer,
+            model_version="phase_1_v1",
+        )
+        zones.append(zone_obj)
 
     zones.sort(key=lambda z: z.urgency_score, reverse=True)
     urgency_ms = round((time.perf_counter() - t_urg0) * 1000.0, 3)

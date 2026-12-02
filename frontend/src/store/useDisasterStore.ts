@@ -1,6 +1,10 @@
 import { create } from "zustand";
 import type {
+  AssignmentLock,
+  BenchmarkReport,
+  CalibrationSuggestion,
   DispatchDecision,
+  OverrideAuditRecord,
   PrepositionRecommendation,
   RoadEventNotice,
   SOSIncident,
@@ -28,6 +32,10 @@ interface DisasterState {
   forecasts: ZoneForecast[];
   prepositions: PrepositionRecommendation[];
   liveFeeds: LiveFeedStatus | null;
+  overrides: OverrideAuditRecord[];
+  activeLocks: AssignmentLock[];
+  calibrationSuggestions: CalibrationSuggestion[];
+  benchmarkReport: BenchmarkReport | null;
   lastError: string | null;
   setConnected: (connected: boolean) => void;
   setSimTick: (tick: number, spikeActive?: boolean) => void;
@@ -39,6 +47,8 @@ interface DisasterState {
   setForecastPayload: (forecasts: ZoneForecast[], prepositions: PrepositionRecommendation[]) => void;
   updatePrepositionStatus: (id: string, status: PrepositionRecommendation["status"]) => void;
   setLiveFeeds: (status: LiveFeedStatus) => void;
+  setOverrideSummary: (overrides: OverrideAuditRecord[], locks: AssignmentLock[], suggestions: CalibrationSuggestion[]) => void;
+  setBenchmarkReport: (report: BenchmarkReport | null) => void;
   setError: (msg: string | null) => void;
   resetAll: () => void;
 }
@@ -56,6 +66,10 @@ export const useDisasterStore = create<DisasterState>((set) => ({
   forecasts: [],
   prepositions: [],
   liveFeeds: null,
+  overrides: [],
+  activeLocks: [],
+  calibrationSuggestions: [],
+  benchmarkReport: null,
   lastError: null,
   setConnected: (connected) => set({ connected }),
   setSimTick: (simTick, spikeActive = false) => set({ simTick, spikeActive }),
@@ -83,6 +97,9 @@ export const useDisasterStore = create<DisasterState>((set) => ({
       prepositions: s.prepositions.map((p) => (p.recommendation_id === id ? { ...p, status } : p)),
     })),
   setLiveFeeds: (liveFeeds) => set({ liveFeeds }),
+  setOverrideSummary: (overrides, activeLocks, calibrationSuggestions) =>
+    set({ overrides, activeLocks, calibrationSuggestions }),
+  setBenchmarkReport: (benchmarkReport) => set({ benchmarkReport }),
   setError: (lastError) => set({ lastError }),
   resetAll: () =>
     set({
