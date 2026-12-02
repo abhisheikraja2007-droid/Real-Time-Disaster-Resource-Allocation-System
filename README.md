@@ -8,6 +8,21 @@ The system integrates **NLP incident triage**, **Uber H3 spatio-temporal dedupli
 
 ---
 
+## Problem Statement & Need for This Project
+
+### Problem Statement
+During rapid-onset urban floods and cyclones (such as Chennai's monsoon floods and Cyclone Michaung), emergency operations centers are overwhelmed by **thousands of fragmented, duplicate, and unstructured citizen SOS messages** arriving simultaneously across phone lines, social media, and field responders. Traditional dispatch relies on manual spreadsheets and static shortest-path routing that **cannot adapt to submerged or blocked roads**, **starves remote high-risk neighborhoods** in favor of nearby requests, and provides **zero predictive visibility** into where food, water, medical kits, and rescue boats will run out in the next 1–2 hours.
+
+### Why This Project Is Needed
+- **Eliminates Duplicate Dispatch Waste:** Consolidates overlapping SOS reports from the same street or hexagon into a single corroborated incident using **Uber H3 spatial indexing + semantic similarity**, preventing multiple rescue teams from being sent to one caller while another goes unanswered.
+- **Prevents Starvation of Remote High-Risk Zones:** Replaces greedy nearest-first dispatch with **alpha-fairness (`alpha = 1.5`) OR-Tools optimization** and waiting-time urgency escalation, guaranteeing equitable relief delivery across all affected zones.
+- **Routes Around Real-Time Flood & Roadblock Hazards:** Scores road segments dynamically using **SRTM 30m terrain elevation**, live rainfall/weather telemetry, and responder-confirmed road closures so convoys do not get trapped on flooded corridors.
+- **Proactive Instead of Reactive:** Forecasts **+60m and +120m resource demand quantiles (`P50` / `P85`)** and recommends safe staging zones (`>= 8.0m` elevation) before shortages hit.
+- **Human-Trustworthy & Auditable AI:** Every AI priority score includes a **TreeSHAP feature attribution breakdown**, and coordinators can override or lock any dispatch with persistent SQLite WAL + JSONL audit logs.
+- **Role-Focused Field Usability:** Separates the **Coordinator Command Center (`/`)**, **3-step mobile Citizen SOS Portal (`/sos`)**, and **Field Responder App (`/responder`)** so citizens and responders never face cluttered internal ML telemetry during an emergency.
+
+---
+
 ## 1. System Architecture
 
 ```mermaid
@@ -169,16 +184,24 @@ Verify all services at once:
 
 ## 6. Production Deployment (Vercel + Render)
 
+### Live Production Endpoints
+| Service | Platform | Live URL |
+|---|---|---|
+| **React Command Center** (`/`, `/sos`, `/responder`) | Vercel (`frontend/`) | https://disaster-resource-allocation.vercel.app |
+| **Node.js + Socket.IO Backend** | Render (`backend/`) | https://disaster-node-backend.onrender.com |
+| **Python FastAPI ML/OR Engine** | Render (`ml-engine/`) | https://disaster-ml-engine.onrender.com |
+
 ### Environment Variable Inventory
 | Variable | Service | Required | Secret | Example / Source |
 |---|---|---|---|---|
 | `VITE_API_URL` | Vercel Frontend | Yes | No | `https://disaster-node-backend.onrender.com` |
 | `VITE_SOCKET_URL` | Vercel Frontend | Yes | No | `https://disaster-node-backend.onrender.com` |
 | `VITE_MAP_TILE_URL` | Vercel Frontend | Optional | No | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` |
-| `ML_ENGINE_URL` | Render Node | Yes | No | Wired in `render.yaml` from `disaster-ml-engine` |
-| `CORS_ORIGIN` | Render Node | Yes | No | `https://<your-vercel-app>.vercel.app` |
+| `ML_ENGINE_URL` | Render Node | Yes | No | `https://disaster-ml-engine.onrender.com` (or `fromService` in `render.yaml`) |
+| `CORS_ORIGIN` | Render Node | Yes | No | `https://disaster-resource-allocation.vercel.app` |
 | `NODE_ENV` | Render Node | Yes | No | `production` |
 | `OPERATING_MODE` | Render Node | Optional | No | `LIVE_REAL_TIME` |
+| `LOW_MEMORY_MODE` | Render ML | Optional | No | `true` for 512 MB Free tier (uses lightweight TF-IDF/Hashing NLP); omit on Standard (2 GB+) |
 
 ### Deployment Steps
 1. **Render (`render.yaml`):** Connect this GitHub repo to Render Blueprint to provision `disaster-ml-engine` (Standard plan recommended for PyTorch + SentenceTransformers + LightGBM + OR-Tools) and `disaster-node-backend`. Set `CORS_ORIGIN` on `disaster-node-backend` once Vercel URL is known.
