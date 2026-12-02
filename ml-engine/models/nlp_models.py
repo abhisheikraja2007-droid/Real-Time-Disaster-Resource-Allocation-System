@@ -1,11 +1,12 @@
 import logging
+import os
 import re
 import threading
 import time
 from typing import Any
 
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import HashingVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.multiclass import OneVsRestClassifier
 
@@ -75,6 +76,18 @@ class SemanticEmbedder:
     def load(self) -> None:
         if self.loaded:
             return
+        if os.getenv("LOW_MEMORY_MODE", "").lower() in {"1", "true", "yes"}:
+            self._model = HashingVectorizer(
+                n_features=self.embedding_dim,
+                ngram_range=(1, 2),
+                norm="l2",
+                alternate_sign=False,
+                dtype=np.float32,
+            )
+            self.device = "cpu"
+            self.loaded = True
+            self.load_error = None
+            return
         from sentence_transformers import SentenceTransformer
 
         device = detect_best_device()
@@ -123,13 +136,16 @@ class SemanticEmbedder:
                     self.cache_misses += 1
 
         if missing_texts:
-            encoded = self._model.encode(
-                missing_texts,
-                normalize_embeddings=True,
-                batch_size=32,
-                show_progress_bar=False,
-                convert_to_numpy=True,
-            ).astype(np.float32)
+            if isinstance(self._model, HashingVectorizer):
+                encoded = self._model.transform(missing_texts).toarray().astype(np.float32)
+            else:
+                encoded = self._model.encode(
+                    missing_texts,
+                    normalize_embeddings=True,
+                    batch_size=32,
+                    show_progress_bar=False,
+                    convert_to_numpy=True,
+                ).astype(np.float32)
             with self._lock:
                 for pos, idx in enumerate(missing_indices):
                     vec = encoded[pos]
@@ -197,8 +213,9 @@ class NLPModelManager:
                 return
             start = time.perf_counter()
             from pathlib import Path
+            low_mem = os.getenv("LOW_MEMORY_MODE", "").lower() in {"1", "true", "yes"}
             deberta_dir = Path(__file__).resolve().parent.parent / "data" / "triage_deberta"
-            if deberta_dir.exists() and (deberta_dir / "config.json").exists():
+            if not low_mem and deberta_dir.exists() and (deberta_dir / "config.json").exists():
                 try:
                     from models.deberta_classifier import DebertaDisasterClassifier
                     deberta = DebertaDisasterClassifier(deberta_dir)
