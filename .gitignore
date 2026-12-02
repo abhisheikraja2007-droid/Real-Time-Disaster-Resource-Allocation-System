@@ -1,8 +1,43 @@
-node_modules/
+# Python environments
 .venv/
+venv/
+env/
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Node environments
+node_modules/
+
+# Model and training artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.joblib
+*.pkl
+
+# Large raw geospatial and dataset artifacts
+ml-engine/data/raw/**/*.hgt
+ml-engine/data/raw/**/*.pbf
+ml-engine/data/raw/**/*.parquet
+ml-engine/data/raw/**/*.zip
+ml-engine/data/processed/**/*.parquet
+ml-engine/data/raw/real_telemetry/
+
+# Local caches and Playwright artifacts
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.playwright-mcp/
+
+# Environment secrets
 .env
+.env.*
+!.env.example
+
+# Build & logs
 dist/
 *.log
+*.tmp
+*.bak
